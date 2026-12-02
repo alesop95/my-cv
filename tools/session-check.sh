@@ -62,6 +62,23 @@ for entry in "${CHECKS[@]}"; do
   fi
 done
 
+# Il gate dei pacchetti, dal 2026-12-02. La skill riprendi avvia gate-pacchetti quando vede
+# «Gate dovuto», ma solo se la sessione passa da /riprendi: una sessione aperta con una richiesta
+# diretta non lo vedeva mai. `verifica-pacchetti.py --gate` esce con zero anche quando il gate e'
+# dovuto, quindi si legge il testo; il gate non e' una deriva e non entra nei controlli falliti.
+gate_note=""
+gate_ctx=""
+if [ -f .claude/templates/tools/verifica-pacchetti.py ]; then
+  gate_out="$(python .claude/templates/tools/verifica-pacchetti.py --gate --progetto . --template . 2>&1)"
+  case "$gate_out" in
+    *"Gate dovuto"*)
+      gate_note=" Gate dei pacchetti dovuto."
+      gate_ctx="${gate_out}
+ISTRUZIONE PER L'AGENTE: il gate dei pacchetti e' dovuto. Dillo all'utente nella prima risposta e avvia la skill gate-pacchetti dopo il recap, come prescrive la skill riprendi, senza aspettare che l'utente la chiami."
+      ;;
+  esac
+fi
+
 fixed_note=""
 if [ "${#fixed_names[@]}" -gt 0 ]; then
   fixed_joined=$(printf '%s, ' "${fixed_names[@]}")
@@ -69,8 +86,14 @@ if [ "${#fixed_names[@]}" -gt 0 ]; then
 fi
 
 if [ "${#failed_names[@]}" -eq 0 ]; then
-  jq -n --arg m "Stato del progetto coerente: i quattro controlli di apertura passano.${fixed_note}" \
-    '{systemMessage: $m, suppressOutput: true}'
+  if [ -n "$gate_ctx" ]; then
+    jq -n --arg m "Stato del progetto coerente: i quattro controlli di apertura passano.${fixed_note}${gate_note}" \
+      --arg ctx "$gate_ctx" \
+      '{systemMessage: $m, hookSpecificOutput: {hookEventName: "SessionStart", additionalContext: $ctx}}'
+  else
+    jq -n --arg m "Stato del progetto coerente: i quattro controlli di apertura passano.${fixed_note}" \
+      '{systemMessage: $m, suppressOutput: true}'
+  fi
   exit 0
 fi
 
@@ -78,8 +101,10 @@ joined=$(printf '%s, ' "${failed_names[@]}")
 joined="${joined%, }"
 
 jq -n \
-  --arg m "Deriva rilevata all'apertura: ${joined}. Il dettaglio è nel contesto della sessione.${fixed_note}" \
-  --arg ctx "Controlli di apertura falliti. Rigenerare gli artefatti derivati prima di lavorare: python tools/extract-cv-links.py --write per l'inventario dei link, python tools/extract-ecosystem.py --write per il grafo di architettura, python tools/md-unwrap.py <file> per la convenzione Markdown.
+  --arg m "Deriva rilevata all'apertura: ${joined}. Il dettaglio è nel contesto della sessione.${fixed_note}${gate_note}" \
+  --arg ctx "${gate_ctx}
+
+Controlli di apertura falliti. Rigenerare gli artefatti derivati prima di lavorare: python tools/extract-cv-links.py --write per l'inventario dei link, python tools/extract-ecosystem.py --write per il grafo di architettura, python tools/md-unwrap.py <file> per la convenzione Markdown.
 
 ${details}" \
   '{systemMessage: $m, hookSpecificOutput: {hookEventName: "SessionStart", additionalContext: $ctx}}'

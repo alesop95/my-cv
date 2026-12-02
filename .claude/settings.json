@@ -42,6 +42,16 @@
             "command": "bash tools/session-check.sh",
             "timeout": 60,
             "statusMessage": "Verifico la coerenza del progetto..."
+          },
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/session-context.sh\"",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/apertura-sessione.sh\"",
+            "timeout": 20
           }
         ]
       }

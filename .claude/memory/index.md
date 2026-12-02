@@ -6,8 +6,8 @@
 
 ```
 Branch attivo:         main
-Commit di riferimento: 0fb8afc (2026-09-28, "Separazione ambienti, schede rigenerate, memoria del 24-28 settembre")
-Data snapshot:         2026-09-28
+Commit di riferimento: c5ff9f8 (2026-12-02, "Strumenti di progetto aggiornati")
+Data snapshot:         2026-12-02
 ```
 
 Dal bootstrap (3485498) sono arrivati cinquantasette commit, contati il 2026-09-22. Il CV è completo, trilingue e sta su una pagina sola in tutte e tre le lingue. La passata di sincronizzazione del 2026-09-09, che era rimasta senza commit, è entrata in `60826c1` insieme al riancoraggio delle nove schede. Va registrato uno scarto fra messaggio e contenuto di quel commit, perché altrimenti chi legge la storia si aspetta di trovarci il lavoro sbagliato: il messaggio annuncia la chiusura del microstep 1, ma il commit è stato dato mentre quella chiusura era ancora in corso e la memoria che la descrive non era scritta, quindi ne contiene soltanto la passata del giorno prima. Il lavoro di memoria del 2026-09-10 è poi entrato in `a0e666c`, `4ef0d58` e `99482d3`, e resta fuori dal commit soltanto la registrazione del microstep 1C con ADR-012. Commit e push restano manuali, come da vincoli di team.
@@ -37,6 +37,8 @@ Tutte e nove le schede di `.claude/context/` sono state passate da `sync-context
 Meta-stato, sotto `.claude/memory/`, fuori dalla tabella perché non porta frontmatter di riconciliazione: questo file aggiornato al 2026-09-10, `progress.md` con in testa la voce che chiude il microstep 1 della Fase 7, `decisions.md` con ADR-011 e con l'emendamento del 2026-09-08 ad ADR-010.
 
 ## Punto di ripresa
+
+Fatto nuovo del 2026-12-02, da leggere per primo. Fra il 2026-09-28 e il 2026-12-02 sono arrivati 52 commit, tutti propagazioni del template fino a `f8fad53`, nessuno sul CV. Il gate dei pacchetti ha fatto la prima tornata registrata da macchina ed è in pari (dettaglio in `progress.md` e in `.claude/pacchetti.json`); l'hook di apertura segnala da sé un gate dovuto; la guardia di pubblicazione è agganciata a `chiudi` con l'eccezione di ADR-017. Il lavoro aperto lo stesso giorno, su richiesta dell'utente, è il censimento dei progetti personali di `E:` e di quelli aziendali di `D:` collegabili al CV, da cui ricavare una figura professionale definita dalle competenze dimostrate; i progetti di `D:` entrano solo anonimizzati, secondo `.claude/rules/anonymization.md`. Restano pendenti le voci di `tools/roadmap-items.yml`, cioè 7, 9, 10, 11 e 26 al livello 1 e 12, 13 e 14 al livello 2. Le schede di contesto sono ancorate a `a6e85c3`, 58 commit indietro, e la tabella più sotto non è stata riverificata.
 
 Fatto nuovo del 2026-09-28, da leggere per primo. Il progetto è riallineato al template al commit `9c54063`, con lo strumento deterministico `allinea-dal-template.py` (ADR-016): le quattro norme lunghe `prove-che-misurano`, `fonti-non-recuperabili`, `alberi-di-lavoro` e `separazione-ambienti` sono ora skill su richiesta con `RIFERIMENTO.md`, richiamate dalle righe di innesco del `CLAUDE.md`, e il carico degli instruction file è sceso da 156.656 a 88.719 caratteri. Le modifiche sono non committate alla chiusura della sessione. Nel template restano non committati lo strumento nuovo e la correzione di `fix-dashes.py` sui percorsi di un'altra unità. Da correggere, a cura dell'utente, il `CLAUDE.md` globale dell'account, che dice che il wipe preserva `D--` ed `E--` mentre l'insieme vuoto è voluto. I gate `/gate-pacchetti` e `/separazione-ambienti` restano da lanciare dall'utente, senza presupposti cambiati. Dettaglio nella voce omonima di `progress.md`.
 

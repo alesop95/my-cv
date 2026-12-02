@@ -1,0 +1,5 @@
+{
+  "private": ["_notes", "attachments"],
+  "uscite": ["build", "dated-builds"],
+  "ammessi": ["cv-sopranzi-alessio-en.pdf", "cv-sopranzi-alessio-es.pdf", "cv-sopranzi-alessio-it.pdf"]
+}
