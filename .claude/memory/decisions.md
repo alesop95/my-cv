@@ -245,3 +245,13 @@ Conseguenza: ogni domanda rivolta all'utente e rimasta senza risposta va ripresa
 - Esito su questo progetto: 49 copie vecchie aggiornate, 14 file nuovi, 5 fusioni pulite (fra cui `onboard`, che conserva la personalizzazione sul CV), 4 norme spostate e rimosse da `rules/`, 0 conflitti; carico sceso a 88.719 caratteri.
 - Alternative considerate: il confronto a mano file per file, come il 2026-09-24, che costa token proporzionali al numero di file e non distingue una copia vecchia da una estesa; la sovrascrittura in blocco, che avrebbe perso la personalizzazione di `onboard`.
 - Conseguenze: per ogni progetto resta a mano la sola parte che descrive il progetto, cioè le righe di innesco nel `CLAUDE.md` e la memoria. Lo slug dell'account non si preserva nel wipe: l'insieme vuoto di `keepPrefixes` è voluto (il commento dello script lo motiva), e il `CLAUDE.md` globale che dice il contrario è da correggere.
+
+## ADR-017 - Eccezione di progetto alla guardia di pubblicazione per i tre PDF del CV
+
+- Data: 2026-12-02
+- Stato: accettata
+- Contesto: al gate del 2026-12-02 è stato adottato `guardia-pubblicazione`. Lo strumento segnala ogni artefatto documentale tracciato fuori dal privato e per scelta non accetta eccezioni, quindi sui tre PDF versionati per ADR-004 e ADR-006 dà sempre tre riscontri: agganciato a `chiudi` avrebbe fermato ogni commit.
+- Decisione, del proprietario: un'eccezione che vale solo per questo progetto e che nessun allineamento dal template sovrascrive. Lo strumento del pacchetto resta identico all'originale; il progetto aggiunge `tools/guardia-cv.py`, che il template non conosce, e la chiave `ammessi` di `.guardia-pubblicazione.json`, che elenca i tre PDF per percorso esatto. L'involucro toglie dai riscontri soltanto quei tre percorsi e fallisce se uno di essi non è più tracciato; `chiudi` lo esegue da `tools/controlli-progetto.txt`, insieme all'autotest dello strumento.
+- Prova: con i tre ammessi esce 0; con un ammesso sostituito da un percorso inesistente esce 1 e riporta sia il PDF tornato fra i riscontri sia l'eccezione invecchiata.
+- Alternative considerate: modificare lo strumento nel progetto, scartata perché l'allineamento lo riporterebbe all'originale o aprirebbe un conflitto; lasciarlo fuori da `chiudi`, scartata perché un controllo non agganciato non protegge niente.
+- Conseguenze: se il template introdurrà una chiave equivalente nello strumento, l'involucro si potrà togliere; la lezione per il template è registrata in `.claude/memory/lezioni-template.md`.

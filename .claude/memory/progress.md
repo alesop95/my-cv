@@ -4,6 +4,24 @@
 
 ---
 
+## 2026-12-02 - Ripresa dopo due mesi, gate dei pacchetti, gate automatico all'apertura
+
+Ripresa con `/riprendi`. La verifica ha trovato lo snapshot fermo a `0fb8afc` del 2026-09-28 contro HEAD `c5ff9f8`: in mezzo ci sono 52 commit, tutti allineamenti dal template o «Strumenti di progetto aggiornati», nessuno sul CV, e nessuna voce di work-log li copre dopo quella del 2026-09-30. Gli intervalli non sono ricostruibili oltre i messaggi di commit, che dicono solo che sono passate le propagazioni del template fino a `f8fad53`. Nell'albero restava una modifica alla regione generata di `architecture.md`, prodotta dall'hook di apertura: `D:` da 21 a 27 cartelle, `E:` da 32 a 33 repository con remote.
+
+Gate dei pacchetti, prima tornata registrata da macchina. Settori attraversati: fondamenta e igiene; scrittura, documentazione e tipografia; artefatti visivi e documentali; economia del contesto; fonti e corpus, aggiunto dall'utente. Adottati `guardia-pubblicazione`, `hooks-starter` (attivi `session-context` e `apertura-sessione`, gli altri cinque dormienti), `comandi-ragionamento` (sedici comandi, wrapper Codex rigenerati) e `ccusage` (nessun file). Registrati come già in uso `anti-slop`, `craft-apps`, `fix-typography`, `md-unwrap`, `memoria-di-progetto` e `roadmap`. Rimandato `doc-ingest`, fino a quando il censimento dei progetti troverà documenti office da leggere; rifiutati `notebooklm-bridge`, `verifica-link`, e come terreno già coperto `latex`, `humanizer`, `caveman`, `readme-sync`, `timeline-progetto` e `documentazione-didattica`. Esito: «Gate in pari», 106 voci viste.
+
+La guardia segnala sempre i tre PDF versionati per ADR-006: eccezione di progetto in ADR-017, con `tools/guardia-cv.py` agganciato a `chiudi` attraverso `tools/controlli-progetto.txt`. Provata nei due versi: esce 0 con i tre ammessi, ed esce 1 se un ammesso non è tracciato.
+
+Gate automatico. La skill `riprendi` avviava già `gate-pacchetti` su «Gate dovuto», ma solo nelle sessioni aperte con `/riprendi`. Ora `tools/session-check.sh` esegue `verifica-pacchetti.py --gate` a ogni apertura e, se il gate è dovuto, lo mette nel messaggio di sistema e nel contesto con l'istruzione di avviarlo. Provato prima della tornata (compare) e dopo (tace). La ricevuta `.claude/ultimo-allineamento.md` dice ancora il contrario: lezione L-001 per il template; L-002 per la chiave `ammessi` della guardia.
+
+**Template:** L-001, L-002, L-003
+
+Primo `chiudi` fermato dal marcatore della consegna del template: la passata delle 11:16 era già nel commit `c5ff9f8`, ma il marcatore elenca `.agents/skills/` come cartella e ha attribuito alla passata i 32 adattatori Codex generati qui per i comandi di ragionamento. Falso positivo, risolto cancellando il marcatore come prevede lo strumento per i file committati di proposito; lezione L-003.
+
+File toccati: `tools/session-check.sh`, `tools/guardia-cv.py`, `tools/guardia-pubblicazione.py`, `tools/controlli-progetto.txt`, `.guardia-pubblicazione.json`, `.claude/settings.json`, `.claude/hooks/`, sedici cartelle sotto `.claude/skills/`, `.agents/skills/`, `.claude/pacchetti.json`, `decisions.md`, `lezioni-template.md`, `index.md`, `progress.md`.
+
+---
+
 ## 2026-09-30 - Passata allinea-tutti al template ec124d7
 
 Lanciata dall'utente `allinea-tutti.ps1 -Applica` con il template a `ec124d7`, che porta la correzione di `md-unwrap` sui riquadri MkDocs (`67e6408`) e la norma fonti aggiornata. Esito: 30 applicati, 2 con albero sporco (`network-design`, `retrogame-mod-pok-dev`), 1 con conflitti (`my-wedding-day`), 2 esclusi (`API_intrawelt`, `scenia®`). Verificato prima dei commit che nei 30 applicati, tutti sul ramo `main`, le modifiche siano le stesse sei: `allineamento-template.json`, i due `RIFERIMENTO.md` delle norme, `md-unwrap.py` nel pacchetto e in `tools/`, la fixture `riquadro-mkdocs`. Due progetti superano la soglia di 100.000 caratteri caricati: `compilatore-documenti` (109.914) e `blog-alessio` (107.439). Voce 26 della roadmap: resta da chiudere quando i commit sono fatti.

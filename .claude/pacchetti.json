@@ -12,6 +12,344 @@
           117
         ]
       }
+    },
+    "anti-slop": {
+      "stato": "adottato",
+      "data": "2026-12-02",
+      "motivo": "già in uso: presente nel progetto prima del registro, registrato al gate del 2026-12-02"
+    },
+    "craft-apps": {
+      "stato": "adottato",
+      "data": "2026-12-02",
+      "motivo": "già in uso: presente nel progetto prima del registro, registrato al gate del 2026-12-02"
+    },
+    "fix-typography": {
+      "stato": "adottato",
+      "data": "2026-12-02",
+      "motivo": "già in uso: presente nel progetto prima del registro, registrato al gate del 2026-12-02"
+    },
+    "md-unwrap": {
+      "stato": "adottato",
+      "data": "2026-12-02",
+      "motivo": "già in uso: presente nel progetto prima del registro, registrato al gate del 2026-12-02"
+    },
+    "memoria-di-progetto": {
+      "stato": "adottato",
+      "data": "2026-12-02",
+      "motivo": "già in uso: presente nel progetto prima del registro, registrato al gate del 2026-12-02"
+    },
+    "roadmap": {
+      "stato": "adottato",
+      "data": "2026-12-02",
+      "motivo": "già in uso: presente nel progetto prima del registro, registrato al gate del 2026-12-02"
+    },
+    "guardia-pubblicazione": {
+      "stato": "adottato",
+      "data": "2026-12-02",
+      "motivo": "repository pubblico con materiale privato in _notes/ e attachments/; eccezione di progetto per i tre PDF in ADR-017",
+      "file": [
+        {
+          "origine": ".claude/templates/guardia-pubblicazione/tools/guardia-pubblicazione.py",
+          "destinazione": "tools/guardia-pubblicazione.py"
+        }
+      ]
+    },
+    "hooks-starter": {
+      "stato": "adottato",
+      "data": "2026-12-02",
+      "motivo": "attivi session-context e apertura-sessione in .claude/settings.json; gli altri cinque hook copiati e dormienti",
+      "file": [
+        {
+          "origine": ".claude/templates/hooks-starter/hooks/apertura-sessione.ps1",
+          "destinazione": ".claude/hooks/apertura-sessione.ps1"
+        },
+        {
+          "origine": ".claude/templates/hooks-starter/hooks/apertura-sessione.sh",
+          "destinazione": ".claude/hooks/apertura-sessione.sh"
+        },
+        {
+          "origine": ".claude/templates/hooks-starter/hooks/chiusura-sessione.ps1",
+          "destinazione": ".claude/hooks/chiusura-sessione.ps1"
+        },
+        {
+          "origine": ".claude/templates/hooks-starter/hooks/chiusura-sessione.sh",
+          "destinazione": ".claude/hooks/chiusura-sessione.sh"
+        },
+        {
+          "origine": ".claude/templates/hooks-starter/hooks/md-unwrap-auto.ps1",
+          "destinazione": ".claude/hooks/md-unwrap-auto.ps1"
+        },
+        {
+          "origine": ".claude/templates/hooks-starter/hooks/md-unwrap-auto.sh",
+          "destinazione": ".claude/hooks/md-unwrap-auto.sh"
+        },
+        {
+          "origine": ".claude/templates/hooks-starter/hooks/pre-commit-checks.ps1",
+          "destinazione": ".claude/hooks/pre-commit-checks.ps1"
+        },
+        {
+          "origine": ".claude/templates/hooks-starter/hooks/pre-commit-checks.sh",
+          "destinazione": ".claude/hooks/pre-commit-checks.sh"
+        },
+        {
+          "origine": ".claude/templates/hooks-starter/hooks/protect-sensitive-files.ps1",
+          "destinazione": ".claude/hooks/protect-sensitive-files.ps1"
+        },
+        {
+          "origine": ".claude/templates/hooks-starter/hooks/protect-sensitive-files.sh",
+          "destinazione": ".claude/hooks/protect-sensitive-files.sh"
+        },
+        {
+          "origine": ".claude/templates/hooks-starter/hooks/secret-scan.ps1",
+          "destinazione": ".claude/hooks/secret-scan.ps1"
+        },
+        {
+          "origine": ".claude/templates/hooks-starter/hooks/secret-scan.sh",
+          "destinazione": ".claude/hooks/secret-scan.sh"
+        },
+        {
+          "origine": ".claude/templates/hooks-starter/hooks/session-context.ps1",
+          "destinazione": ".claude/hooks/session-context.ps1"
+        },
+        {
+          "origine": ".claude/templates/hooks-starter/hooks/session-context.sh",
+          "destinazione": ".claude/hooks/session-context.sh"
+        }
+      ]
+    },
+    "comandi-ragionamento": {
+      "stato": "adottato",
+      "data": "2026-12-02",
+      "motivo": "tutti e sedici i comandi, a invocazione manuale, utili per mettere alla prova il posizionamento professionale",
+      "file": [
+        {
+          "origine": ".claude/templates/comandi-ragionamento/skills/artefatto/SKILL.md",
+          "destinazione": ".claude/skills/artefatto/SKILL.md"
+        },
+        {
+          "origine": ".claude/templates/comandi-ragionamento/skills/assumptions/SKILL.md",
+          "destinazione": ".claude/skills/assumptions/SKILL.md"
+        },
+        {
+          "origine": ".claude/templates/comandi-ragionamento/skills/brief/SKILL.md",
+          "destinazione": ".claude/skills/brief/SKILL.md"
+        },
+        {
+          "origine": ".claude/templates/comandi-ragionamento/skills/devil/SKILL.md",
+          "destinazione": ".claude/skills/devil/SKILL.md"
+        },
+        {
+          "origine": ".claude/templates/comandi-ragionamento/skills/ghost/SKILL.md",
+          "destinazione": ".claude/skills/ghost/SKILL.md"
+        },
+        {
+          "origine": ".claude/templates/comandi-ragionamento/skills/godmode/SKILL.md",
+          "destinazione": ".claude/skills/godmode/SKILL.md"
+        },
+        {
+          "origine": ".claude/templates/comandi-ragionamento/skills/lockin/SKILL.md",
+          "destinazione": ".claude/skills/lockin/SKILL.md"
+        },
+        {
+          "origine": ".claude/templates/comandi-ragionamento/skills/matrix/SKILL.md",
+          "destinazione": ".claude/skills/matrix/SKILL.md"
+        },
+        {
+          "origine": ".claude/templates/comandi-ragionamento/skills/ooda/SKILL.md",
+          "destinazione": ".claude/skills/ooda/SKILL.md"
+        },
+        {
+          "origine": ".claude/templates/comandi-ragionamento/skills/premortem/SKILL.md",
+          "destinazione": ".claude/skills/premortem/SKILL.md"
+        },
+        {
+          "origine": ".claude/templates/comandi-ragionamento/skills/redteam/SKILL.md",
+          "destinazione": ".claude/skills/redteam/SKILL.md"
+        },
+        {
+          "origine": ".claude/templates/comandi-ragionamento/skills/roast/SKILL.md",
+          "destinazione": ".claude/skills/roast/SKILL.md"
+        },
+        {
+          "origine": ".claude/templates/comandi-ragionamento/skills/secondorder/SKILL.md",
+          "destinazione": ".claude/skills/secondorder/SKILL.md"
+        },
+        {
+          "origine": ".claude/templates/comandi-ragionamento/skills/silent/SKILL.md",
+          "destinazione": ".claude/skills/silent/SKILL.md"
+        },
+        {
+          "origine": ".claude/templates/comandi-ragionamento/skills/steal/SKILL.md",
+          "destinazione": ".claude/skills/steal/SKILL.md"
+        },
+        {
+          "origine": ".claude/templates/comandi-ragionamento/skills/steelman/SKILL.md",
+          "destinazione": ".claude/skills/steelman/SKILL.md"
+        }
+      ]
+    },
+    "ccusage": {
+      "stato": "adottato",
+      "data": "2026-12-02",
+      "motivo": "baseline dei consumi prima del censimento dei progetti; nessun file nel progetto, si lancia con npx ccusage@latest"
+    },
+    "doc-ingest": {
+      "stato": "rimandato",
+      "data": "2026-12-02",
+      "motivo": "si installa solo se il censimento dei progetti trova PDF o documenti office da leggere"
+    },
+    "notebooklm-bridge": {
+      "stato": "rifiutato",
+      "data": "2026-12-02",
+      "motivo": "porterebbe materiale anche aziendale su un servizio esterno; il censimento è soprattutto codice e Markdown"
+    },
+    "verifica-link": {
+      "stato": "rifiutato",
+      "data": "2026-12-02",
+      "motivo": "terreno coperto da scripts/check-links per i link del CV; il progetto non tiene un registro delle fonti"
+    },
+    "latex": {
+      "stato": "rifiutato",
+      "data": "2026-12-02",
+      "motivo": "terreno coperto: build LaTeX, tex-packages.txt e skill latex-build già propri del progetto"
+    },
+    "humanizer": {
+      "stato": "rifiutato",
+      "data": "2026-12-02",
+      "motivo": "duplicherebbe anti-slop, già adottato"
+    },
+    "caveman": {
+      "stato": "rifiutato",
+      "data": "2026-12-02",
+      "motivo": "il progetto produce prosa da leggere"
+    },
+    "readme-sync": {
+      "stato": "rifiutato",
+      "data": "2026-12-02",
+      "motivo": "il progetto non ha un README"
+    },
+    "timeline-progetto": {
+      "stato": "rifiutato",
+      "data": "2026-12-02",
+      "motivo": "duplicherebbe progress.md e decisions.md"
+    },
+    "documentazione-didattica": {
+      "stato": "rifiutato",
+      "data": "2026-12-02",
+      "motivo": "duplicherebbe progress.md e decisions.md"
     }
-  }
+  },
+  "tornate": [
+    {
+      "data": "2026-12-02",
+      "catalogo": [
+        "academic-researcher",
+        "academix",
+        "agent-catalog",
+        "agenti-terminale",
+        "alignment",
+        "anatomy",
+        "andrej-karpathy-skills",
+        "anki-mcp",
+        "anonymization",
+        "anti-slop",
+        "arxiv-cli",
+        "automation-starter",
+        "blender-skills",
+        "book-bib-extract",
+        "book-to-skill",
+        "caveman",
+        "ccusage",
+        "claude-code-handoff",
+        "claude-code-router",
+        "claude-mem",
+        "code-context",
+        "code-simplifier",
+        "codebase-learning",
+        "codebase-memory-mcp",
+        "comandi-ragionamento",
+        "community-sources",
+        "context-mode",
+        "context7",
+        "craft-apps",
+        "cyber-lab",
+        "deepwiki-mcp",
+        "deepwiki-skill",
+        "dev-skills",
+        "diagram-design",
+        "diagrams",
+        "discord-mcp",
+        "doc-ingest",
+        "documentazione-didattica",
+        "docx-to-docs",
+        "drawio-skill",
+        "feynman",
+        "figma-mcp",
+        "fix-typography",
+        "gancio-globale",
+        "github-mcp",
+        "graphify",
+        "grc-skills",
+        "grobid",
+        "guardia-pubblicazione",
+        "hallmark",
+        "headroom",
+        "hermes-agent",
+        "hooks-starter",
+        "humanizer",
+        "impeccable",
+        "instradamento-modelli",
+        "knowledge-mcp",
+        "knowledge-wiki",
+        "latex",
+        "lavoro-a-lotti",
+        "learning-agent",
+        "linear-mcp",
+        "llm-local",
+        "matt-pocock-skills",
+        "md-unwrap",
+        "memoria-di-progetto",
+        "micro-passi",
+        "mods-claude-code",
+        "multiclaude",
+        "nimbalyst",
+        "notebooklm-bridge",
+        "openalex",
+        "operations-log",
+        "paperqa2",
+        "pipeline-app",
+        "playwright-mcp",
+        "ponytail",
+        "psmux",
+        "rea",
+        "readme-sync",
+        "refchecker-mcp",
+        "repomix",
+        "roadmap",
+        "rtk",
+        "scientific-skills",
+        "security-audit",
+        "semantic-scholar-mcp",
+        "sentry-mcp",
+        "serena",
+        "stack-profiles",
+        "stratega-impresa",
+        "subagent-template",
+        "superpowers",
+        "taste-skill",
+        "timeline-progetto",
+        "tmux-claude-hatch",
+        "vault-di-progetto",
+        "veeam-linux",
+        "vercel-mcp",
+        "verifica-link",
+        "voicestudio",
+        "voicestudio-mcp",
+        "voltagent-subagents",
+        "vps-baseline",
+        "wshobson-agents",
+        "zotero-mcp"
+      ]
+    }
+  ]
 }
