@@ -175,7 +175,7 @@ if [ "$skipped" -gt 0 ]; then
 fi
 if [ "$unverifiable" -gt 0 ]; then
   echo "[check-links] $unverifiable link Proton con forma corretta ma NON verificabili via HTTP."
-  echo "[check-links] La chiave dopo il # non raggiunge mai il server e /urls/<id> risponde 200 a qualunque identificativo: l'unica verifica reale è aprire il link in una finestra privata."
+  echo "[check-links] La chiave dopo il # non raggiunge mai il server e /urls/<id> risponde 200 a qualunque identificativo: l'unica verifica reale è aprirli in un browser, che fa node tools/check-proton-links.mjs."
 fi
 if [ "${#warned[@]}" -gt 0 ]; then
   echo "[check-links] ${#warned[@]} su $total non raggiungibili a livello di rete:"

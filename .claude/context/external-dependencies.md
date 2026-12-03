@@ -7,7 +7,7 @@ covers-paths:
   - "tools/extract-cv-links.py"
   - "scripts/check-links.ps1"
   - "scripts/check-links.sh"
-last-verified-commit: a6e85c3
+last-verified-commit: 7bf003a
 ---
 
 # Dipendenze esterne e flussi di sincronizzazione

@@ -7,7 +7,7 @@ covers-paths:
   - "altacv.cls"
   - ".latexmkrc"
   - "tex-packages.txt"
-last-verified-commit: a6e85c3
+last-verified-commit: 7bf003a
 ---
 
 # Stack applicativo

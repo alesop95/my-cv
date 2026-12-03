@@ -65,6 +65,20 @@ if ($Clean) {
 
 if (-not (Test-Path $Main)) { throw "[build] File non trovato: $Main" }
 
+# Le immagini incluse da main.tex stanno in attachments/, ignorato da git (ADR-003): in un clone
+# pulito mancano e pdflatex fallisce con un errore oscuro. Dal 2026-12-02 si controllano prima,
+# con un messaggio che dice quale file manca e perche' (voce 10 della roadmap).
+$mainDirCheck = Split-Path -Parent $Main
+$imagePattern = '\x5Cphoto[LR]?\{[^}]*\}\{([^}]+)\}|\x5Cincludegraphics(?:\[[^\]]*\])?\{([^}]+)\}'
+$missingImages = @(Get-Content -LiteralPath $Main -Encoding UTF8 |
+    Where-Object { $_ -notmatch '^\s*%' } |
+    ForEach-Object { [regex]::Matches($_, $imagePattern) } |
+    ForEach-Object { if ($_.Groups[1].Success) { $_.Groups[1].Value } else { $_.Groups[2].Value } } |
+    Where-Object { -not (Test-Path -LiteralPath (Join-Path $mainDirCheck $_)) })
+if ($missingImages.Count -gt 0) {
+    throw "[build] Immagini incluse da main.tex e assenti: $($missingImages -join '; '). La cartella attachments/ non e' versionata (ADR-003): rimettere a mano i file prima di compilare."
+}
+
 function Find-Bin {
     param([string]$Name, [string]$Root)
     $cmd = Get-Command $Name -ErrorAction SilentlyContinue

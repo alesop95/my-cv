@@ -4,12 +4,16 @@ generated-from-branch: main
 generated-date: 2026-07-06
 covers-paths:
   - "main.tex"
-last-verified-commit: a6e85c3
+last-verified-commit: 7bf003a
 ---
 
 # Feature attiva
 
-## Stato al 67c3561 (verificato il 2026-09-08)
+## Stato al 2026-12-02
+
+Il CV è stato rivisto sul censimento dei progetti personali e aziendali (privato, in `_notes/`). Il titolo in testata è diventato «IT Manager, Systems Architect, Applied AI Engineer», sempre non tradotto; fra i progetti aziendali sono entrate due voci, *AI e integrazioni* e *Sicurezza e conformità*, descritte senza nomi di clienti; fra i progetti personali la voce dell'app per matrimoni è confluita nelle web app e la voce AI è diventata *Strumenti di AI e automazione*, con il framework di agent engineering al posto della sincronizzazione PayPal e del tracker delle carte. Le tre lingue compilano su una pagina con zero overfull. I cinque link Proton di `main.tex` sono stati riverificati con `tools/check-proton-links.mjs`.
+
+## Stato al 67c3561 (verificato il 2026-09-08, superato dalla sezione precedente per titolo e progetti)
 
 Non c'è nessuna sezione del CV in lavorazione. Il documento è completo, compila nelle tre lingue e sta su una pagina sola in tutte e tre: quello, non le tre pagine citate ripetutamente nelle cronache qui sotto, è il formato corrente, raggiunto con i commit `07921cc`, `aef38eb` e `aa8284d`. Il layer testuale del PDF è stato reso pulito con `7ea1955`.
 
@@ -17,7 +21,7 @@ Sugli allegati lo stato è cambiato del tutto rispetto alla cronaca di agosto: `
 
 Tutto ciò che segue in questa scheda resta cronologia archiviata delle sessioni del 2026-07-06 e 2026-07-07, conservata perché contiene il razionale di scelte grafiche ancora in vigore. Va letta come storia, non come lavoro aperto, e ogni riferimento a "3 pagine" al suo interno è superato.
 
-Decisione ancora in vigore, da non rimettere in discussione senza motivo: il tagline in testata ("IT manager, Software architect, Sysadmin") non si traduce e resta invariato in tutte e tre le lingue.
+Decisione ancora in vigore, da non rimettere in discussione senza motivo: il tagline in testata (dal 2026-12-02 «IT Manager, Systems Architect, Applied AI Engineer», prima "IT manager, Software architect, Sysadmin") non si traduce e resta invariato in tutte e tre le lingue.
 
 Restano aperti tre punti, tutti di contenuto e nessuno tecnico. "Ongoing studies" è tuttora disattivata con `\iffalse ... \fi` e contiene i segnaposto letterali `aaaaaaa`: si riattiva rimuovendo la coppia `\iffalse` e `\fi` quando il contenuto sarà pronto. La versione spagnola non ha mai avuto una revisione madrelingua, vincolo dichiarato e mai risolto, da sciogliere prima di un uso professionale reale di quella versione. I frammenti Coaching (Onova S.p.A. e Intracademy) restano rimandati per mancanza di esperienza reale da raccontare, mentre la sezione Consultant è stata esclusa in via definitiva per motivi fiscali, non soltanto rimandata.
 

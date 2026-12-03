@@ -237,6 +237,17 @@
       "stato": "rifiutato",
       "data": "2026-12-02",
       "motivo": "duplicherebbe progress.md e decisions.md"
+    },
+    "vault-di-progetto": {
+      "stato": "adottato",
+      "data": "2026-12-02",
+      "motivo": "richiesto dal proprietario il 2026-12-02: vault Obsidian dedicato su memoria, schede e docs; _vault/ ignorato da git, tre plugin di base alle versioni fissate",
+      "file": [
+        {
+          "origine": ".claude/templates/vault-di-progetto/tools/vault-progetto.py",
+          "destinazione": "tools/vault-progetto.py"
+        }
+      ]
     }
   },
   "tornate": [

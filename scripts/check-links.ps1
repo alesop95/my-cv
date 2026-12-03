@@ -243,7 +243,7 @@ if ($skipped.Count -gt 0) {
 }
 if ($unverifiable.Count -gt 0) {
     Write-Host "[check-links] $($unverifiable.Count) link Proton con forma corretta ma NON verificabili via HTTP."
-    Write-Host "[check-links] La chiave dopo il # non raggiunge mai il server e /urls/<id> risponde 200 a qualunque identificativo: l'unica verifica reale e aprire il link in una finestra privata."
+    Write-Host "[check-links] La chiave dopo il # non raggiunge mai il server e /urls/<id> risponde 200 a qualunque identificativo: l'unica verifica reale e aprirli in un browser, che fa node tools/check-proton-links.mjs."
 }
 if ($warned.Count -gt 0) {
     Write-Host "[check-links] $($warned.Count) su $($selected.Count) non raggiungibili a livello di rete:"

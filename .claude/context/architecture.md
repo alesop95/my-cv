@@ -5,7 +5,7 @@ generated-date: 2026-09-04
 covers-paths:
   - "tools/extract-ecosystem.py"
   - "tools/extract-cv-links.py"
-last-verified-commit: a6e85c3
+last-verified-commit: 7bf003a
 ---
 
 # Architettura dell'ecosistema personale
@@ -96,7 +96,7 @@ Per i documenti di archivio che il CV cita, tre funzioni vanno tenute distinte, 
 
 L'assetto deciso il 2026-09-04, che amenda ADR-009 e vive in ADR-010: Proton Drive tiene la raccolta completa in cartelle private e genera link pubblici solo per il sottoinsieme che il CV e le pagine dei progetti citano, coprendo così archivio, pubblicazione e copia fuori sede; `attachments/` di questo repository resta la copia di lavoro locale, ignorata da git per ADR-003 perché non vanno file pesanti su GitHub; Google Drive esce dall'architettura, senza che nulla venga cancellato.
 
-Vincolo da conoscere sulla verifica: un link Proton non si verifica con una richiesta HTTP, perché il percorso `/urls/<id>` risponde 200 a qualunque identificativo e la chiave di decifratura dopo il `#` non raggiunge mai il server. La verifica reale è aprire il link in una finestra privata, e la tabella di stato in `external-links.md` registra per ciascun link se è stata fatta e quando.
+Vincolo da conoscere sulla verifica: un link Proton non si verifica con una richiesta HTTP, perché il percorso `/urls/<id>` risponde 200 a qualunque identificativo e la chiave di decifratura dopo il `#` non raggiunge mai il server. La verifica reale è aprire il link in un browser, che dal 2026-12-02 fa `node tools/check-proton-links.mjs` con `chrome-headless-shell`, e la tabella di stato in `external-links.md` registra per ciascun link se è stata fatta e quando.
 
 ## Vincolo di portabilità
 

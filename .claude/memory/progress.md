@@ -4,6 +4,38 @@
 
 ---
 
+## 2026-12-02 - Schede riallineate, roadmap rigenerata, vault del progetto
+
+Passata di `sync-context` sulle nove schede, ancorate a `a6e85c3`. Drift committato solo in `dev-testing.md`, 29 file sotto `tools/` arrivati con gli allineamenti del template; drift nell'albero di lavoro su `main.tex` e sugli script di build e di verifica dei link. Edit di delta: `current-work.md` con lo stato del 2026-12-02 e il nuovo titolo, `deployment.md` con il controllo delle immagini e `check-proton-links.mjs`, `dev-testing.md` con `chiudi -SoloControlli` e i controlli di progetto, `architecture.md` ed `external-links.md` con la verifica Proton da strumento (le dodici righe della tabella portano ora la data 2026-12-02). Tutte e nove bumpate a `7bf003a`; `verifica-schede.py` dà zero difetti e zero schede superate, `extract-cv-links.py --check` pulito.
+
+Roadmap: le fonti delle voci 12, 13, 14 e 15 citavano numeri di riga di `main.tex` ormai spostati dagli edit del CV, e ora citano ancore stabili (blocco della sezione, macro, riga della lingua); la voce 13 dichiarava lo spagnolo «a 1.5 su 5», il CV dice A1 autovalutato. Rigenerate le due viste in `build/roadmap-2026-12-02.md` e `.html`, quest'ultima da stampare. Restano aperte solo voci di livello 2 e 3, cioè decisioni dell'utente o lavoro in altri repository.
+
+Vault Obsidian del progetto con `tools/vault-progetto.py` (pacchetto `vault-di-progetto`, adottato): `_vault/` con le giunzioni a memoria, contesto e documenti, ignorata da git, tre plugin fissati per SHA-256, `verifica` a zero problemi. Ricognizione degli altri repository: `_vault/` è ignorata ovunque esista; due repository tracciano invece una configurazione `.obsidian/`, uno di proposito per un vault di ricerca e uno senza esclusione, entrambi con lavoro di altre sessioni nell'albero e quindi solo segnalati.
+
+Rapporto di vulnerabilità rimandato a dopo il commit: `stato-vulnerabilita.py` invalida un rapporto scritto su codice non committato.
+
+**Template:** L-004
+
+File toccati: le nove schede di `.claude/context/`, `tools/roadmap-items.yml`, `.gitignore`, `tools/vault-progetto.py`, `.claude/pacchetti.json`, `.claude/memory/index.md`, `.claude/memory/lezioni-template.md`.
+
+---
+
+## 2026-12-02 - CV dal censimento, voci 7, 9, 10, 11 e 26 chiuse
+
+Il CV recepisce il profilo ricavato dal censimento dei progetti di `E:` e `D:` (privato, in `_notes/`). Titolo da «IT manager, Software architect, Sysadmin» a «IT Manager, Systems Architect, Applied AI Engineer»; due voci aziendali nuove, «AI e integrazioni» e «Sicurezza e conformità», con descrizioni anonime; fra i progetti personali la voce dell'app per matrimoni confluisce in «Web app e strumenti», e la voce di AI perde PayPal e il tracker delle carte e guadagna il framework di agent engineering, con il titolo corretto in «Strumenti di AI e automazione» perché i dati personali non ci sono più. La pagina unica ha richiesto quattro giri: inglese e spagnolo erano passati a due pagine, con la sola sezione dei corsi spinta oltre, e sono tornati a una accorciando le voci nuove e, nel solo spagnolo, la voce delle web app. Misura finale dai log di `build/`: una pagina e zero overfull in tutte e tre le lingue.
+
+Voce 11: i due overfull dell'italiano erano «Odoo ERP development», testo inglese rimasto nella variante italiana dei corsi e ora tradotto, e «l'espansione» in ISTAO, che TeX non sillaba dopo l'apostrofo; risolto con un punto di sillabazione esplicito, testo invariato. Voce 10: le quattro build controllano prima di compilare che le immagini incluse da `main.tex` esistano e falliscono con un messaggio che nomina il file e ADR-003; provate su una copia di `main.tex` fuori dalla radice (tutte e quattro si fermano) e sulla build vera (passa). Voce 9: `build-multilang` rilanciato, l'archivio datato ha l'istantanea del 2026-12-02 nelle tre lingue. Voce 26: la correzione dei riquadri MkDocs è nel template e in `tools/md-unwrap.py` di questo progetto, con la fixture.
+
+Voce 7: i dodici link Proton, cinque di `main.tex` e sette di `projects`, aperti con `chrome-headless-shell` pilotato via DevTools Protocol e decifrati tutti. La verifica è ora uno strumento, `tools/check-proton-links.mjs`, che accetta cartelle in più, esce 1 su un link che non si decifra (provato con un identificativo inventato) e non stampa i nomi dei file; `check-links` rimanda a lui. Il controllo HTTP degli altri link: 67 su 67 rispondono, dopo aver ripetuto da solo `tinyurl.com/hundredwords`, che aveva dato 429 per frequenza; la sua destinazione dà 403 a `curl` e si apre nel browser.
+
+Due incidenti di scrittura, entrambi trovati dalla verifica e non dall'esito: una barra rovesciata seguita da `t` in una stringa Python è arrivata su disco come tabulazione davanti a `agline`, e le doppie barre rovesciate passate attraverso la shell arrivano singole, che nel `.ps1` ha prodotto `\p` e un'eccezione di .NET; corretti per byte e con `\x5C`.
+
+**Template:** nessuna
+
+File toccati: `main.tex`, i tre PDF, `scripts/build.ps1`, `scripts/build.sh`, `scripts/build-multilang.ps1`, `scripts/build-multilang.sh`, `scripts/check-links.ps1`, `scripts/check-links.sh`, `tools/check-proton-links.mjs`, `tools/roadmap-items.yml`, `.claude/context/external-links.md`, `progress.md`.
+
+---
+
 ## 2026-12-02 - Ripresa dopo due mesi, gate dei pacchetti, gate automatico all'apertura
 
 Ripresa con `/riprendi`. La verifica ha trovato lo snapshot fermo a `0fb8afc` del 2026-09-28 contro HEAD `c5ff9f8`: in mezzo ci sono 52 commit, tutti allineamenti dal template o «Strumenti di progetto aggiornati», nessuno sul CV, e nessuna voce di work-log li copre dopo quella del 2026-09-30. Gli intervalli non sono ricostruibili oltre i messaggi di commit, che dicono solo che sono passate le propagazioni del template fino a `f8fad53`. Nell'albero restava una modifica alla regione generata di `architecture.md`, prodotta dall'hook di apertura: `D:` da 21 a 27 cartelle, `E:` da 32 a 33 repository con remote.
