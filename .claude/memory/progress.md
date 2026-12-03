@@ -4,6 +4,16 @@
 
 ---
 
+## 2026-12-03 - Voce 37: correzioni di date e fatti nelle pagine dei progetti
+
+Riportate in E:/projects le risposte del proprietario alle domande C15-C28 dell'audit, nelle tre lingue. C15 e C26 dicono il corso, Ingegneria delle telecomunicazioni, e che il progetto MIMO appartiene alla magistrale (pagina e indice accademico). C17 nomina il collaboratore di harmonic-tension-vst3 con il link fornito dal proprietario. C21 e C23 passano a «in corso» (legal-consultant senza data di fine, con l'obiettivo degli studi legali; pw-manager in uso, servizi gratuiti, master password ad alta entropia, dato ricavato dalla documentazione privata del progetto). C24 porta l'inizio di sony-xperia al 2025. C27 riscrive lo spot EOLO come progetto accademico del corso di music production del Politecnico, 09-12/2019, invece di lavoro su commissione. C28 dà allo spettacolo teatrale il periodo 06/2026. C25 e il workshop EFT erano già corretti. Commit del proprietario in projects: 97b9380.
+
+Il generatore delle pagine personali, rilanciato per rigenerare le pagine, ha prodotto anche modifiche estranee: home-recording-training-mixing-setup non più trovato, un doppione di template-claude-developing nell'indice, due repository nuovi da categorizzare. Non sono state tenute: indici e pagine ripristinati, e le tre righe d'indice della voce corrette a mano. La deriva è la nuova voce 39. Restano della 37 la frase rotta del corso di dizione e le pagine aziendali.
+
+**Template:** nessuna
+
+---
+
 ## 2026-12-03 - Voce 33: app-cross-training reso privato e anonimizzato
 
 Il repository esisteva già ed era pubblico, con nome e cognome della persona che ha avuto l'idea e il marchio della sua attività nei file tracciati. Reso privato con l'account personale di gh (verificato PRIVATE, ritorno all'account aziendale); persona sostituita con Persona-A e marchio con un nome generico in 14 file di documentazione, dati e codice, mappa in _notes/.anonymization-map.md del progetto; il materiale originale di terzi in sorgenti/ è ora ignorato; ricerca del nome sui 61 file da committare: nessun riscontro. In projects la pagina dichiara il repository privato. La voce 34 resta al template (L-007).
