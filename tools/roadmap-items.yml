@@ -152,14 +152,6 @@ voci:
     passo: "Decisione del 2026-12-03: un file di pendenze in arrivo per repository, letto all'apertura di sessione da Claude Code e da Codex, proposto al template come lezione."
     fonte: "ADR-019"
 
-  - id: 36
-    livello: 1
-    dove: network-design
-    titolo: Configurazione Obsidian versionata
-    stato: "network-design traccia .obsidian/, che il template tiene fuori da git."
-    passo: "Decisione del 2026-12-03: allinearlo al template quando la sessione aperta su quel repository è chiusa."
-    fonte: "ADR-019"
-
   - id: 38
     livello: 3
     dove: 26 repository personali, template-claude-developing
