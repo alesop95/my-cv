@@ -148,16 +148,8 @@ voci:
     livello: 3
     dove: home-lab-cybersec-networking, spanish-learning
     titolo: Storia pubblica da sanare e controlli contro il ripetersi
-    stato: "home-lab porta il nome del datore di lavoro in 13 righe della storia; spanish-learning pubblica ancora il profilo con campi sanitari (A4, A5)."
+    stato: "Il 2026-12-03 le 13 righe di home-lab e di spanish-learning risultano venire dal template (nome di un repository aziendale e dominio in un esempio). Storie riscritte su copie, con backup mirror fuori da E:, zero residui, stesso numero di commit, HEAD invariato salvo il profilo del learner, ora ignorato e sostituito da un modello. Resta il push forzato dello script consegnato al proprietario e il commit di spanish-learning."
     passo: "Decisione del 2026-12-03: riscrivere la storia con backup, forzare il push, e attivare in entrambi il controllo di anonimizzazione del template prima di ogni commit; le lezioni vanno al template."
-    fonte: "ADR-019"
-
-  - id: 31
-    livello: 3
-    dove: paypal-transaction-data, fiscal-toolkit
-    titolo: Il progetto PayPal confluisce come modulo di fiscal-toolkit
-    stato: "Il 2026-12-03 il codice è copiato in fiscal-toolkit come modulo moduli/paypal, senza il collegamento al foglio, e le pagine di projects sono tolte; la pagina di fiscal-toolkit cita il modulo. Restano i commit dei due repository, l eliminazione del repository GitHub, fatta dall agente dopo il push di fiscal-toolkit, e la rimozione della cartella locale."
-    passo: "Decisione del 2026-12-03: portare il codice utile come modulo opzionale di fiscal-toolkit, senza dati, e poi eliminare il repository GitHub."
     fonte: "ADR-019"
 
   - id: 32
@@ -207,3 +199,11 @@ voci:
     stato: "Risposte del 2026-12-03 a C12-C28 non ancora riportate nelle pagine."
     passo: "C15 Ingegneria delle telecomunicazioni; C17 in collaborazione con un compagno di corso; C20 pulizia del blog; C21 sviluppo da continuare, rivolto a studi legali; C23 in uso e da sviluppare; C24 inizio 2025; C25 mai avviato, da finire; C26 magistrale; C27 resta accademico, corso di music production, 09-12/2019; C28 spettacolo teatrale giugno 2026, workshop EFT dicembre 2025. Le pagine aziendali descrivono il valore del lavoro senza l'organizzazione; il quarto progetto della voce 25 non è in sola lettura (ETL da due gestionali e caselle autorizzate, formato comune, segmentazione, riconciliazione dei clienti, modello locale, lead nel CRM)."
     fonte: "ADR-019; E:/projects/_notes/audit-2026-09-24/DECISIONI.md (privato)"
+
+  - id: 38
+    livello: 3
+    dove: 26 repository personali, template-claude-developing
+    titolo: Nome di un repository aziendale nella storia dei progetti istanziati
+    stato: "Misurato il 2026-12-03: 28 repository personali portano nella storia il nome di un repository aziendale e il dominio dell'azienda, propagati dal template prima del 2026-10-29; i file correnti sono puliti. home-lab e spanish-learning sono trattati nella voce 30."
+    passo: "Proposta al proprietario: la stessa sanatura, con lo strumento della voce 30 reso riusabile nel template (lezione L-010), un repository per volta e con backup."
+    fonte: "L-010; misura con git log -p su tutte le cartelle di E: con remoto personale"
