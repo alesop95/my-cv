@@ -4,6 +4,14 @@
 
 ---
 
+## 2026-12-03 - Voce 33: app-cross-training reso privato e anonimizzato
+
+Il repository esisteva già ed era pubblico, con nome e cognome della persona che ha avuto l'idea e il marchio della sua attività nei file tracciati. Reso privato con l'account personale di gh (verificato PRIVATE, ritorno all'account aziendale); persona sostituita con Persona-A e marchio con un nome generico in 14 file di documentazione, dati e codice, mappa in _notes/.anonymization-map.md del progetto; il materiale originale di terzi in sorgenti/ è ora ignorato; ricerca del nome sui 61 file da committare: nessun riscontro. In projects la pagina dichiara il repository privato. La voce 34 resta al template (L-007).
+
+**Template:** nessuna
+
+---
+
 ## 2026-12-03 - Voci 30 e 35 chiuse: storie sanate committate, controllo sulla crescita dei progetti
 
 Commit del proprietario: spanish-learning 8e13503, home-lab 53803db, my-cv 722f618; cartella locale di paypal-transaction-data rimossa. Voce 30 tolta dalla roadmap; i backup mirror restano sulla postazione fuori da E:, le copie di lavoro nello scratchpad sono tolte. Nuovo `tools/check-crescita-progetti.py` nel controllo di apertura (voce 35): conta i commit dopo la data del censimento privato nei repository di primo livello di E: e D:, esclusi quelli di allineamento del template, e avvisa oltre 30 commit per repository, per un progetto nuovo o per un censimento di più di 45 giorni; dei progetti di D: stampa solo numeri. Misura del 2026-12-03: 18 commit su E: e 3 su D: dopo il censimento del 2026-12-02, nessun avviso; con soglie a 1 e 0 avvisa ed esce 1; due secondi e mezzo. Senza l'esclusione dei commit di allineamento i commit su E: erano 44, quasi tutti passate del template. In spanish-learning chiudi ha segnalato l'assenza di _notes/RESUME-PROMPT.md, non bloccante.

@@ -156,7 +156,7 @@ voci:
     livello: 2
     dove: app-cross-training, projects
     titolo: Repository privato per l'app di allenamento
-    stato: "Il codice non ha repository (C12)."
+    stato: "Il 2026-12-03 il repository esisteva ma era pubblico, con nome e cognome dell ideatore e il marchio della sua attività: reso privato, file anonimizzati (persona come Persona-A, marchio sostituito, mappa in _notes), materiale originale di terzi ignorato, pagina di projects come repository privato. Resta il gate dei pacchetti per lo sviluppo Android alla ripresa del progetto; prima di renderlo pubblico vanno rinominati gli identificatori del codice che portano il marchio e sanata la storia."
     passo: "Decisione del 2026-12-03: anonimizzare la pagina, creare con gh un repository privato sull'account personale e, alla ripresa del progetto, fare il gate dei pacchetti per lo sviluppo Android."
     fonte: "ADR-019"
 
@@ -164,7 +164,7 @@ voci:
     livello: 2
     dove: template-claude-developing
     titolo: Pendenze in arrivo fra repository collegati
-    stato: "Le decisioni prese in un repository per un altro non arrivano da sole alla sessione dell'altro."
+    stato: "Proposta al template come lezione L-007 il 2026-12-03: il meccanismo va scritto nel template, con la parità fra Claude Code e Codex e le prove che la regola parita-client richiede, e arriva qui con l allineamento. Nel frattempo le pendenze verso gli altri repository stanno nelle voci di questa roadmap."
     passo: "Decisione del 2026-12-03: un file di pendenze in arrivo per repository, letto all'apertura di sessione da Claude Code e da Codex, proposto al template come lezione."
     fonte: "ADR-019"
 
