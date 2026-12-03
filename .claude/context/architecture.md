@@ -34,7 +34,7 @@ flowchart TB
     subgraph FONTI["1. Fonti: dove il lavoro reale succede"]
     D_ROOT["X:\ progetti aziendali<br/>28 cartelle, solo contate"]
     VM["VM aziendali su Proxmox<br/>dettaglio nel repo projects"]
-    E_ROOT["E:\ repository personali<br/>33 con remote GitHub<br/>più 6 di infrastruttura"]
+    E_ROOT["E:\ repository personali<br/>31 con remote GitHub<br/>più 6 di infrastruttura"]
     DOCS["Corpus documentali<br/>OneDrive aziendale e sorgenti personali"]
     end
 
@@ -46,7 +46,7 @@ flowchart TB
     end
 
     subgraph SITI["3. Siti pubblicati su GitHub Pages"]
-    S_PROJ["projects<br/>academic 3, company 15, courses 2, personal 34"]
+    S_PROJ["projects<br/>academic 3, company 15, courses 2, personal 32"]
     S_BLOG["blog<br/>13 post, 16 topic di cui 2 con post"]
     S_SKILLS["skills<br/>35 pagine + grafo graphify"]
     end

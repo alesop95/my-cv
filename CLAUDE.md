@@ -63,7 +63,9 @@ tools/extract-cv-links.py     estrae inventario e grafo dei link dal sorgente, r
 tools/extract-ecosystem.py    misura l ecosistema e rigenera il grafo di architettura
 tools/roadmap.py              rigenera la roadmap operativa dallo stato corrente, anche da stampare
 tools/roadmap-items.yml       le voci aperte, ordinate per costo: l unico file della roadmap scritto a mano
-tools/session-check.sh        i quattro controlli di coerenza, invocati dall hook SessionStart
+tools/session-check.sh        i controlli di coerenza, invocati dall hook SessionStart
+tools/check-blog-topics.py    il CV linka solo i topic del blog con articoli
+tools/check-crescita-progetti.py  avvisa quando i progetti sono cresciuti dall ultimo censimento
 tools/md-unwrap.py            applica e verifica la convenzione Markdown a riga sorgente unica
 tools/lint-md-commands.py     linter dei comandi di shell nei blocchi Markdown
 tools/fix-accents.py          converte gli accenti scritti con l'apostrofo in accenti veri
