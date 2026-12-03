@@ -93,7 +93,7 @@ voci:
     dove: lettore-doc
     titolo: Pipeline verso skills-repo, zero cicli eseguiti
     stato: Il passo zero è chiuso dal 2026-09-14, con 19 documenti di CERTs copiati e sanificati in _intermediate/src/OngoingStudies-Certs-sanitized. Il passo uno non è mai partito, verificato il 2026-09-24 dall'assenza di graphify-out in quella cartella. È il collo di bottiglia della voce 12 e dell'aggiornamento della tassonomia.
-    passo: "Decisione del 2026-12-03: completarla da una sessione in lettore-doc. Vincoli: modelli locali con Ollama su GPU, senza lasciare tracce sulla macchina in rete (modelli, cache e log in una cartella dichiarata e rimossa a fine ciclo); da progetto-lavoro-9 si prende solo l'impianto, mai il brand privato né materiale aziendale. Il 2026-12-03 Windows vede su questa postazione solo una grafica integrata Intel e Ollama non è installato: quale GPU usare va chiarito."
+    passo: "Decisione del 2026-12-03: completarla da una sessione in lettore-doc. Vincoli: modelli locali con Ollama su GPU, senza lasciare tracce sulla macchina in rete (modelli, cache e log in una cartella dichiarata e rimossa a fine ciclo); da progetto-lavoro-9 si prende solo l'impianto, mai il brand privato né materiale aziendale. La GPU è quella del servizio Ollama di rete (ADR-019), indirizzo solo nella configurazione privata della macchina: qwen3:14b per estrazione e sintesi, con max-tokens alto perché ragiona prima di rispondere, e bge-m3 per gli embedding multilingue; prima del lotto vero un banco piccolo con bench-correttezza.py. Da progetto-lavoro-9 servono la separazione fra codice e dati sotto una radice esterna dichiarata in configurazione, la tassonomia degli argomenti e le dipendenze minime per Excel, Word e PDF."
     fonte: "E:\\lettore-doc"
 
   - id: 19
@@ -143,3 +143,75 @@ voci:
     stato: Il censimento del 2026-12-02 ha trovato fra i progetti aziendali sei lavori con rilevanza alta o media che il navigatore non presenta, fra cui il verificatore QA delle traduzioni con LLM, il collettore dei log degli amministratori, il benchmark dei modelli locali, l'analisi dati dagli ERP, l'attestazione d'integrità dei documenti e l'acquisizione delle conversazioni. Il CV ora li riassume in due voci che puntano alla pagina dei progetti aziendali.
     passo: Una pagina anonima per ciascuno in docs/company, nelle tre lingue, con la convenzione di _template.md; l'elenco con le etichette sta nel censimento privato di my-cv.
     fonte: "_notes/censimento-progetti-2026-12-02.md (privato), projects/docs/company/"
+
+  - id: 29
+    livello: 3
+    dove: discoteca-api
+    titolo: Repository pubblico con dati di persone, da ritirare
+    stato: "Il repository pubblico contiene ancora un database con cinque utenti e due codici QR personali (A3, verificato il 2026-12-03)."
+    passo: "Decisione del 2026-12-03 (ADR-019): copiare il progetto come esercizio di studio nell'archivio privato del proprietario, togliere i riferimenti nei registri del template e nelle pagine di projects, eliminare il repository GitHub."
+    fonte: "E:/projects/_notes/audit-2026-09-24/DECISIONI.md (privato)"
+
+  - id: 30
+    livello: 3
+    dove: home-lab-cybersec-networking, spanish-learning
+    titolo: Storia pubblica da sanare e controlli contro il ripetersi
+    stato: "home-lab porta il nome del datore di lavoro in 13 righe della storia; spanish-learning pubblica ancora il profilo con campi sanitari (A4, A5)."
+    passo: "Decisione del 2026-12-03: riscrivere la storia con backup, forzare il push, e attivare in entrambi il controllo di anonimizzazione del template prima di ogni commit; le lezioni vanno al template."
+    fonte: "ADR-019"
+
+  - id: 31
+    livello: 3
+    dove: paypal-transaction-data, fiscal-toolkit
+    titolo: Il progetto PayPal confluisce come modulo di fiscal-toolkit
+    stato: "Il repository pubblico contiene il collegamento a un foglio Google con email e identificativo del documento (A6)."
+    passo: "Decisione del 2026-12-03: portare il codice utile come modulo opzionale di fiscal-toolkit, senza dati, e poi eliminare il repository GitHub."
+    fonte: "ADR-019"
+
+  - id: 32
+    livello: 3
+    dove: pok-competitive-teambuilder, retrogame-mod-pok-dev
+    titolo: Il teambuilder confluisce come sottofilone del progetto di modding
+    stato: "Pagina del 06/2026 con interfaccia web non verificata (C22)."
+    passo: "Decisione del 2026-12-03: dopo la chiusura del filone in corso in retrogame-mod-pok-dev, il teambuilder diventa un modulo che costruisce squadre competitive da fonti pubbliche; l'interfaccia web non serve; poi pulizia del repository."
+    fonte: "ADR-019"
+
+  - id: 33
+    livello: 2
+    dove: app-cross-training, projects
+    titolo: Repository privato per l'app di allenamento
+    stato: "Il codice non ha repository (C12)."
+    passo: "Decisione del 2026-12-03: anonimizzare la pagina, creare con gh un repository privato sull'account personale e, alla ripresa del progetto, fare il gate dei pacchetti per lo sviluppo Android."
+    fonte: "ADR-019"
+
+  - id: 34
+    livello: 2
+    dove: template-claude-developing
+    titolo: Pendenze in arrivo fra repository collegati
+    stato: "Le decisioni prese in un repository per un altro non arrivano da sole alla sessione dell'altro."
+    passo: "Decisione del 2026-12-03: un file di pendenze in arrivo per repository, letto all'apertura di sessione da Claude Code e da Codex, proposto al template come lezione."
+    fonte: "ADR-019"
+
+  - id: 35
+    livello: 1
+    dove: my-cv
+    titolo: Controllo di apertura sulla crescita dei progetti
+    stato: "Il censimento dei progetti è del 2026-12-02 e nessun controllo dice quando invecchia."
+    passo: "Decisione del 2026-12-03: un controllo in tools/session-check.sh confronta la data del censimento con i commit successivi dei repository censiti e avvisa quando il CV rischia di essere indietro; i repository aziendali si leggono con l'account aziendale di gh e si torna subito a quello personale."
+    fonte: "ADR-019"
+
+  - id: 36
+    livello: 1
+    dove: cartella-lavoro-1
+    titolo: Configurazione Obsidian versionata
+    stato: "cartella-lavoro-1 traccia .obsidian/, che il template tiene fuori da git."
+    passo: "Decisione del 2026-12-03: allinearlo al template quando la sessione aperta su quel repository è chiusa."
+    fonte: "ADR-019"
+
+  - id: 37
+    livello: 2
+    dove: projects
+    titolo: Correzioni di date e fatti nelle pagine dei progetti
+    stato: "Risposte del 2026-12-03 a C12-C28 non ancora riportate nelle pagine."
+    passo: "C15 Ingegneria delle telecomunicazioni; C17 in collaborazione con un compagno di corso; C20 pulizia del blog; C21 sviluppo da continuare, rivolto a studi legali; C23 in uso e da sviluppare; C24 inizio 2025; C25 mai avviato, da finire; C26 magistrale; C27 resta accademico, corso di music production, 09-12/2019; C28 spettacolo teatrale giugno 2026, workshop EFT dicembre 2025. Le pagine aziendali descrivono il valore del lavoro senza l'organizzazione; il quarto progetto della voce 25 non è in sola lettura (ETL da due gestionali e caselle autorizzate, formato comune, segmentazione, riconciliazione dei clienti, modello locale, lead nel CRM)."
+    fonte: "ADR-019; E:/projects/_notes/audit-2026-09-24/DECISIONI.md (privato)"
