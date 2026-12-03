@@ -4,6 +4,22 @@
 
 ---
 
+## 2026-12-03 - Voce 39 chiusa: generatore delle pagine personali allineato a GitHub
+
+Tre derive trovate rilanciando scripts/update_personal_projects.py in E:/projects. Il doppione di template-claude-developing veniva da E:/template-vulnerabilita-runtime, che ha lo stesso remoto: il generatore ora salta una cartella il cui repository è già stato contato (provato: SKIP stampato, indice a 33 progetti). home-recording-training-mixing-setup non esiste più su GitHub né su E:, eliminato dal proprietario: tolti testi, metadati, categoria e pagine. e-scooter-diagnosys e sync-dev entrano su decisione del proprietario, con testi nelle tre lingue scritti leggendo i loro README e il codice; le tecnologie di e-scooter sono state lette dagli import (RapidOCR, grafici SVG, PDF con chrome-headless-shell) dopo una prima stesura sbagliata. Per sync-dev verificato che la storia non contenga numeri di serie reali né percorsi della postazione. Il limite anonimo dell'API di GitHub era esaurito: il generatore gira con il token dell'account personale letto da gh, senza cambiare l'account attivo. Su richiesta del proprietario di tenere allineati tutti i livelli, censimento e profilo privati portano un paragrafo di aggiornamento; il CV non nomina nessuno dei tre progetti.
+
+**Template:** nessuna
+
+---
+
+## 2026-12-03 - Voce 37 chiusa: corso di dizione e luogo del workshop
+
+Risposte del proprietario su C28: nel video finale del corso di dizione recita un testo di cui aveva scritto soltanto la traccia, come esercizio pratico; il workshop EFT si indica a Fano. Le tre pagine humanities di E:/projects correggono la frase rotta e aggiungono il luogo, commit del proprietario 1e2ead5. La voce 37 esce dalla roadmap; la sua parte sulle pagine aziendali passa nel passo della voce 27.
+
+**Template:** nessuna
+
+---
+
 ## 2026-12-03 - Voce 37: correzioni di date e fatti nelle pagine dei progetti
 
 Riportate in E:/projects le risposte del proprietario alle domande C15-C28 dell'audit, nelle tre lingue. C15 e C26 dicono il corso, Ingegneria delle telecomunicazioni, e che il progetto MIMO appartiene alla magistrale (pagina e indice accademico). C17 nomina il collaboratore di harmonic-tension-vst3 con il link fornito dal proprietario. C21 e C23 passano a «in corso» (legal-consultant senza data di fine, con l'obiettivo degli studi legali; pw-manager in uso, servizi gratuiti, master password ad alta entropia, dato ricavato dalla documentazione privata del progetto). C24 porta l'inizio di sony-xperia al 2025. C27 riscrive lo spot EOLO come progetto accademico del corso di music production del Politecnico, 09-12/2019, invece di lavoro su commissione. C28 dà allo spettacolo teatrale il periodo 06/2026. C25 e il workshop EFT erano già corretti. Commit del proprietario in projects: 97b9380.

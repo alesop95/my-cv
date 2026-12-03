@@ -141,7 +141,7 @@ voci:
     dove: projects
     titolo: Progetti aziendali censiti e assenti dal navigatore
     stato: Il censimento del 2026-12-02 ha trovato fra i progetti aziendali sei lavori con rilevanza alta o media che il navigatore non presenta, fra cui il verificatore QA delle traduzioni con LLM, il collettore dei log degli amministratori, il benchmark dei modelli locali, l'analisi dati dagli ERP, l'attestazione d'integrità dei documenti e l'acquisizione delle conversazioni. Il CV ora li riassume in due voci che puntano alla pagina dei progetti aziendali.
-    passo: Una pagina anonima per ciascuno in docs/company, nelle tre lingue, con la convenzione di _template.md; l'elenco con le etichette sta nel censimento privato di my-cv.
+    passo: "Una pagina anonima per ciascuno in docs/company, nelle tre lingue, con la convenzione di _template.md; l'elenco con le etichette sta nel censimento privato di my-cv. Dalla voce 37, chiusa il 2026-12-03: Le pagine aziendali descrivono il valore del lavoro senza l'organizzazione; il quarto progetto della voce 25 non è in sola lettura (ETL da due gestionali e caselle autorizzate, formato comune, segmentazione, riconciliazione dei clienti, modello locale, lead nel CRM)."
     fonte: "_notes/censimento-progetti-2026-12-02.md (privato), projects/docs/company/"
 
   - id: 32
@@ -175,22 +175,6 @@ voci:
     stato: "network-design traccia .obsidian/, che il template tiene fuori da git."
     passo: "Decisione del 2026-12-03: allinearlo al template quando la sessione aperta su quel repository è chiusa."
     fonte: "ADR-019"
-
-  - id: 37
-    livello: 2
-    dove: projects
-    titolo: Correzioni di date e fatti nelle pagine dei progetti
-    stato: "Il 2026-12-03 riportate in projects (commit 97b9380): C15, C17, C21, C23, C24, C26, C27 e la data dello spettacolo di C28. C25 e il workshop EFT erano già corretti. Restano la frase rotta del corso di dizione (C28), da chiarire col proprietario, e le pagine aziendali."
-    passo: "C28: chiedere che cosa sia stato scritto come esercizio pratico del corso di dizione. Le pagine aziendali descrivono il valore del lavoro senza l'organizzazione; il quarto progetto della voce 25 non è in sola lettura (ETL da due gestionali e caselle autorizzate, formato comune, segmentazione, riconciliazione dei clienti, modello locale, lead nel CRM)."
-    fonte: "ADR-019; E:/projects/_notes/audit-2026-09-24/DECISIONI.md (privato)"
-
-  - id: 39
-    livello: 2
-    dove: projects
-    titolo: Deriva fra il generatore delle pagine personali e GitHub
-    stato: "Misurato il 2026-12-03 rilanciando scripts/update_personal_projects.py: home-recording-training-mixing-setup non è più trovato fra i repository, template-claude-developing compare due volte nell'indice e due repository nuovi (e-scooter-diagnosys, sync-dev) finirebbero in «Da categorizzare». Le modifiche non sono state tenute: indici e pagine sono stati ripristinati e corretti a mano per la voce 37."
-    passo: "Verificare con l'account personale di gh se home-recording sia stato reso privato o eliminato; correggere il doppione nel generatore; decidere categoria, descrizione o esclusione per i due repository nuovi."
-    fonte: "uscita del generatore del 2026-12-03"
 
   - id: 38
     livello: 3
