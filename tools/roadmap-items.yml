@@ -156,7 +156,7 @@ voci:
     livello: 3
     dove: paypal-transaction-data, fiscal-toolkit
     titolo: Il progetto PayPal confluisce come modulo di fiscal-toolkit
-    stato: "Il repository pubblico contiene il collegamento a un foglio Google con email e identificativo del documento (A6)."
+    stato: "Il 2026-12-03 il codice è copiato in fiscal-toolkit come modulo moduli/paypal, senza il collegamento al foglio, e le pagine di projects sono tolte; la pagina di fiscal-toolkit cita il modulo. Restano i commit dei due repository, l eliminazione del repository GitHub, fatta dall agente dopo il push di fiscal-toolkit, e la rimozione della cartella locale."
     passo: "Decisione del 2026-12-03: portare il codice utile come modulo opzionale di fiscal-toolkit, senza dati, e poi eliminare il repository GitHub."
     fonte: "ADR-019"
 
