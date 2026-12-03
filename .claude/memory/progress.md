@@ -4,6 +4,20 @@
 
 ---
 
+## 2026-12-03 - Vault rinominato, allegato con dato personale, rapporto di sicurezza preparato
+
+Il proprietario ha corretto il nome del vault: per sua convenzione del 2026-11-30, nata in un altro progetto e non ancora recepita dal template, la cartella si chiama `_vault` seguito dal nome della radice. Rinominata in `_vaultmy-cv/`, riga del `.gitignore` portata a `_vault*/`, `vault-progetto.py verifica --vault _vaultmy-cv` a zero problemi. Lo strumento del template crea ancora `_vault` per difetto: lezione L-005.
+
+Il dato personale segnalato ieri è stato localizzato senza stamparlo: uno script temporaneo ha aperto i cinque link Proton di `main.tex` e ha cercato la forma del dato nel testo della pagina decifrata, riportando solo l'identificativo del link. Uno su cinque lo contiene. Il dettaglio sta nel rapporto privato in `_notes/sicurezza/`; nella roadmap è la voce 28, scritta senza dire quale file né quale dato.
+
+Rapporto di vulnerabilità: preparato in `_notes/sicurezza/genera-rapporto.py`, privato, che raccoglie le prove e scrive `ultimo-controllo.json`. Non è scritto ancora perché `stato-vulnerabilita.py` invalida un rapporto preso con l'albero sporco; il generatore lo rifiuta da sé finché l'albero non è pulito. Perimetro dichiarato: dipendenze verificate (nessun manifest, solo libreria standard più PyYAML), runtime non verificato (versioni registrate, avvisi non confrontati), host e immagini non applicabili, esposizione e integrità verificate con un rilievo aperto di gravità bassa.
+
+**Template:** L-005
+
+File toccati: `.gitignore`, `tools/roadmap-items.yml`, `.claude/memory/lezioni-template.md`, `.claude/memory/index.md`, questo file.
+
+---
+
 ## 2026-12-02 - Schede riallineate, roadmap rigenerata, vault del progetto
 
 Passata di `sync-context` sulle nove schede, ancorate a `a6e85c3`. Drift committato solo in `dev-testing.md`, 29 file sotto `tools/` arrivati con gli allineamenti del template; drift nell'albero di lavoro su `main.tex` e sugli script di build e di verifica dei link. Edit di delta: `current-work.md` con lo stato del 2026-12-02 e il nuovo titolo, `deployment.md` con il controllo delle immagini e `check-proton-links.mjs`, `dev-testing.md` con `chiudi -SoloControlli` e i controlli di progetto, `architecture.md` ed `external-links.md` con la verifica Proton da strumento (le dodici righe della tabella portano ora la data 2026-12-02). Tutte e nove bumpate a `7bf003a`; `verifica-schede.py` dà zero difetti e zero schede superate, `extract-cv-links.py --check` pulito.
