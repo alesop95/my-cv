@@ -144,14 +144,6 @@ voci:
     passo: Una pagina anonima per ciascuno in docs/company, nelle tre lingue, con la convenzione di _template.md; l'elenco con le etichette sta nel censimento privato di my-cv.
     fonte: "_notes/censimento-progetti-2026-12-02.md (privato), projects/docs/company/"
 
-  - id: 30
-    livello: 3
-    dove: home-lab-cybersec-networking, spanish-learning
-    titolo: Storia pubblica da sanare e controlli contro il ripetersi
-    stato: "Il 2026-12-03 le 13 righe di home-lab e di spanish-learning risultano venire dal template (nome di un repository aziendale e dominio in un esempio). Storie riscritte su copie, con backup mirror fuori da E:, zero residui, stesso numero di commit, HEAD invariato salvo il profilo del learner, ora ignorato e sostituito da un modello. Resta il push forzato dello script consegnato al proprietario e il commit di spanish-learning."
-    passo: "Decisione del 2026-12-03: riscrivere la storia con backup, forzare il push, e attivare in entrambi il controllo di anonimizzazione del template prima di ogni commit; le lezioni vanno al template."
-    fonte: "ADR-019"
-
   - id: 32
     livello: 3
     dove: pok-competitive-teambuilder, retrogame-mod-pok-dev
@@ -174,14 +166,6 @@ voci:
     titolo: Pendenze in arrivo fra repository collegati
     stato: "Le decisioni prese in un repository per un altro non arrivano da sole alla sessione dell'altro."
     passo: "Decisione del 2026-12-03: un file di pendenze in arrivo per repository, letto all'apertura di sessione da Claude Code e da Codex, proposto al template come lezione."
-    fonte: "ADR-019"
-
-  - id: 35
-    livello: 1
-    dove: my-cv
-    titolo: Controllo di apertura sulla crescita dei progetti
-    stato: "Il censimento dei progetti è del 2026-12-02 e nessun controllo dice quando invecchia."
-    passo: "Decisione del 2026-12-03: un controllo in tools/session-check.sh confronta la data del censimento con i commit successivi dei repository censiti e avvisa quando il CV rischia di essere indietro; i repository aziendali si leggono con l'account aziendale di gh e si torna subito a quello personale."
     fonte: "ADR-019"
 
   - id: 36

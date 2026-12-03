@@ -142,7 +142,7 @@ Le due colonne del riepilogo non misurano la stessa cosa, e confonderle è ciò 
 |---|---|---|---|---|
 | `/projects` | `docs/index` | 3 | 6 |  |
 | `/projects/company/` | `docs/company` | 48 | 9 |  |
-| `/projects/personal/` | `docs/personal` | 105 | 108 |  |
+| `/projects/personal/` | `docs/personal` | 99 | 102 |  |
 | `/projects/academic/` | `docs/academic` | 12 | 9 |  |
 | `/projects/courses/` | `docs/courses` | 9 | 24 |  |
 | `/projects/company/network-infrastructure-documentation/` | `docs/company/network-infrastructure-documentation` | 3 | 0 | sottoinsieme della riga di sezione |
@@ -150,7 +150,7 @@ Le due colonne del riepilogo non misurano la stessa cosa, e confonderle è ciò 
 
 Le due righe marcate come sottoinsieme sono pagine di dettaglio che il CV linka direttamente ma che stanno dentro una sezione linkata per intero: le loro colonne non si sommano alle altre, mentre i bersagli restano corretti perché deduplicati per URL.
 
-I 33 repository `github.com` distinti (99 occorrenze nelle pagine `/personal/`, moltiplicate dalle varianti di lingua) sono generati da `scripts/update_personal_projects.py` e valgono un solo nodo aggregato: non sono manutenzione manuale del CV.
+I 31 repository `github.com` distinti (93 occorrenze nelle pagine `/personal/`, moltiplicate dalle varianti di lingua) sono generati da `scripts/update_personal_projects.py` e valgono un solo nodo aggregato: non sono manutenzione manuale del CV.
 
 | Host | Bersagli |
 |---|---|
@@ -162,7 +162,7 @@ I 33 repository `github.com` distinti (99 occorrenze nelle pagine `/personal/`, 
 | `klippel.de` | 1 |
 | `openforce.it` | 1 |
 | `scenia.it` | 1 |
-| `github.com` (aggregato) | 33 |
+| `github.com` (aggregato) | 31 |
 
 | Bersaglio | Host | Pagine che lo citano |
 |---|---|---|
