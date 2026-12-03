@@ -4,6 +4,14 @@
 
 ---
 
+## 2026-12-03 - Voce 31: PayPal confluito come modulo di fiscal-toolkit
+
+In fiscal-toolkit, repository pubblico, nuovo `moduli/paypal/` con i nove file di codice, i due requisiti e le due prove; README e `.env.example` riscritti; credenziali, token, fogli e log del modulo ignorati; indice in CLAUDE.md e voce di work-log. I controlli di chiusura di fiscal-toolkit fallivano già prima per accenti con l'apostrofo e trattini lunghi in 25 file Markdown: normalizzati con gli strumenti del progetto, poi controlli verdi. In projects tolte le pagine del progetto e aggiunta una frase sul modulo alla pagina di fiscal-toolkit nelle tre lingue, negli override e nelle pagine generate.
+
+**Template:** nessuna
+
+---
+
 ## 2026-12-03 - Voce 29 chiusa: repository discoteca-api eliminato
 
 Il proprietario ha committato e pubblicato projects (edc5121). La cancellazione da GitHub era fallita con 403 perché l'account attivo di gh era quello aziendale; l'account personale aveva già lo scope delete_repo. Eseguita con gh auth switch sull'account personale, verificata con gh repo view che risponde repository inesistente, e ritorno all'account aziendale. Voce 29 tolta dalla roadmap. Resta la cartella locale da rimuovere.
