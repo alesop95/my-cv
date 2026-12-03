@@ -255,3 +255,13 @@ Conseguenza: ogni domanda rivolta all'utente e rimasta senza risposta va ripresa
 - Prova: con i tre ammessi esce 0; con un ammesso sostituito da un percorso inesistente esce 1 e riporta sia il PDF tornato fra i riscontri sia l'eccezione invecchiata.
 - Alternative considerate: modificare lo strumento nel progetto, scartata perché l'allineamento lo riporterebbe all'originale o aprirebbe un conflitto; lasciarlo fuori da `chiudi`, scartata perché un controllo non agganciato non protegge niente.
 - Conseguenze: se il template introdurrà una chiave equivalente nello strumento, l'involucro si potrà togliere; la lezione per il template è registrata in `.claude/memory/lezioni-template.md`.
+
+## ADR-018 - Decisioni del proprietario sulla roadmap del 2026-12-03
+
+- Data: 2026-12-03
+- Stato: accettata
+- Contesto: il proprietario ha risposto voce per voce al recap delle pendenze di fine giornata del 2026-12-02.
+- Decisione, del proprietario: la versione spagnola del CV si pubblica e si rivede in seguito (ex voce 13); i frammenti Coaching e Consultant escono dalla roadmap (ex voce 16); il CV linka soltanto i topic del blog che hanno articoli, attraverso le dichiarazioni `\blogconpost` in `main.tex` e il controllo di apertura `tools/check-blog-topics.py` (ex voce 24); l'allegato pubblico con un dato personale nel nome resta com'è, rischio accettato, dettaglio nel rapporto privato di sicurezza (ex voce 28). Sulle voci in altri repository: si procede sulla pipeline di lettore-doc con modelli locali e senza tracce sulla macchina in rete, prendendo da un progetto aziendale solo l'impianto e mai il brand; si aggiunge lo spagnolo al blog; si traducono le pagine di skills; si fa la passata contro i segni di scrittura generata in skills e projects; il blog riceve una revisione completa; folder-sync-watcher si dismette.
+- Prova: `check-blog-topics.py` esce 0 con il solo topic `songwriting` dichiarato ed esce 1 su una dichiarazione senza articoli e su un topic con articoli non dichiarato; le tre lingue compilano su una pagina con zero overfull.
+- Alternative considerate: togliere dal CV gli interessi senza articoli, scartata perché gli interessi restano veri anche senza un articolo che li racconti; tenere i link e scrivere gli articoli mancanti prima, scartata dal proprietario.
+- Conseguenze: un articolo nuovo nel blog compare all'apertura della sessione successiva di my-cv come deriva da correggere con una riga in `main.tex`; se il blog toglie l'articolo di `songwriting`, nessun interesse resta linkato.

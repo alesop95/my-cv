@@ -56,13 +56,23 @@
 % una voce) invece di aggiungere un'iconcina separata dopo di esso: usata in "Interessi" dal
 % 2026-07-14 per togliere le 14 iconcine ripetute a cartella e affidarsi al testo sottolineato
 % come segnale di link, coerente con la nota di condivisione in _notes/cv-sharing-snippet.md.
+% Dal 2026-12-03 (ADR-018) il titolo diventa link solo se il topic ha almeno un articolo nel blog,
+% in entrambe le lingue: lo dichiara una riga \blogconpost{<tag italiano>} qui sotto. Senza
+% dichiarazione l'interesse resta elencato come testo. tools/check-blog-topics.py confronta queste
+% righe con gli articoli reali a ogni apertura di sessione e segnala quando vanno aggiunte o tolte.
 \newcommand{\bloglinkwrap}[3]{%
-  \ifx\CVlanguage\CVlangIT
-    \href{https://alesop95.github.io/blog/it/tag/#1}{#3}%
+  \ifcsname blogconpost-#1\endcsname
+    \ifx\CVlanguage\CVlangIT
+      \href{https://alesop95.github.io/blog/it/tag/#1}{#3}%
+    \else
+      \href{https://alesop95.github.io/blog/en/tags/#2}{#3}%
+    \fi
   \else
-    \href{https://alesop95.github.io/blog/en/tags/#2}{#3}%
+    #3%
   \fi
 }
+\newcommand{\blogconpost}[1]{\expandafter\def\csname blogconpost-#1\endcsname{}}
+\blogconpost{songwriting}
 
 % Icona decorativa con ActualText vuoto, aggiunta il 2026-07-15 (controllo pragmatico ATS): senza
 % alcun ActualText l'icona finisce nel layer testuale del PDF come glifo FontAwesome grezzo, senza

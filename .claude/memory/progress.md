@@ -4,6 +4,34 @@
 
 ---
 
+## 2026-12-03 - Chiusura fermata dalla consegna del template delle 12:06
+
+`chiudi` si è fermato: una passata del template delle 12:06 ha consegnato qui 10 file (regole e norme dei comandi git, due skill, modelli e strumenti dell'allineamento, ricevuta), che aspettano `chiudi-allineamento`. Lanciato a vuoto dal template, `chiudi-allineamento.ps1` risponde «niente da chiudere», perché il suo registro è fermo a una corsa del 2026-11-05. Il commit della sessione passa quindi con `_notes/COMMIT-SCOPE.json`, che comprende i soli 13 file di questa sessione: `verifica-milestone.py` lo accetta e lascia fuori la consegna, intatta. I 10 file del template restano da committare a parte.
+
+**Template:** L-006
+
+File toccati: `.claude/memory/lezioni-template.md`, questo file, `_notes/COMMIT-SCOPE.json` (privato).
+
+---
+
+## 2026-12-03 - Decisioni sulla roadmap, CV che linka solo i topic del blog con articoli
+
+Il proprietario ha risposto voce per voce al recap delle pendenze; le decisioni stanno in ADR-018. Chiuse e tolte dalla roadmap le voci 13 (spagnolo pubblicato, si rivede in seguito), 16 (Coaching e Consultant), 24 (topic del blog) e 28 (allegato con dato personale: rischio accettato). Riscritte con la decisione le voci 12, 14, 15, 18, 19, 20, 21 e 23; la 17 resta da spiegare al proprietario, la 25 e la 27 aspettano le sue risposte.
+
+Voce 24 in pratica: `\bloglinkwrap` in `main.tex` crea il link solo se il topic è dichiarato con `\blogconpost{<tag>}`, altrimenti scrive il titolo come testo. Dichiarato solo `songwriting`, l'unico dei quindici con articoli in entrambe le lingue del blog. Nuovo `tools/check-blog-topics.py` nel controllo di apertura di `tools/session-check.sh`; provato nei due versi (esce 1 con `linux` dichiarato al posto di `songwriting`, con entrambe le derive) e con il blog assente (salta e lo dice). Build trilingue: una pagina, zero overfull; nei PDF restano due link al blog, la radice e `songwriting` (tre annotazioni nello spagnolo, dove il titolo va a capo). Inventario dei link rigenerato: cambiano solo i numeri di riga, e l'inventario continua a elencare come link anche i topic resi testo, approssimazione dichiarata.
+
+Rapporto di sicurezza generato dopo il commit `4efb274`: `stato-vulnerabilita.py` dice «incompleto» per il solo runtime, con un rilievo aperto. Il rilievo ESP-001 è ora chiuso come rischio accettato nel generatore privato; il rapporto va rigenerato dopo il prossimo commit.
+
+Voce 18: il proprietario indica una GPU sulla postazione da usare con Ollama, ma il 2026-12-03 Windows vede solo una grafica integrata Intel UHD e Ollama non è installato (`Get-CimInstance Win32_VideoController`, `Get-Command ollama`). Da chiarire prima di cominciare.
+
+Due incidenti di scrittura, trovati rileggendo: frasi YAML con «: » dentro un valore non quotato rompono il file (corretto quotando), e una barra rovesciata passata attraverso la shell è arrivata in `dev-testing.md` come carattere di controllo davanti a `logconpost` (corretto per byte, nessun altro carattere di controllo nei file toccati).
+
+**Template:** nessuna
+
+File toccati: `main.tex`, i tre PDF, `tools/check-blog-topics.py`, `tools/session-check.sh`, `tools/roadmap-items.yml`, `.claude/context/dev-testing.md`, `.claude/context/external-links.md`, `.claude/memory/decisions.md`, `.claude/memory/index.md`, questo file.
+
+---
+
 ## 2026-12-03 - Vault rinominato, allegato con dato personale, rapporto di sicurezza preparato
 
 Il proprietario ha corretto il nome del vault: per sua convenzione del 2026-11-30, nata in un altro progetto e non ancora recepita dal template, la cartella si chiama `_vault` seguito dal nome della radice. Rinominata in `_vaultmy-cv/`, riga del `.gitignore` portata a `_vault*/`, `vault-progetto.py verifica --vault _vaultmy-cv` a zero problemi. Lo strumento del template crea ancora `_vault` per difetto: lezione L-005.
