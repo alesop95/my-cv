@@ -59,6 +59,18 @@ fi
 
 [ -f "$MAIN" ] || { echo "[build] File non trovato: $MAIN" >&2; exit 1; }
 
+# Le immagini incluse da main.tex stanno in attachments/, ignorato da git (ADR-003): in un clone
+# pulito mancano e pdflatex fallisce con un errore oscuro. Dal 2026-12-02 si controllano prima,
+# con un messaggio che dice quale file manca e perche' (voce 10 della roadmap).
+missing_images=$(grep -v '^[[:space:]]*%' "$MAIN" \
+    | grep -oE '(photo[LR]?\{[^}]*\}|includegraphics(\[[^]]*\])?)\{[^}]+\}' \
+    | sed -E 's/.*\{([^}]+)\}$/\1/' \
+    | while IFS= read -r img; do [ -e "$(dirname -- "$MAIN")/$img" ] || printf '%s; ' "$img"; done)
+if [ -n "$missing_images" ]; then
+    echo "[build] Immagini incluse da main.tex e assenti: ${missing_images}la cartella attachments/ non e' versionata (ADR-003): rimettere a mano i file prima di compilare." >&2
+    exit 1
+fi
+
 find_pdflatex() {
   if command -v pdflatex >/dev/null 2>&1; then command -v pdflatex; return 0; fi
   for p in "$TEX_DIR"/bin/*/pdflatex; do

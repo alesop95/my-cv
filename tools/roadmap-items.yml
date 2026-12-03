@@ -55,54 +55,22 @@ livelli:
   3: "Fuori da my-cv, ma è da qui che dipende il resto"
 
 voci:
-  - id: 7
-    livello: 1
-    dove: my-cv, projects
-    titolo: Riverifica a mano dei dodici link Proton
-    stato: Un link Proton non è verificabile in HTTP, perché l'identificativo risponde sempre e la chiave dopo il cancelletto non raggiunge mai il server. L'ultima prova end-to-end è del 2026-09-08.
-    passo: Aprire i cinque di main.tex e i sette delle pagine di projects in finestra privata, uno per uno.
-    fonte: "main.tex righe 555, 564, 573, 583, 600"
-
-  - id: 9
-    livello: 1
-    dove: my-cv
-    titolo: L'archivio datato non ha più il valore che ADR-005 gli assegna
-    stato: dated-builds/ contiene solo istantanee di luglio, cioè l'edizione a tre pagine con i link vecchi, e build-multilang non gira da due mesi e mezzo.
-    passo: Rilanciarlo per avere un'istantanea dell'edizione corrente, oppure ritirare ADR-005.
-    fonte: "dated-builds/, scripts/build-multilang.ps1"
-
-  - id: 10
-    livello: 1
-    dove: my-cv
-    titolo: Un clone pulito non compila
-    stato: La foto della testata vive in attachments/, che è ignorato da git per ADR-003. L'assenza si manifesta come un errore oscuro di pdflatex.
-    passo: Un controllo in testa alle due build che fallisca con un messaggio esplicito.
-    fonte: "main.tex riga 248, .claude/context/STACK.md"
-
-  - id: 11
-    livello: 1
-    dove: my-cv
-    titolo: Due overfull hbox nel solo italiano
-    stato: Sotto la soglia visibile, 0,65 punti nei corsi e 1,82 punti nella descrizione ISTAO, ma nessun file di memoria li menziona.
-    passo: Correggerli o dichiararli accettati, non lasciarli taciuti.
-    fonte: "build/cv-sopranzi-alessio-it.log"
-
   - id: 12
     livello: 2
     dove: my-cv
     titolo: Sezione Ongoing studies disattivata
     stato: L'unico blocco spento del documento, con segnaposto letterali e un titolo monolingue. Il materiale esiste, non è selezionato.
     passo: Scrivere il contenuto quando la voce 18 produce evidenza pubblicata.
-    fonte: "main.tex righe 455-464"
+    fonte: "main.tex, blocco iffalse della sezione Ongoing studies"
     sonda: "presente:main.tex:iffalse"
 
   - id: 13
     livello: 2
     dove: my-cv
     titolo: Lo spagnolo non ha mai avuto revisione madrelingua
-    stato: Il rischio di merito più rilevante ancora aperto. Il CV stesso dichiara lo spagnolo come lingua di studio in corso, a 1.5 su 5.
+    stato: Il rischio di merito più rilevante ancora aperto. Il CV stesso dichiara lo spagnolo come lingua di studio in corso, livello A1 autovalutato.
     passo: Decidere esplicitamente se pubblicare quella versione, invece di lasciarla sospesa.
-    fonte: "main.tex riga 664, roadmap.md Fase 5"
+    fonte: "main.tex, riga della lingua Spagnolo nella sezione Lingue; roadmap.md Fase 5"
 
   - id: 14
     livello: 2
@@ -110,7 +78,7 @@ voci:
     titolo: Le macro del blog hanno due lingue e non tre
     stato: Nella versione spagnola i quindici interessi linkano le topic page inglesi, perché il blog ha due lingue.
     passo: Accettarlo e scriverlo, oppure aggiungere la terza lingua al blog.
-    fonte: "main.tex righe 47-53 e 59-65"
+    fonte: "main.tex, macro bloglink e bloglinkwrap"
 
   - id: 15
     livello: 2
@@ -118,7 +86,7 @@ voci:
     titolo: Le certificazioni non hanno una sezione propria
     stato: Sono annegate nel paragrafo Org-A e in Istruzione, e una decina di attestati in attachments/ non compare affatto.
     passo: Decidere se aggiungerle, sapendo che ogni aggiunta va compensata con un taglio e provata prima sullo spagnolo.
-    fonte: "main.tex righe 323 e 600, attachments/"
+    fonte: "main.tex, voce IT governance di Org-A e sezione Istruzione; attachments/"
 
   - id: 16
     livello: 2
@@ -192,10 +160,10 @@ voci:
     passo: Rispondere alle domande aperte di DECISIONI.md; per la privacy, verificare prima la visibilità di ciascun repository su GitHub.
     fonte: "projects/_notes/audit-2026-09-24/DECISIONI.md"
 
-  - id: 26
-    livello: 1
-    dove: template-claude-developing
-    titolo: md-unwrap unisce il corpo dei riquadri MkDocs al titolo
-    stato: Trovato il 2026-09-28 su projects. Un riquadro scritto come titolo seguito da righe rientrate viene srotolato su una riga sola, e MkDocs smette di riconoscerlo. L'oracolo di rendering non se ne accorge, perché markdown-it non conosce i riquadri. La pagina di Prodotto-A era rotta così da agosto nelle tre lingue.
-    passo: "Corretto nel template il 2026-09-29 (riconoscimento di !!!, ??? e ???+ con corpo rientrato verbatim; fixture riquadro-mkdocs fallita prima e passata dopo, suite 109 su 109, check su docs/company di projects: 0 da modificare), non ancora committato. Resta: commit del template, poi allinea-tutti -Applica per portarlo qui e nei progetti; fino ad allora non lanciare md-unwrap in scrittura su docs/company di projects."
-    fonte: "tools/md-unwrap.py; projects/docs/company/translation-service-portal.md"
+  - id: 27
+    livello: 3
+    dove: projects
+    titolo: Progetti aziendali censiti e assenti dal navigatore
+    stato: Il censimento del 2026-12-02 ha trovato fra i progetti aziendali sei lavori con rilevanza alta o media che il navigatore non presenta, fra cui il verificatore QA delle traduzioni con LLM, il collettore dei log degli amministratori, il benchmark dei modelli locali, l'analisi dati dagli ERP, l'attestazione d'integrità dei documenti e l'acquisizione delle conversazioni. Il CV ora li riassume in due voci che puntano alla pagina dei progetti aziendali.
+    passo: Una pagina anonima per ciascuno in docs/company, nelle tre lingue, con la convenzione di _template.md; l'elenco con le etichette sta nel censimento privato di my-cv.
+    fonte: "_notes/censimento-progetti-2026-12-02.md (privato), projects/docs/company/"

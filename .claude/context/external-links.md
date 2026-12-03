@@ -6,7 +6,7 @@ covers-paths:
   - "main.tex"
   - "altacv.cls"
   - "tools/extract-cv-links.py"
-last-verified-commit: a6e85c3
+last-verified-commit: 7bf003a
 ---
 
 # Inventario dei link citati dal CV
@@ -53,88 +53,88 @@ Le due colonne del riepilogo non misurano la stessa cosa, e confonderle è ciò 
 
 | URL | Riga | Sezione del CV | Nota |
 |---|---|---|---|
-| `https://github.com/alesop95` | 265 | Header |  |
-| `https://github.com/asopranzi-intrawelt` | 266 | Header |  |
-| `https://linkedin.com/in/alessio-sopranzi` | 264 | Header |  |
-| `mailto:alessio.sopranzi.95@gmail.com` | 261 | Header |  |
-| `tel:+39 3201950043` | 262 | Header |  |
+| `https://github.com/alesop95` | 268 | Header |  |
+| `https://github.com/asopranzi-intrawelt` | 269 | Header |  |
+| `https://linkedin.com/in/alessio-sopranzi` | 267 | Header |  |
+| `mailto:alessio.sopranzi.95@gmail.com` | 264 | Header |  |
+| `tel:+39 3201950043` | 265 | Header |  |
 
 ### skills-repo (6)
 
 | URL | Riga | Sezione del CV | Nota |
 |---|---|---|---|
-| `https://alesop95.github.io/skills/` | 324, 753 | Esperienza lavorativa, Skills |  |
-| `https://alesop95.github.io/skills/technical/infrastructure/infrastructure-virtualization/` | 320 | Esperienza lavorativa |  |
-| `https://alesop95.github.io/skills/technical/management/leadership-management/` | 321 | Esperienza lavorativa |  |
-| `https://alesop95.github.io/skills/technical/management/project-planning-scheduling/` | 319 | Esperienza lavorativa |  |
-| `https://alesop95.github.io/skills/technical/security/cybersecurity-it-governance/` | 323 | Esperienza lavorativa |  |
-| `https://alesop95.github.io/skills/technical/software-engineering/fullstack-development-devops/` | 322 | Esperienza lavorativa |  |
+| `https://alesop95.github.io/skills/` | 327, 759 | Esperienza lavorativa, Skills |  |
+| `https://alesop95.github.io/skills/technical/infrastructure/infrastructure-virtualization/` | 323 | Esperienza lavorativa |  |
+| `https://alesop95.github.io/skills/technical/management/leadership-management/` | 324 | Esperienza lavorativa |  |
+| `https://alesop95.github.io/skills/technical/management/project-planning-scheduling/` | 322 | Esperienza lavorativa |  |
+| `https://alesop95.github.io/skills/technical/security/cybersecurity-it-governance/` | 326 | Esperienza lavorativa |  |
+| `https://alesop95.github.io/skills/technical/software-engineering/fullstack-development-devops/` | 325 | Esperienza lavorativa |  |
 
 ### projects (8)
 
 | URL | Riga | Sezione del CV | Nota |
 |---|---|---|---|
-| `https://alesop95.github.io/projects` | 268 | Header |  |
-| `https://alesop95.github.io/projects/academic/` | 437 | Progetti principali |  |
-| `https://alesop95.github.io/projects/company/` | 402 | Progetti principali |  |
-| `https://alesop95.github.io/projects/company/network-infrastructure-documentation/` | 637 | Di cosa sono fiero |  |
-| `https://alesop95.github.io/projects/courses/` | 506 | Corsi ed eventi |  |
-| `https://alesop95.github.io/projects/personal/` | 416 | Progetti principali |  |
-| `https://alesop95.github.io/projects/personal/harmony-book/` | 707 | Interessi |  |
-| `https://alesop95.github.io/projects/personal/spanish-learning/` | 664 | Lingue |  |
+| `https://alesop95.github.io/projects` | 271 | Header |  |
+| `https://alesop95.github.io/projects/academic/` | 443 | Progetti principali |  |
+| `https://alesop95.github.io/projects/company/` | 405 | Progetti principali |  |
+| `https://alesop95.github.io/projects/company/network-infrastructure-documentation/` | 643 | Di cosa sono fiero |  |
+| `https://alesop95.github.io/projects/courses/` | 512 | Corsi ed eventi |  |
+| `https://alesop95.github.io/projects/personal/` | 423 | Progetti principali |  |
+| `https://alesop95.github.io/projects/personal/harmony-book/` | 713 | Interessi |  |
+| `https://alesop95.github.io/projects/personal/spanish-learning/` | 670 | Lingue |  |
 
 ### blog (16)
 
 | URL | Riga | Sezione del CV | Nota |
 |---|---|---|---|
-| `https://alesop95.github.io/blog` | 267 | Header |  |
-| `https://alesop95.github.io/blog/it/tag/analisi-dati` | 719 | Interessi | tag `analisi-dati` / `data-analysis` - EN/ES: `https://alesop95.github.io/blog/en/tags/data-analysis` |
-| `https://alesop95.github.io/blog/it/tag/android` | 717 | Interessi | tag `android` / `android` - EN/ES: `https://alesop95.github.io/blog/en/tags/android` |
-| `https://alesop95.github.io/blog/it/tag/audiofilia` | 708 | Interessi | tag `audiofilia` / `audiophile` - EN/ES: `https://alesop95.github.io/blog/en/tags/audiophile` |
-| `https://alesop95.github.io/blog/it/tag/collezionismo` | 711 | Interessi | tag `collezionismo` / `collecting` - EN/ES: `https://alesop95.github.io/blog/en/tags/collecting` |
-| `https://alesop95.github.io/blog/it/tag/ecosistema-digitale` | 716 | Interessi | tag `ecosistema-digitale` / `digital-ecosystem` - EN/ES: `https://alesop95.github.io/blog/en/tags/digital-ecosystem` |
-| `https://alesop95.github.io/blog/it/tag/finanza-personale` | 709 | Interessi | tag `finanza-personale` / `personal-finance` - EN/ES: `https://alesop95.github.io/blog/en/tags/personal-finance` |
-| `https://alesop95.github.io/blog/it/tag/linux` | 715 | Interessi | tag `linux` / `linux` - EN/ES: `https://alesop95.github.io/blog/en/tags/linux` |
-| `https://alesop95.github.io/blog/it/tag/ottimizzazione-domestica` | 714 | Interessi | tag `ottimizzazione-domestica` / `home-optimization` - EN/ES: `https://alesop95.github.io/blog/en/tags/home-optimization` |
-| `https://alesop95.github.io/blog/it/tag/pedagogia` | 721 | Interessi | tag `pedagogia` / `education-theory` - EN/ES: `https://alesop95.github.io/blog/en/tags/education-theory` |
-| `https://alesop95.github.io/blog/it/tag/psicologia` | 713 | Interessi | tag `psicologia` / `psychology` - EN/ES: `https://alesop95.github.io/blog/en/tags/psychology` |
-| `https://alesop95.github.io/blog/it/tag/puzzle` | 720 | Interessi | tag `puzzle` / `puzzles` - EN/ES: `https://alesop95.github.io/blog/en/tags/puzzles` |
-| `https://alesop95.github.io/blog/it/tag/ripetizioni` | 712 | Interessi | tag `ripetizioni` / `teaching` - EN/ES: `https://alesop95.github.io/blog/en/tags/teaching` |
-| `https://alesop95.github.io/blog/it/tag/songwriting` | 722 | Interessi | tag `songwriting` / `songwriting` - EN/ES: `https://alesop95.github.io/blog/en/tags/songwriting` |
-| `https://alesop95.github.io/blog/it/tag/stampa-3d` | 718 | Interessi | tag `stampa-3d` / `3d-printing` - EN/ES: `https://alesop95.github.io/blog/en/tags/3d-printing` |
-| `https://alesop95.github.io/blog/it/tag/videogiochi` | 710 | Interessi | tag `videogiochi` / `gaming` - EN/ES: `https://alesop95.github.io/blog/en/tags/gaming` |
+| `https://alesop95.github.io/blog` | 270 | Header |  |
+| `https://alesop95.github.io/blog/it/tag/analisi-dati` | 725 | Interessi | tag `analisi-dati` / `data-analysis` - EN/ES: `https://alesop95.github.io/blog/en/tags/data-analysis` |
+| `https://alesop95.github.io/blog/it/tag/android` | 723 | Interessi | tag `android` / `android` - EN/ES: `https://alesop95.github.io/blog/en/tags/android` |
+| `https://alesop95.github.io/blog/it/tag/audiofilia` | 714 | Interessi | tag `audiofilia` / `audiophile` - EN/ES: `https://alesop95.github.io/blog/en/tags/audiophile` |
+| `https://alesop95.github.io/blog/it/tag/collezionismo` | 717 | Interessi | tag `collezionismo` / `collecting` - EN/ES: `https://alesop95.github.io/blog/en/tags/collecting` |
+| `https://alesop95.github.io/blog/it/tag/ecosistema-digitale` | 722 | Interessi | tag `ecosistema-digitale` / `digital-ecosystem` - EN/ES: `https://alesop95.github.io/blog/en/tags/digital-ecosystem` |
+| `https://alesop95.github.io/blog/it/tag/finanza-personale` | 715 | Interessi | tag `finanza-personale` / `personal-finance` - EN/ES: `https://alesop95.github.io/blog/en/tags/personal-finance` |
+| `https://alesop95.github.io/blog/it/tag/linux` | 721 | Interessi | tag `linux` / `linux` - EN/ES: `https://alesop95.github.io/blog/en/tags/linux` |
+| `https://alesop95.github.io/blog/it/tag/ottimizzazione-domestica` | 720 | Interessi | tag `ottimizzazione-domestica` / `home-optimization` - EN/ES: `https://alesop95.github.io/blog/en/tags/home-optimization` |
+| `https://alesop95.github.io/blog/it/tag/pedagogia` | 727 | Interessi | tag `pedagogia` / `education-theory` - EN/ES: `https://alesop95.github.io/blog/en/tags/education-theory` |
+| `https://alesop95.github.io/blog/it/tag/psicologia` | 719 | Interessi | tag `psicologia` / `psychology` - EN/ES: `https://alesop95.github.io/blog/en/tags/psychology` |
+| `https://alesop95.github.io/blog/it/tag/puzzle` | 726 | Interessi | tag `puzzle` / `puzzles` - EN/ES: `https://alesop95.github.io/blog/en/tags/puzzles` |
+| `https://alesop95.github.io/blog/it/tag/ripetizioni` | 718 | Interessi | tag `ripetizioni` / `teaching` - EN/ES: `https://alesop95.github.io/blog/en/tags/teaching` |
+| `https://alesop95.github.io/blog/it/tag/songwriting` | 728 | Interessi | tag `songwriting` / `songwriting` - EN/ES: `https://alesop95.github.io/blog/en/tags/songwriting` |
+| `https://alesop95.github.io/blog/it/tag/stampa-3d` | 724 | Interessi | tag `stampa-3d` / `3d-printing` - EN/ES: `https://alesop95.github.io/blog/en/tags/3d-printing` |
+| `https://alesop95.github.io/blog/it/tag/videogiochi` | 716 | Interessi | tag `videogiochi` / `gaming` - EN/ES: `https://alesop95.github.io/blog/en/tags/gaming` |
 
 ### Proton Drive (5)
 
 | URL | Riga | Sezione del CV | Nota |
 |---|---|---|---|
-| `https://drive.proton.me/urls/7SBW3DYAHR#buQVD8BaWWFt` | 600 | Istruzione |  |
-| `https://drive.proton.me/urls/7TATA1QNPM#no37osQdgl8W` | 573 | Istruzione |  |
-| `https://drive.proton.me/urls/B21CAEJ2FC#PGIa6X2RwsOs` | 555 | Istruzione |  |
-| `https://drive.proton.me/urls/BNH881T9J4#Qx6e2d0KNf2j` | 583 | Istruzione |  |
-| `https://drive.proton.me/urls/VG4VKJEG7G#97SFMKdZe3OC` | 564 | Istruzione |  |
+| `https://drive.proton.me/urls/7SBW3DYAHR#buQVD8BaWWFt` | 606 | Istruzione |  |
+| `https://drive.proton.me/urls/7TATA1QNPM#no37osQdgl8W` | 579 | Istruzione |  |
+| `https://drive.proton.me/urls/B21CAEJ2FC#PGIa6X2RwsOs` | 561 | Istruzione |  |
+| `https://drive.proton.me/urls/BNH881T9J4#Qx6e2d0KNf2j` | 589 | Istruzione |  |
+| `https://drive.proton.me/urls/VG4VKJEG7G#97SFMKdZe3OC` | 570 | Istruzione |  |
 
 ### Redirect tinyurl (8)
 
 | URL | Riga | Sezione del CV | Nota |
 |---|---|---|---|
-| `https://tinyurl.com/Intrawelt-location` | 308 | Esperienza lavorativa |  |
-| `https://tinyurl.com/cerolini` | 392 | Esperienza lavorativa |  |
-| `https://tinyurl.com/clementoni-location` | 338 | Esperienza lavorativa |  |
-| `https://tinyurl.com/clementoni-site` | 335 | Esperienza lavorativa |  |
-| `https://tinyurl.com/elettromedia-location` | 358 | Esperienza lavorativa |  |
-| `https://tinyurl.com/elettromedia-site` | 355 | Esperienza lavorativa |  |
-| `https://tinyurl.com/h0mem1` | 263 | Header |  |
-| `https://tinyurl.com/hundredwords` | 642 | Di cosa sono fiero |  |
+| `https://tinyurl.com/Intrawelt-location` | 311 | Esperienza lavorativa |  |
+| `https://tinyurl.com/cerolini` | 395 | Esperienza lavorativa |  |
+| `https://tinyurl.com/clementoni-location` | 341 | Esperienza lavorativa |  |
+| `https://tinyurl.com/clementoni-site` | 338 | Esperienza lavorativa |  |
+| `https://tinyurl.com/elettromedia-location` | 361 | Esperienza lavorativa |  |
+| `https://tinyurl.com/elettromedia-site` | 358 | Esperienza lavorativa |  |
+| `https://tinyurl.com/h0mem1` | 266 | Header |  |
+| `https://tinyurl.com/hundredwords` | 648 | Di cosa sono fiero |  |
 
 ### Siti di terze parti (4)
 
 | URL | Riga | Sezione del CV | Nota |
 |---|---|---|---|
-| `https://intrawelt.com` | 305 | Esperienza lavorativa |  |
-| `https://scenia.it/` | 406 | Progetti principali |  |
-| `https://www.labilia.it/` | 391 | Esperienza lavorativa |  |
-| `https://www.rgsound.it/stampa/p-id-45507.html` | 643 | Di cosa sono fiero |  |
+| `https://intrawelt.com` | 308 | Esperienza lavorativa |  |
+| `https://scenia.it/` | 409 | Progetti principali |  |
+| `https://www.labilia.it/` | 394 | Esperienza lavorativa |  |
+| `https://www.rgsound.it/stampa/p-id-45507.html` | 649 | Di cosa sono fiero |  |
 
 ### Secondo salto: pagine di dettaglio in `projects`
 
@@ -250,22 +250,24 @@ Un link condiviso di Proton non si verifica con una richiesta HTTP, e il motivo 
 
 | Link | Documento | Citato da | Verifica end-to-end |
 |---|---|---|---|
-| `drive.proton.me/urls/7SBW3DYAHR` | Certificato Percorso formativo 24 CFU | `main.tex` | 2026-09-08, apre |
-| `drive.proton.me/urls/B21CAEJ2FC` | Supplemento al diploma magistrale | `main.tex` | 2026-09-08, apre |
-| `drive.proton.me/urls/BNH881T9J4` | Attestato Master ISTAO | `main.tex` | 2026-09-08, apre |
-| `drive.proton.me/urls/VG4VKJEG7G` | Tesi magistrale | `main.tex` | 2026-09-08, apre |
-| `drive.proton.me/urls/7TATA1QNPM` | Tesi triennale | `main.tex` | 2026-09-08, apre |
-| `drive.proton.me/urls/2AEP8NSDQM` | Attestato corso dizione e public speaking | `courses/humanities.md` | 2026-09-08, apre |
-| `drive.proton.me/urls/6KWFM3136M` | Video finale del corso di dizione | `courses/humanities.md` | 2026-09-08, apre |
-| `drive.proton.me/urls/JSZYEDPC3G` | Certificato Masterclass arrangiamento | `courses/technical-training.md` | 2026-09-08, apre |
-| `drive.proton.me/urls/G8Q023T4DR` | Certificato K-ACADEMY | `courses/technical-training.md` | 2026-09-08, apre |
-| `drive.proton.me/urls/X17ZP29GR4` | Channel Estimation MIMO | `academic/channel-estimation-mimo.md` | 2026-09-08, apre |
-| `drive.proton.me/urls/KHMJ76J6RR` | Modello Spiral Array, VST3 | `personal/harmonic-tension-vst3.md` (3 lingue) | 2026-09-08, apre |
-| `drive.proton.me/urls/TYRNWAFCW0` | Spot televisivo EOLO | `academic/eolo-tv-spot.md` | 2026-09-08, apre |
+| `drive.proton.me/urls/7SBW3DYAHR` | Certificato Percorso formativo 24 CFU | `main.tex` | 2026-12-02, apre (`check-proton-links.mjs`) |
+| `drive.proton.me/urls/B21CAEJ2FC` | Supplemento al diploma magistrale | `main.tex` | 2026-12-02, apre (`check-proton-links.mjs`) |
+| `drive.proton.me/urls/BNH881T9J4` | Attestato Master ISTAO | `main.tex` | 2026-12-02, apre (`check-proton-links.mjs`) |
+| `drive.proton.me/urls/VG4VKJEG7G` | Tesi magistrale | `main.tex` | 2026-12-02, apre (`check-proton-links.mjs`) |
+| `drive.proton.me/urls/7TATA1QNPM` | Tesi triennale | `main.tex` | 2026-12-02, apre (`check-proton-links.mjs`) |
+| `drive.proton.me/urls/2AEP8NSDQM` | Attestato corso dizione e public speaking | `courses/humanities.md` | 2026-12-02, apre (`check-proton-links.mjs`) |
+| `drive.proton.me/urls/6KWFM3136M` | Video finale del corso di dizione | `courses/humanities.md` | 2026-12-02, apre (`check-proton-links.mjs`) |
+| `drive.proton.me/urls/JSZYEDPC3G` | Certificato Masterclass arrangiamento | `courses/technical-training.md` | 2026-12-02, apre (`check-proton-links.mjs`) |
+| `drive.proton.me/urls/G8Q023T4DR` | Certificato K-ACADEMY | `courses/technical-training.md` | 2026-12-02, apre (`check-proton-links.mjs`) |
+| `drive.proton.me/urls/X17ZP29GR4` | Channel Estimation MIMO | `academic/channel-estimation-mimo.md` | 2026-12-02, apre (`check-proton-links.mjs`) |
+| `drive.proton.me/urls/KHMJ76J6RR` | Modello Spiral Array, VST3 | `personal/harmonic-tension-vst3.md` (3 lingue) | 2026-12-02, apre (`check-proton-links.mjs`) |
+| `drive.proton.me/urls/TYRNWAFCW0` | Spot televisivo EOLO | `academic/eolo-tv-spot.md` | 2026-12-02, apre (`check-proton-links.mjs`) |
 
 I dodici link precedenti a questa tabella sono stati invalidati dalla riorganizzazione di Proton del 2026-09-07: un link è legato alla copia specifica del file, e spostare la copia lo rompe. Rigenerati e riverificati tutti insieme, il che ha anche chiuso il debito dei tre link del 2026-07-15 che non erano mai stati verificati end-to-end.
 
 Tutti e dodici sono verificati. I tre migrati il 2026-07-15 non lo erano mai stati: all'epoca la conferma si era basata su uno stato HTTP 2xx, che per un link Proton non prova niente, e il difetto è emerso solo il 2026-09-04, quando sono stati aperti in finestra privata insieme ai due delle tesi. Vale conservare l'episodio come regola operativa: un link Proton nuovo si considera buono solo dopo essere stato aperto una volta senza autenticazione, e la lunghezza della chiave riportata da `check-links` serve a intercettare il caso più frequente di link inservibile, cioè il troncamento nel copia-incolla, che si è verificato davvero sulla tesi magistrale.
+
+Dal 2026-12-02 la verifica end-to-end non è più solo manuale: `node tools/check-proton-links.mjs` apre ogni link in `chrome-headless-shell`, aspetta che la pagina decifri il file e dà OK solo se compare il comando di scaricamento. Con le pagine di `projects` come argomento in più copre tutti e dodici i link della tabella, e un identificativo inventato risulta FAIL. Il nome del file decifrato non si stampa.
 
 ## Raggiungibilità verificata il 2026-09-03
 

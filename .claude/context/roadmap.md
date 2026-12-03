@@ -4,7 +4,7 @@ generated-from-branch: main
 generated-date: 2026-07-06
 covers-paths:
   - "main.tex"
-last-verified-commit: a6e85c3
+last-verified-commit: 7bf003a
 ---
 
 # Roadmap e priorità
