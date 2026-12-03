@@ -4,6 +4,14 @@
 
 ---
 
+## 2026-12-03 - Voce 36 chiusa: Obsidian di cartella-lavoro-1 allineato al template
+
+Chiusa la sessione su cartella-lavoro-1 (processo verificato assente, albero pulito), il suo .gitignore ignora ora .obsidian/ e _vault/ come il template, e .obsidian/app.json esce dall'indice con git rm --cached, consegnato al proprietario. Il file resta su disco con le stesse impostazioni, quindi il vault alla radice continua a funzionare; la ragione e il passaggio sono scritti nel work-log di cartella-lavoro-1, i cui controlli di chiusura sono verdi.
+
+**Template:** nessuna
+
+---
+
 ## 2026-12-03 - Voci 25 e 27 chiuse: sei pagine aziendali anonime
 
 Su autorizzazione del proprietario il lavoro è proseguito nella conversazione principale, senza subagent, dopo che la riserva sul limite d'uso li aveva negati. Lette dei sei progetti aziendali solo le parti necessarie (README o CLAUDE.md, date e conteggio dei commit, autori, tecnologie verificate nel codice, misure scritte nei loro documenti), e scritte in E:/projects/docs/company sei pagine nelle tre lingue con il modello _template.md, più le righe nei tre indici: verifica di qualità delle traduzioni con LLM locali e via API, collettore degli accessi degli amministratori di sistema, benchmark di LLM locali su GPU, analisi dei dati commerciali con lead nel CRM (descritta come non in sola lettura, come chiesto dal proprietario, e con il collega che vi lavora senza nome), attestazione crittografica d'integrità (dichiarata prototipo di una proposta non adottata), acquisizione documentata di conversazioni (lo strumento, mai un caso). Nessun nome dell'azienda, del cliente, dei fornitori, di persone, host o indirizzi: verificato con una ricerca dei nomi riservati, che ha trovato soltanto un falso positivo in una pagina già esistente. La domanda C13 si chiude senza modifiche, perché la pagina di fiscal-toolkit già omette ricerca di lavoro e comune.
