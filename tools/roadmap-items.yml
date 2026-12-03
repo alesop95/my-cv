@@ -180,9 +180,17 @@ voci:
     livello: 2
     dove: projects
     titolo: Correzioni di date e fatti nelle pagine dei progetti
-    stato: "Risposte del 2026-12-03 a C12-C28 non ancora riportate nelle pagine."
-    passo: "C15 Ingegneria delle telecomunicazioni; C17 in collaborazione con un compagno di corso; C20 pulizia del blog; C21 sviluppo da continuare, rivolto a studi legali; C23 in uso e da sviluppare; C24 inizio 2025; C25 mai avviato, da finire; C26 magistrale; C27 resta accademico, corso di music production, 09-12/2019; C28 spettacolo teatrale giugno 2026, workshop EFT dicembre 2025. Le pagine aziendali descrivono il valore del lavoro senza l'organizzazione; il quarto progetto della voce 25 non è in sola lettura (ETL da due gestionali e caselle autorizzate, formato comune, segmentazione, riconciliazione dei clienti, modello locale, lead nel CRM)."
+    stato: "Il 2026-12-03 riportate in projects (commit 97b9380): C15, C17, C21, C23, C24, C26, C27 e la data dello spettacolo di C28. C25 e il workshop EFT erano già corretti. Restano la frase rotta del corso di dizione (C28), da chiarire col proprietario, e le pagine aziendali."
+    passo: "C28: chiedere che cosa sia stato scritto come esercizio pratico del corso di dizione. Le pagine aziendali descrivono il valore del lavoro senza l'organizzazione; il quarto progetto della voce 25 non è in sola lettura (ETL da due gestionali e caselle autorizzate, formato comune, segmentazione, riconciliazione dei clienti, modello locale, lead nel CRM)."
     fonte: "ADR-019; E:/projects/_notes/audit-2026-09-24/DECISIONI.md (privato)"
+
+  - id: 39
+    livello: 2
+    dove: projects
+    titolo: Deriva fra il generatore delle pagine personali e GitHub
+    stato: "Misurato il 2026-12-03 rilanciando scripts/update_personal_projects.py: home-recording-training-mixing-setup non è più trovato fra i repository, template-claude-developing compare due volte nell'indice e due repository nuovi (e-scooter-diagnosys, sync-dev) finirebbero in «Da categorizzare». Le modifiche non sono state tenute: indici e pagine sono stati ripristinati e corretti a mano per la voce 37."
+    passo: "Verificare con l'account personale di gh se home-recording sia stato reso privato o eliminato; correggere il doppione nel generatore; decidere categoria, descrizione o esclusione per i due repository nuovi."
+    fonte: "uscita del generatore del 2026-12-03"
 
   - id: 38
     livello: 3
