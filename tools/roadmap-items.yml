@@ -55,6 +55,14 @@ livelli:
   3: "Fuori da my-cv, ma è da qui che dipende il resto"
 
 voci:
+  - id: 28
+    livello: 1
+    dove: my-cv
+    titolo: Un allegato pubblico porta un dato personale nel nome del file
+    stato: Uno dei file condivisi su Proton e linkati dal CV mostra nel nome un dato identificativo personale a chiunque apra il link (osservato il 2026-12-03). Quale file, nel rilievo ESP-001 del controllo di sicurezza privato.
+    passo: Rinominare il file su Proton, rigenerare il link, sostituirlo in main.tex, ricompilare e rilanciare check-proton-links. Oppure decidere che va bene così e chiudere la voce.
+    fonte: "_notes/sicurezza/ (privato)"
+
   - id: 12
     livello: 2
     dove: my-cv

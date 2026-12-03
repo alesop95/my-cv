@@ -58,4 +58,4 @@ Thumbs.db
 desktop.ini
 
 # vista Obsidian del progetto: si ricrea con vault-progetto.py crea
-_vault/
+_vault*/
