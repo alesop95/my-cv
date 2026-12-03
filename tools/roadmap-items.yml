@@ -55,37 +55,21 @@ livelli:
   3: "Fuori da my-cv, ma è da qui che dipende il resto"
 
 voci:
-  - id: 28
-    livello: 1
-    dove: my-cv
-    titolo: Un allegato pubblico porta un dato personale nel nome del file
-    stato: Uno dei file condivisi su Proton e linkati dal CV mostra nel nome un dato identificativo personale a chiunque apra il link (osservato il 2026-12-03). Quale file, nel rilievo ESP-001 del controllo di sicurezza privato.
-    passo: Rinominare il file su Proton, rigenerare il link, sostituirlo in main.tex, ricompilare e rilanciare check-proton-links. Oppure decidere che va bene così e chiudere la voce.
-    fonte: "_notes/sicurezza/ (privato)"
-
   - id: 12
     livello: 2
     dove: my-cv
     titolo: Sezione Ongoing studies disattivata
     stato: L'unico blocco spento del documento, con segnaposto letterali e un titolo monolingue. Il materiale esiste, non è selezionato.
-    passo: Scrivere il contenuto quando la voce 18 produce evidenza pubblicata.
+    passo: "Decisione del 2026-12-03: si procede. Il contenuto si scrive quando la voce 18 pubblica le evidenze degli studi in corso."
     fonte: "main.tex, blocco iffalse della sezione Ongoing studies"
     sonda: "presente:main.tex:iffalse"
-
-  - id: 13
-    livello: 2
-    dove: my-cv
-    titolo: Lo spagnolo non ha mai avuto revisione madrelingua
-    stato: Il rischio di merito più rilevante ancora aperto. Il CV stesso dichiara lo spagnolo come lingua di studio in corso, livello A1 autovalutato.
-    passo: Decidere esplicitamente se pubblicare quella versione, invece di lasciarla sospesa.
-    fonte: "main.tex, riga della lingua Spagnolo nella sezione Lingue; roadmap.md Fase 5"
 
   - id: 14
     livello: 2
     dove: my-cv, blog-alessio
     titolo: Le macro del blog hanno due lingue e non tre
     stato: Nella versione spagnola i quindici interessi linkano le topic page inglesi, perché il blog ha due lingue.
-    passo: Accettarlo e scriverlo, oppure aggiungere la terza lingua al blog.
+    passo: "Decisione del 2026-12-03: aggiungere lo spagnolo al blog, poi far puntare la versione spagnola del CV alle topic page spagnole."
     fonte: "main.tex, macro bloglink e bloglinkwrap"
 
   - id: 15
@@ -93,16 +77,8 @@ voci:
     dove: my-cv
     titolo: Le certificazioni non hanno una sezione propria
     stato: Sono annegate nel paragrafo Intrawelt e in Istruzione, e una decina di attestati in attachments/ non compare affatto.
-    passo: Decidere se aggiungerle, sapendo che ogni aggiunta va compensata con un taglio e provata prima sullo spagnolo.
+    passo: "Decisione del 2026-12-03: costruire con il proprietario il racconto di un profilo senior e manageriale, e dentro quello decidere se e come le certificazioni entrano, sempre su una pagina. Serve l'elenco delle certificazioni dal proprietario: gli attestati sono documenti personali e non si aprono senza un permesso che li nomini."
     fonte: "main.tex, voce IT governance di Intrawelt e sezione Istruzione; attachments/"
-
-  - id: 16
-    livello: 2
-    dove: my-cv
-    titolo: Frammenti Coaching sospesi, Consultant escluso
-    stato: I primi attendono esperienza reale da raccontare, il secondo è escluso in via definitiva per motivi fiscali.
-    passo: Nessuna azione. La voce esiste per non farla riscoprire una terza volta.
-    fonte: "roadmap.md Fase 2"
 
   - id: 17
     livello: 2
@@ -117,7 +93,7 @@ voci:
     dove: lettore-doc
     titolo: Pipeline verso skills-repo, zero cicli eseguiti
     stato: Il passo zero è chiuso dal 2026-09-14, con 19 documenti di CERTs copiati e sanificati in _intermediate/src/OngoingStudies-Certs-sanitized. Il passo uno non è mai partito, verificato il 2026-09-24 dall'assenza di graphify-out in quella cartella. È il collo di bottiglia della voce 12 e dell'aggiornamento della tassonomia.
-    passo: Lanciare scripts/start_graphify.ps1 su quella cartella e, dentro la sessione, /graphify . ; poi i passi deterministici fino all'export verso skills-repo.
+    passo: "Decisione del 2026-12-03: completarla da una sessione in lettore-doc. Vincoli: modelli locali con Ollama su GPU, senza lasciare tracce sulla macchina in rete (modelli, cache e log in una cartella dichiarata e rimossa a fine ciclo); da compilatore-documenti si prende solo l'impianto, mai il brand privato né materiale aziendale. Il 2026-12-03 Windows vede su questa postazione solo una grafica integrata Intel e Ollama non è installato: quale GPU usare va chiarito."
     fonte: "E:\\lettore-doc"
 
   - id: 19
@@ -125,7 +101,7 @@ voci:
     dove: skills-repo
     titolo: Trenta pagine di Capability da tradurre
     stato: Il meccanismo trilingue è pronto, manca il contenuto italiano e spagnolo.
-    passo: Lavoro per domini, una sessione per blocco.
+    passo: "Decisione del 2026-12-03: si fa, per domini, con un commit dedicato in skills."
     fonte: "skills-repo"
 
   - id: 20
@@ -133,32 +109,24 @@ voci:
     dove: skills-repo, projects
     titolo: Passata di pulizia dei segni di scrittura AI
     stato: La skill humanizer è installata in entrambi dal 2026-09-14, la passata non è mai stata eseguita.
-    passo: Passata sistematica su tutte le pagine pubblicate, nelle tre lingue, una sessione per repository.
+    passo: "Decisione del 2026-12-03: si fa, in skills e in projects, con un commit dedicato per repository."
     fonte: "skills-repo, projects"
 
   - id: 21
     livello: 3
     dove: blog-alessio
     titolo: Palette allineata ma mai guardata
-    stato: I tre token colore sono stati ripuntati sulla palette del CV il 2026-09-14, chiaro e scuro, ma nessuno ha aperto il sito per verificarlo.
-    passo: Verifica a video, poi commit manuale.
+    stato: "La palette è stata ripuntata il 2026-09-14 e mai guardata; il proprietario giudica da scartare tutti i contenuti tranne Pathosfera."
+    passo: "Decisione del 2026-12-03: oltre alla verifica a video, revisione completa del blog: contenuti da tenere (il proprietario salva Pathosfera), irrobustimento di sicurezza, pulizia dei segni di scrittura generata, stack Next.js curato e ultimo allineamento al template. Da fare in una sessione in blog-alessio."
     fonte: "E:\\blog-alessio, globals.css"
 
   - id: 23
     livello: 3
     dove: folder-sync-watcher
     titolo: Nomi di cartella disallineati fra i due lati del mirror
-    stato: Il watcher confronta per percorso esatto e non ha alcun preflight sui nomi di primo livello. Un caso reale ha già reintrodotto un file non anonimizzato.
-    passo: Finché il codice non presidia il caso, verificare a mano i nomi di primo livello prima di ogni ripuntamento.
+    stato: "Il watcher non serve più: il proprietario ha deciso il 2026-12-03 di tenere gli studi solo su Proton e su OneDrive aziendale."
+    passo: "Decisione del 2026-12-03: dismettere il progetto. Gli studi restano solo su Proton e nella cartella OneDrive aziendale; prima di togliere il watcher si verifica che le due copie siano complete, e il repository si archivia invece di cancellarlo."
     fonte: "ADR-010 di folder-sync-watcher"
-
-  - id: 24
-    livello: 3
-    dove: blog-alessio
-    titolo: Dodici tag su quindici non hanno alcun post
-    stato: Per ADR-018 di quel repository non è un difetto, perché un topic è un'area curata anche senza articoli, e tutti i link rispondono. Resta un fatto di percezione per chi clicca dal CV.
-    passo: Decidere se scrivere i post mancanti o ridurre i tag citati dal CV.
-    fonte: "blog-alessio, content/posts/"
 
   - id: 25
     livello: 2
