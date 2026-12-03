@@ -4,6 +4,14 @@
 
 ---
 
+## 2026-12-03 - Voci 30 e 35 chiuse: storie sanate committate, controllo sulla crescita dei progetti
+
+Commit del proprietario: spanish-learning 8e13503, home-lab 53803db, my-cv 722f618; cartella locale di paypal-transaction-data rimossa. Voce 30 tolta dalla roadmap; i backup mirror restano sulla postazione fuori da E:, le copie di lavoro nello scratchpad sono tolte. Nuovo `tools/check-crescita-progetti.py` nel controllo di apertura (voce 35): conta i commit dopo la data del censimento privato nei repository di primo livello di E: e D:, esclusi quelli di allineamento del template, e avvisa oltre 30 commit per repository, per un progetto nuovo o per un censimento di più di 45 giorni; dei progetti di D: stampa solo numeri. Misura del 2026-12-03: 18 commit su E: e 3 su D: dopo il censimento del 2026-12-02, nessun avviso; con soglie a 1 e 0 avvisa ed esce 1; due secondi e mezzo. Senza l'esclusione dei commit di allineamento i commit su E: erano 44, quasi tutti passate del template. In spanish-learning chiudi ha segnalato l'assenza di _notes/RESUME-PROMPT.md, non bloccante.
+
+**Template:** nessuna
+
+---
+
 ## 2026-12-03 - Voce 30: storie pubblicate, ancore rimappate
 
 Il proprietario ha lanciato lo script corretto (la prima corsa si era fermata prima del push su un errore di PowerShell 5 con 2>$null): home-lab a 1bf1151 e spanish-learning a e4bbbb8 su GitHub, zero residui nella storia, profilo del learner presente su disco e ignorato. Le ancore delle schede puntavano ai commit di prima: rimappate con la commit-map di filter-repo, 12 schede in home-lab e 6 in spanish-learning, zero difetti in verifica-schede. In spanish-learning trattini normalizzati con lo strumento del progetto e perimetro di 14 file che lascia fuori .mcp.json e la sua copia di prima della separazione dei vault. In home-lab chiudi resta fermo su lint-doc-references per un riferimento di AGENTS.md generato dal template a un file assente, difetto anteriore: commit con comandi manuali dei soli 12 file delle schede.
