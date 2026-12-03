@@ -4,6 +4,22 @@
 
 ---
 
+## 2026-12-03 - Voce 29 chiusa: repository discoteca-api eliminato
+
+Il proprietario ha committato e pubblicato projects (edc5121). La cancellazione da GitHub era fallita con 403 perché l'account attivo di gh era quello aziendale; l'account personale aveva già lo scope delete_repo. Eseguita con gh auth switch sull'account personale, verificata con gh repo view che risponde repository inesistente, e ritorno all'account aziendale. Voce 29 tolta dalla roadmap. Resta la cartella locale da rimuovere.
+
+**Template:** L-008
+
+---
+
+## 2026-12-03 - Voce 29: discoteca-api ritirato come esercizio di studio
+
+Copiati nell'archivio privato del proprietario, cartella di studio Full-stack, i 32 file di codice tracciati (radice, src, prisma senza database, public senza i due QR, frontend senza le sue 3.631 dipendenze tracciate) e i quattro file di appunti; ricerca di email sulla copia: nessun riscontro. In projects tolti le tre pagine, i tre override, la riga di metadati, la riga del generatore e le tre righe degli indici. Il template elenca i progetti dalle cartelle presenti, quindi smette di vederlo quando la cartella locale sparisce. Restano al proprietario il commit di projects, `gh repo delete` e la rimozione della cartella.
+
+**Template:** nessuna
+
+---
+
 ## 2026-12-03 - Decisioni del terzo giro (ADR-019), voci 29-37, GPU e modelli scelti
 
 Commit f39718a fatto dal proprietario; rapporto di sicurezza rigenerato a quel commit, zero rilievi aperti, runtime non verificato. Il servizio Ollama di rete serve 4 modelli (misura di rileva-endpoint.py del 2026-12-03, indirizzo non stampato): per lettore-doc qwen3:14b per estrazione e sintesi e bge-m3 per gli embedding (voce 18). Verifica in sola lettura di A1-A8: A1 e A2 non pubblici (404 anonimo), A3, A5 e A6 con file ancora tracciati in repository pubblici, A4 con il nome del datore di lavoro solo nella storia. Il quarto progetto aziendale della voce 25 non è in sola lettura: porta su un server i dati di due gestionali e di caselle autorizzate, li omogeneizza e produce lead nel CRM. Decisioni del proprietario in ADR-019, lavoro negli altri repository nelle voci 29-37. COMMIT-SCOPE tolto: la consegna del template è stata committata a parte in e53810a.

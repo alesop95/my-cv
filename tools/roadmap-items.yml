@@ -144,14 +144,6 @@ voci:
     passo: Una pagina anonima per ciascuno in docs/company, nelle tre lingue, con la convenzione di _template.md; l'elenco con le etichette sta nel censimento privato di my-cv.
     fonte: "_notes/censimento-progetti-2026-12-02.md (privato), projects/docs/company/"
 
-  - id: 29
-    livello: 3
-    dove: discoteca-api
-    titolo: Repository pubblico con dati di persone, da ritirare
-    stato: "Il repository pubblico contiene ancora un database con cinque utenti e due codici QR personali (A3, verificato il 2026-12-03)."
-    passo: "Decisione del 2026-12-03 (ADR-019): copiare il progetto come esercizio di studio nell'archivio privato del proprietario, togliere i riferimenti nei registri del template e nelle pagine di projects, eliminare il repository GitHub."
-    fonte: "E:/projects/_notes/audit-2026-09-24/DECISIONI.md (privato)"
-
   - id: 30
     livello: 3
     dove: home-lab-cybersec-networking, spanish-learning
