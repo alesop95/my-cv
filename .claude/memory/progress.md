@@ -4,6 +4,14 @@
 
 ---
 
+## 2026-12-03 - Decisioni del terzo giro (ADR-019), voci 29-37, GPU e modelli scelti
+
+Commit f39718a fatto dal proprietario; rapporto di sicurezza rigenerato a quel commit, zero rilievi aperti, runtime non verificato. Il servizio Ollama di rete serve 4 modelli (misura di rileva-endpoint.py del 2026-12-03, indirizzo non stampato): per lettore-doc qwen3:14b per estrazione e sintesi e bge-m3 per gli embedding (voce 18). Verifica in sola lettura di A1-A8: A1 e A2 non pubblici (404 anonimo), A3, A5 e A6 con file ancora tracciati in repository pubblici, A4 con il nome del datore di lavoro solo nella storia. Il quarto progetto aziendale della voce 25 non è in sola lettura: porta su un server i dati di due gestionali e di caselle autorizzate, li omogeneizza e produce lead nel CRM. Decisioni del proprietario in ADR-019, lavoro negli altri repository nelle voci 29-37. COMMIT-SCOPE tolto: la consegna del template è stata committata a parte in e53810a.
+
+**Template:** L-007
+
+---
+
 ## 2026-12-03 - Chiusura fermata dalla consegna del template delle 12:06
 
 `chiudi` si è fermato: una passata del template delle 12:06 ha consegnato qui 10 file (regole e norme dei comandi git, due skill, modelli e strumenti dell'allineamento, ricevuta), che aspettano `chiudi-allineamento`. Lanciato a vuoto dal template, `chiudi-allineamento.ps1` risponde «niente da chiudere», perché il suo registro è fermo a una corsa del 2026-11-05. Il commit della sessione passa quindi con `_notes/COMMIT-SCOPE.json`, che comprende i soli 13 file di questa sessione: `verifica-milestone.py` lo accetta e lascia fuori la consegna, intatta. I 10 file del template restano da committare a parte.
