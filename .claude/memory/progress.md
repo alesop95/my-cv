@@ -4,6 +4,14 @@
 
 ---
 
+## 2026-12-03 - Voci 25 e 27 chiuse: sei pagine aziendali anonime
+
+Su autorizzazione del proprietario il lavoro è proseguito nella conversazione principale, senza subagent, dopo che la riserva sul limite d'uso li aveva negati. Lette dei sei progetti aziendali solo le parti necessarie (README o CLAUDE.md, date e conteggio dei commit, autori, tecnologie verificate nel codice, misure scritte nei loro documenti), e scritte in E:/projects/docs/company sei pagine nelle tre lingue con il modello _template.md, più le righe nei tre indici: verifica di qualità delle traduzioni con LLM locali e via API, collettore degli accessi degli amministratori di sistema, benchmark di LLM locali su GPU, analisi dei dati commerciali con lead nel CRM (descritta come non in sola lettura, come chiesto dal proprietario, e con il collega che vi lavora senza nome), attestazione crittografica d'integrità (dichiarata prototipo di una proposta non adottata), acquisizione documentata di conversazioni (lo strumento, mai un caso). Nessun nome dell'azienda, del cliente, dei fornitori, di persone, host o indirizzi: verificato con una ricerca dei nomi riservati, che ha trovato soltanto un falso positivo in una pagina già esistente. La domanda C13 si chiude senza modifiche, perché la pagina di fiscal-toolkit già omette ricerca di lavoro e comune.
+
+**Template:** nessuna
+
+---
+
 ## 2026-12-03 - Voce 39 chiusa: generatore delle pagine personali allineato a GitHub
 
 Tre derive trovate rilanciando scripts/update_personal_projects.py in E:/projects. Il doppione di template-claude-developing veniva da E:/template-vulnerabilita-runtime, che ha lo stesso remoto: il generatore ora salta una cartella il cui repository è già stato contato (provato: SKIP stampato, indice a 33 progetti). home-recording-training-mixing-setup non esiste più su GitHub né su E:, eliminato dal proprietario: tolti testi, metadati, categoria e pagine. e-scooter-diagnosys e sync-dev entrano su decisione del proprietario, con testi nelle tre lingue scritti leggendo i loro README e il codice; le tecnologie di e-scooter sono state lette dagli import (RapidOCR, grafici SVG, PDF con chrome-headless-shell) dopo una prima stesura sbagliata. Per sync-dev verificato che la storia non contenga numeri di serie reali né percorsi della postazione. Il limite anonimo dell'API di GitHub era esaurito: il generatore gira con il token dell'account personale letto da gh, senza cambiare l'account attivo. Su richiesta del proprietario di tenere allineati tutti i livelli, censimento e profilo privati portano un paragrafo di aggiornamento; il CV non nomina nessuno dei tre progetti.

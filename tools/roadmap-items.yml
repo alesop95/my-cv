@@ -128,22 +128,6 @@ voci:
     passo: "Decisione del 2026-12-03: dismettere il progetto. Gli studi restano solo su Proton e nella cartella OneDrive aziendale; prima di togliere il watcher si verifica che le due copie siano complete, e il repository si archivia invece di cancellarlo."
     fonte: "ADR-010 di folder-sync-watcher"
 
-  - id: 25
-    livello: 2
-    dove: projects
-    titolo: Passata sulle pagine di projects, restano le decisioni che solo l'utente può prendere
-    stato: Pagine personali, accademiche, dei corsi e aziendali riscritte fra il 2026-09-24 e il 2026-09-28, con generatore corretto, sei pagine nuove e indici rigenerati. Restano aperte otto decisioni di privacy sui repository sorgente (sezione A di DECISIONI.md) e cinque domande sulle pagine accademiche e dei corsi.
-    passo: Rispondere alle domande aperte di DECISIONI.md; per la privacy, verificare prima la visibilità di ciascun repository su GitHub.
-    fonte: "projects/_notes/audit-2026-09-24/DECISIONI.md"
-
-  - id: 27
-    livello: 3
-    dove: projects
-    titolo: Progetti aziendali censiti e assenti dal navigatore
-    stato: Il censimento del 2026-12-02 ha trovato fra i progetti aziendali sei lavori con rilevanza alta o media che il navigatore non presenta, fra cui il verificatore QA delle traduzioni con LLM, il collettore dei log degli amministratori, il benchmark dei modelli locali, l'analisi dati dagli ERP, l'attestazione d'integrità dei documenti e l'acquisizione delle conversazioni. Il CV ora li riassume in due voci che puntano alla pagina dei progetti aziendali.
-    passo: "Una pagina anonima per ciascuno in docs/company, nelle tre lingue, con la convenzione di _template.md; l'elenco con le etichette sta nel censimento privato di my-cv. Dalla voce 37, chiusa il 2026-12-03: Le pagine aziendali descrivono il valore del lavoro senza l'organizzazione; il quarto progetto della voce 25 non è in sola lettura (ETL da due gestionali e caselle autorizzate, formato comune, segmentazione, riconciliazione dei clienti, modello locale, lead nel CRM)."
-    fonte: "_notes/censimento-progetti-2026-12-02.md (privato), projects/docs/company/"
-
   - id: 32
     livello: 3
     dove: pok-competitive-teambuilder, retrogame-mod-pok-dev
