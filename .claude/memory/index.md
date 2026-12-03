@@ -6,7 +6,7 @@
 
 ```
 Branch attivo:         main
-Commit di riferimento: c5ff9f8 (2026-12-02, "Strumenti di progetto aggiornati")
+Commit di riferimento: 7bf003a (2026-12-02, "Gate dei pacchetti in pari, gate automatico, guardia")
 Data snapshot:         2026-12-02
 ```
 
@@ -20,25 +20,25 @@ Terza chiusura anomala, il 2026-09-10, per un riavvio di sistema alle 03:03 dovu
 
 ## Stato di verifica delle schede
 
-Tutte e nove le schede di `.claude/context/` sono state passate da `sync-context` il 2026-09-14 e bumpate a `8f0f6f8`: nessuna copriva un percorso toccato dal 2026-09-08 (`abb3ef4`) in poi, quindi il bump è un checkpoint di frontmatter, non una riverifica di merito nuova. La verifica di merito più recente resta quella indicata nella colonna di stato, per scheda. `roadmap.md` ed `external-dependencies.md` hanno comunque cambiato molto contenuto in questo periodo, ma per mano, dentro le sessioni stesse che lo hanno prodotto: `sync-context` conferma qui che nessun file sotto `main.tex`/`tools/`/`scripts/` è rimasto scoperto da quel lavoro.
+Dal 2026-12-02 tutte e nove sono ancorate a `7bf003a` dopo una passata di `sync-context` con edit di delta su cinque schede, a zero difetti di `verifica-schede.py`; il dettaglio sta in `progress.md`. Cronologia: tutte e nove le schede di `.claude/context/` erano state passate da `sync-context` il 2026-09-14 e bumpate a `8f0f6f8`: nessuna copriva un percorso toccato dal 2026-09-08 (`abb3ef4`) in poi, quindi il bump è un checkpoint di frontmatter, non una riverifica di merito nuova. La verifica di merito più recente resta quella indicata nella colonna di stato, per scheda. `roadmap.md` ed `external-dependencies.md` hanno comunque cambiato molto contenuto in questo periodo, ma per mano, dentro le sessioni stesse che lo hanno prodotto: `sync-context` conferma qui che nessun file sotto `main.tex`/`tools/`/`scripts/` è rimasto scoperto da quel lavoro.
 
 | Scheda | last-verified | Stato |
 |---|---|---|
-| STACK.md | a6e85c3 | i derivati in `build/` e la riga dedicata nel `.gitignore` |
-| altacv-reference.md | a6e85c3 | verificata, nessuna modifica necessaria |
-| architecture.md | a6e85c3 | regione generata rigenerata il 2026-09-22, `D:` scesa a ventidue cartelle, `extract-ecosystem.py --check` pulito |
-| current-work.md | a6e85c3 | sezione di stato riscritta sugli allegati verificati, titolo riancorato |
-| deployment.md | a6e85c3 | derivati in `build/`, e l'avvertenza sul flag `-Clean` che non li rimuove più |
-| dev-testing.md | a6e85c3 | il log di compilazione si legge in `build/` |
-| external-dependencies.md | a6e85c3 | folder-sync-watcher ripuntato su Proton, lettore-doc censito come dipendenza nuova |
-| external-links.md | a6e85c3 | verificata, porta già la tabella dei dodici link |
-| roadmap.md | a6e85c3 | Fase 7 chiusa per intero, mappa dello stato in cima al file |
+| STACK.md | 7bf003a | i derivati in `build/` e la riga dedicata nel `.gitignore` |
+| altacv-reference.md | 7bf003a | verificata, nessuna modifica necessaria |
+| architecture.md | 7bf003a | regione generata rigenerata il 2026-09-22, `D:` scesa a ventidue cartelle, `extract-ecosystem.py --check` pulito |
+| current-work.md | 7bf003a | stato al 2026-12-02: titolo nuovo, voci aziendali AI e sicurezza, progetti personali accorpati |
+| deployment.md | 7bf003a | controllo delle immagini prima della build, verifica Proton con `check-proton-links.mjs`; prima: derivati in `build/`, e l'avvertenza sul flag `-Clean` che non li rimuove più |
+| dev-testing.md | 7bf003a | `chiudi -SoloControlli` e `tools/controlli-progetto.txt` con la guardia; prima: il log di compilazione si legge in `build/` |
+| external-dependencies.md | 7bf003a | folder-sync-watcher ripuntato su Proton, lettore-doc censito come dipendenza nuova |
+| external-links.md | 7bf003a | dodici link Proton riverificati il 2026-12-02 con lo strumento |
+| roadmap.md | 7bf003a | Fase 7 chiusa per intero, mappa dello stato in cima al file |
 
 Meta-stato, sotto `.claude/memory/`, fuori dalla tabella perché non porta frontmatter di riconciliazione: questo file aggiornato al 2026-09-10, `progress.md` con in testa la voce che chiude il microstep 1 della Fase 7, `decisions.md` con ADR-011 e con l'emendamento del 2026-09-08 ad ADR-010.
 
 ## Punto di ripresa
 
-Fatto nuovo del 2026-12-02, da leggere per primo. Fra il 2026-09-28 e il 2026-12-02 sono arrivati 52 commit, tutti propagazioni del template fino a `f8fad53`, nessuno sul CV. Il gate dei pacchetti ha fatto la prima tornata registrata da macchina ed è in pari (dettaglio in `progress.md` e in `.claude/pacchetti.json`); l'hook di apertura segnala da sé un gate dovuto; la guardia di pubblicazione è agganciata a `chiudi` con l'eccezione di ADR-017. Il lavoro aperto lo stesso giorno, su richiesta dell'utente, è il censimento dei progetti personali di `E:` e di quelli aziendali di `D:` collegabili al CV, da cui ricavare una figura professionale definita dalle competenze dimostrate; i progetti di `D:` entrano solo anonimizzati, secondo `.claude/rules/anonymization.md`. Restano pendenti le voci di `tools/roadmap-items.yml`, cioè 7, 9, 10, 11 e 26 al livello 1 e 12, 13 e 14 al livello 2. Le schede di contesto sono ancorate a `a6e85c3`, 58 commit indietro, e la tabella più sotto non è stata riverificata.
+Aggiornamento di fine giornata del 2026-12-02, da leggere per primo. Censimento e profilo sono fatti (privati in `_notes/`) e recepiti in `main.tex`, con le tre lingue su una pagina e zero overfull; le voci 7, 9, 10, 11 e 26 della roadmap sono chiuse e la 27 è nuova; i 67 link HTTP e i 12 Proton sono verificati; il vault Obsidian del progetto vive in `_vault/`, ignorata; schede riallineate a `7bf003a`. Aperte restano solo decisioni dell'utente (voci 12-17 e 25) e lavoro in altri repository (18-21, 23, 27). Dopo il commit va scritto il rapporto di vulnerabilità in `_notes/sicurezza/`. Mattina dello stesso giorno: Fra il 2026-09-28 e il 2026-12-02 sono arrivati 52 commit, tutti propagazioni del template fino a `f8fad53`, nessuno sul CV. Il gate dei pacchetti ha fatto la prima tornata registrata da macchina ed è in pari (dettaglio in `progress.md` e in `.claude/pacchetti.json`); l'hook di apertura segnala da sé un gate dovuto; la guardia di pubblicazione è agganciata a `chiudi` con l'eccezione di ADR-017. Il lavoro aperto lo stesso giorno, su richiesta dell'utente, è il censimento dei progetti personali di `E:` e di quelli aziendali di `D:` collegabili al CV, da cui ricavare una figura professionale definita dalle competenze dimostrate; i progetti di `D:` entrano solo anonimizzati, secondo `.claude/rules/anonymization.md`. Restano pendenti le voci di `tools/roadmap-items.yml`, cioè 7, 9, 10, 11 e 26 al livello 1 e 12, 13 e 14 al livello 2. Le schede di contesto sono ancorate a `a6e85c3`, 58 commit indietro, e la tabella più sotto non è stata riverificata.
 
 Fatto nuovo del 2026-09-28, da leggere per primo. Il progetto è riallineato al template al commit `9c54063`, con lo strumento deterministico `allinea-dal-template.py` (ADR-016): le quattro norme lunghe `prove-che-misurano`, `fonti-non-recuperabili`, `alberi-di-lavoro` e `separazione-ambienti` sono ora skill su richiesta con `RIFERIMENTO.md`, richiamate dalle righe di innesco del `CLAUDE.md`, e il carico degli instruction file è sceso da 156.656 a 88.719 caratteri. Le modifiche sono non committate alla chiusura della sessione. Nel template restano non committati lo strumento nuovo e la correzione di `fix-dashes.py` sui percorsi di un'altra unità. Da correggere, a cura dell'utente, il `CLAUDE.md` globale dell'account, che dice che il wipe preserva `D--` ed `E--` mentre l'insieme vuoto è voluto. I gate `/gate-pacchetti` e `/separazione-ambienti` restano da lanciare dall'utente, senza presupposti cambiati. Dettaglio nella voce omonima di `progress.md`.
 
