@@ -33,6 +33,7 @@ CHECKS=(
   "convenzione Markdown|python tools/md-unwrap.py --check --only-tracked ."
   "comandi nei blocchi|python tools/lint-md-commands.py ."
   "inventario dei link|python tools/extract-cv-links.py --check"
+  "topic del blog linkati dal CV|python tools/check-blog-topics.py"
   "grafo di architettura|python tools/extract-ecosystem.py --check|python tools/extract-ecosystem.py --write"
 )
 
