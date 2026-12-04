@@ -305,6 +305,17 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Start a 2-column paracol. Both the left and right columns will automatically
 % break across pages if things get too long.
+%
+% Variante ATS a colonna singola (voce 17, 2026-12-03). I sistemi di selezione automatica leggono
+% un PDF a due colonne nell'ordine in cui paracol scrive il testo, che non è l'ordine di lettura.
+% Con \CVats a 1, passato dagli script di build accanto a \CVlanguage, l'ambiente paracol e
+% \switchcolumn diventano neutri e il contenuto scorre in una colonna sola: stesso sorgente, nessun
+% secondo file da tenere allineato a mano.
+\providecommand\CVats{0}
+\ifnum\CVats=1
+  \renewenvironment{paracol}[1]{}{}
+  \def\switchcolumn{\par}
+\fi
 \begin{paracol}{2}
 
 

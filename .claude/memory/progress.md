@@ -4,6 +4,14 @@
 
 ---
 
+## 2026-12-03 - Voce 17 chiusa: variante ATS a colonna singola
+
+main.tex accetta \CVats: a 1 rende neutri paracol e \switchcolumn, e il contenuto scorre in una colonna sola (ADR-020). Il primo tentativo ridefiniva \switchcolumn con \renewcommand e falliva, perché il comando esiste solo dentro l'ambiente paracol: ora si definisce con \def. build.ps1 e build.sh producono sei PDF, le tre varianti a due colonne di una pagina e le tre ATS di due pagine, cv-sopranzi-alessio-{en,it,es}-ats.pdf, versionate in radice e ammesse per nome in .guardia-pubblicazione.json. guardia-cv.py fermava i tre PDF nuovi come eccezioni invecchiate perché non ancora tracciati: ora un ammesso presente su disco è un candidato al commit, e resta riscontro solo se manca anche dal disco. Misura, con pdftotext -layout sulla versione italiana: 43 righe con le due colonne affiancate nel CV a due colonne, 10 nella variante ATS (le date allineate a destra). Aggiornati CLAUDE.md, STACK.md e deployment.md.
+
+**Template:** nessuna
+
+---
+
 ## 2026-12-03 - Voce 36 chiusa: Obsidian di network-design allineato al template
 
 Chiusa la sessione su network-design (processo verificato assente, albero pulito), il suo .gitignore ignora ora .obsidian/ e _vault/ come il template, e .obsidian/app.json esce dall'indice con git rm --cached, consegnato al proprietario. Il file resta su disco con le stesse impostazioni, quindi il vault alla radice continua a funzionare; la ragione e il passaggio sono scritti nel work-log di network-design, i cui controlli di chiusura sono verdi.
