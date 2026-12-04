@@ -51,7 +51,7 @@ if ($Clean) {
     foreach ($lang in $languages) {
         foreach ($dir in @($mainDir, $cleanBuildDir)) {
             if (Test-Path $dir) {
-                Get-ChildItem -Path $dir -Filter "cv-sopranzi-alessio-$lang.*" -File -ErrorAction SilentlyContinue |
+                Get-ChildItem -Path $dir -Filter "cv-sopranzi-alessio-$lang*.*" -File -ErrorAction SilentlyContinue |
                     Remove-Item -Force
             }
         }
@@ -103,9 +103,13 @@ if (-not (Test-Path $buildDir)) { New-Item -ItemType Directory -Path $buildDir |
 
 Push-Location $mainDir
 try {
-    foreach ($lang in $languages) {
-        $jobname  = "cv-sopranzi-alessio-$lang"
-        $texInput = "\providecommand\CVlanguage{$lang}\input{$mainName.tex}"
+    # Per ogni lingua due varianti: quella a due colonne e quella ATS a colonna singola
+    # (voce 17, ADR-020), dallo stesso sorgente con \CVats a 1.
+    $varianti = foreach ($l in $languages) { @{ Lang = $l; Ats = 0 }; @{ Lang = $l; Ats = 1 } }
+    foreach ($v in $varianti) {
+        $lang     = $v.Lang
+        $jobname  = if ($v.Ats) { "cv-sopranzi-alessio-$lang-ats" } else { "cv-sopranzi-alessio-$lang" }
+        $texInput = "\providecommand\CVlanguage{$lang}\providecommand\CVats{$($v.Ats)}\input{$mainName.tex}"
         Write-Host "[build] Compilo $mainName.tex in lingua '$lang' -> $jobname.pdf ..."
         for ($pass = 1; $pass -le 2; $pass++) {
             & $pdflatex -interaction=nonstopmode -halt-on-error -synctex=1 -file-line-error "-output-directory=$buildDir" "-jobname=$jobname" $texInput | Out-Null
@@ -123,4 +127,4 @@ try {
 finally { Pop-Location }
 
 Write-Host ""
-Write-Host "[build] Tutte e tre le lingue aggiornate nella radice del progetto."
+Write-Host "[build] Tutte e tre le lingue aggiornate nella radice del progetto, a due colonne e ATS."

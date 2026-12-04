@@ -36,7 +36,7 @@ altacv.cls                   classe altaCV vendorizzata e patchata in locale (AD
 attachments/                 materiali privati, ignorati da git (ADR-003): contiene la foto della testata
 .latexmkrc                   configurazione latexmk, non più usata dalla build (vedi sopra)
 tex-packages.txt             manifesto dei pacchetti tlmgr
-scripts/build.ps1 / .sh      compila insieme i tre PDF stabili EN/IT/ES (ADR-006)
+scripts/build.ps1 / .sh      compila insieme i PDF stabili EN/IT/ES e le varianti ATS (ADR-006, ADR-020)
 scripts/build-multilang.*    archivio datato in dated-builds/, non versionato (ADR-005)
 scripts/check-links.*        verifica HTTP di tutti i link del CV, per categoria
 scripts/check-skill-links.*  involucro storico sulla sola categoria skills

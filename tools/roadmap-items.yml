@@ -80,14 +80,6 @@ voci:
     passo: "Decisione del 2026-12-03: costruire con il proprietario il racconto di un profilo senior e manageriale, e dentro quello decidere se e come le certificazioni entrano, sempre su una pagina. Serve l'elenco delle certificazioni dal proprietario: gli attestati sono documenti personali e non si aprono senza un permesso che li nomini."
     fonte: "main.tex, voce IT governance di Org-A e sezione Istruzione; attachments/"
 
-  - id: 17
-    livello: 2
-    dove: my-cv
-    titolo: Ordine di lettura delle colonne per gli ATS
-    stato: Rimandata a data da destinarsi e tuttora non un'esigenza attiva. Il layer testuale è già risolto separatamente.
-    passo: Quando servirà, generare una seconda variante a colonna singola invece di convertire questo documento.
-    fonte: "roadmap.md Fase 6"
-
   - id: 18
     livello: 3
     dove: lettore-doc

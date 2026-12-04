@@ -48,8 +48,8 @@ if [ "$CLEAN" -eq 1 ]; then
   # lasciava intatti gli ausiliari mentre il messaggio ne annunciava la rimozione.
   CLEAN_BUILD_DIR="$MAIN_DIR/build"
   for lang in en it es; do
-    rm -f "$MAIN_DIR"/cv-sopranzi-alessio-"$lang".*
-    rm -f "$CLEAN_BUILD_DIR"/cv-sopranzi-alessio-"$lang".*
+    rm -f "$MAIN_DIR"/cv-sopranzi-alessio-"$lang".* "$MAIN_DIR"/cv-sopranzi-alessio-"$lang"-ats.*
+    rm -f "$CLEAN_BUILD_DIR"/cv-sopranzi-alessio-"$lang".* "$CLEAN_BUILD_DIR"/cv-sopranzi-alessio-"$lang"-ats.*
   done
   # pdfa.xmpi non porta il nome del jobname: e un derivato di pdfx condiviso fra le tre lingue.
   rm -f "$CLEAN_BUILD_DIR/pdfa.xmpi"
@@ -90,9 +90,12 @@ mkdir -p "$BUILD_DIR"
 
 cd "$MAIN_DIR"
 
-for lang in en it es; do
-  JOBNAME="cv-sopranzi-alessio-$lang"
-  TEX_INPUT="\\providecommand\\CVlanguage{$lang}\\input{$MAIN_NAME.tex}"
+# Per ogni lingua due varianti: quella a due colonne e quella ATS a colonna singola
+# (voce 17, ADR-020), dallo stesso sorgente con \CVats a 1.
+for variante in en:0 en:1 it:0 it:1 es:0 es:1; do
+  lang="${variante%%:*}"; ats="${variante##*:}"
+  if [ "$ats" = 1 ]; then JOBNAME="cv-sopranzi-alessio-$lang-ats"; else JOBNAME="cv-sopranzi-alessio-$lang"; fi
+  TEX_INPUT="\\providecommand\\CVlanguage{$lang}\\providecommand\\CVats{$ats}\\input{$MAIN_NAME.tex}"
   echo "[build] Compilo $MAIN_NAME.tex in lingua '$lang' -> $JOBNAME.pdf ..."
   for pass in 1 2; do
     if ! "$PDFLATEX" -interaction=nonstopmode -halt-on-error -synctex=1 -file-line-error "-output-directory=$BUILD_DIR" "-jobname=$JOBNAME" "$TEX_INPUT" >/dev/null; then
@@ -106,4 +109,4 @@ for lang in en it es; do
 done
 
 echo ""
-echo "[build] Tutte e tre le lingue aggiornate nella radice del progetto."
+echo "[build] Tutte e tre le lingue aggiornate nella radice del progetto, a due colonne e ATS."

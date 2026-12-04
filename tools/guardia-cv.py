@@ -56,8 +56,12 @@ def main():
     t = subprocess.run(["git", "-C", str(RADICE), "ls-files", "--"] + sorted(ammessi),
                        capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=60)
     tracciati = set(t.stdout.split())
+    # Un ammesso non ancora tracciato ma presente su disco e' un candidato al prossimo commit, come
+    # i tre PDF ATS al loro primo commit (voce 17): fermarlo bloccherebbe proprio il commit che lo
+    # aggiunge. Invecchiata e' l'eccezione il cui file non e' ne' tracciato ne' presente.
     for a in sorted(ammessi - tracciati):
-        riscontri.append("eccezione invecchiata: %s e' fra gli ammessi ma non e' tracciato" % a)
+        if not (RADICE / a).is_file():
+            riscontri.append("eccezione invecchiata: %s e' fra gli ammessi ma non e' tracciato ne' presente" % a)
 
     if riscontri:
         print("guardia-cv: %d riscontri" % len(riscontri))

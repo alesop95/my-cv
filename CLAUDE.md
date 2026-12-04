@@ -41,8 +41,8 @@ Schede tecniche, sotto `.claude/context/`, con frontmatter di riconciliazione.
 Build LaTeX, sotto `scripts/` e nella radice.
 
 ```
-scripts/build.ps1              compila i tre PDF stabili EN/IT/ES, sempre insieme (Windows)
-scripts/build.sh               compila i tre PDF stabili EN/IT/ES, sempre insieme (Unix/macOS)
+scripts/build.ps1              compila i PDF stabili EN/IT/ES, a due colonne e ATS, sempre insieme (Windows)
+scripts/build.sh               compila i PDF stabili EN/IT/ES, a due colonne e ATS, sempre insieme (Unix/macOS)
 scripts/setup-tex.ps1          installa TinyTeX e i pacchetti (Windows)
 scripts/setup-tex.sh           installa TinyTeX e i pacchetti (Unix/macOS)
 scripts/check-links.ps1        verifica HTTP di tutti i link del CV, per categoria (Windows)
