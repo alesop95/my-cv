@@ -4,6 +4,20 @@
 
 ---
 
+## 2026-12-04 - Voce 38: misura, decisioni, strumento nel template, 16 copie pronte
+
+Il proprietario ha chiesto di fare la voce 38 adesso, di passare le lezioni al template e di aggiornare gli hash delle ancore dopo la riscrittura. Misura rifatta con lo stesso metodo del 2026-12-03, cioè righe aggiunte o tolte nella storia delle cartelle di E: con remoto personale: 25 repository invece di 28, perché home-lab e spanish-learning sono già sanati e discoteca-api non c'è più. Le righe si dividono in tre famiglie arrivate dal template e in contenuto proprio dei progetti, che resta fuori (ADR-021, dettaglio nel livello privato). Il proprietario ha scelto le tre famiglie insieme e lo strumento nel template. Le copie vanno in una cartella della postazione fuori da E: e dalle cartelle sincronizzate, e si rimuovono al primo avvio dopo trenta giorni, solo se la pubblicazione è verificata. L'etichetta «Tesi:» della variante ATS resta com'è.
+
+Strumento: `.claude/templates/tools/sanatura-storia.py` nel template, non ancora committato. Due correzioni nate dall'autotest. La prima: la verifica che confrontava la punta del ramo con le sostituzioni applicate a mano passava anche con una regola troppo larga, perché è la stessa operazione due volte; ora la punta deve restare identica, salvo `--consenti-punta`. La seconda: git-filter-repo toglie il remoto origin dalla copia, e in una copia mirror spariscono anche i refs/remotes, quindi i confronti si fanno su rami e tag. Oltre alle ancore delle schede e al commit di riferimento dell'indice, lo strumento rimappa l'impronta di `verifica-ripresa` nel file di ripresa privato, che altrimenti la sessione successiva leggerebbe come storia riscritta. Autotest verde, ruff a zero, `chiudi -SoloControlli` del template verde dopo aver censito git-filter-repo fra le fonti a monte e rigenerato RIFERIMENTO e COME-SI-USA.
+
+Corsa `prepara` su 16 repository puliti: tutti pronti, fra 13 e 35 occorrenze tolte ciascuno, numero di commit invariato, punte identiche; copie e script di pubblicazione nella cartella di backup, che pesa 660 MB. Fuori dalla corsa: my-cv, che ha questa voce da committare; legal-consultant, pw-manager, telegram-drive-secure-fork e windows-status, che hanno modifiche aperte; diy-2way-monitors-home e my-wedding-day, che hanno modifiche aperte e righe anche nei file correnti; blog-alessio, che ha il nome del repository aziendale in `.claude/context/current-work.md`; il template, da decidere a parte. Annotato: `pulisci-scratchpad.py` del template non rimuove i file in sola lettura degli oggetti git.
+
+File toccati: `.claude/memory/decisions.md`, `.claude/memory/progress.md`, `tools/roadmap-items.yml`; nel template `sanatura-storia.py`, `tools/README.md`, `parita-client.json`, `fonti-a-monte.json` e `.md`, `docs/RIFERIMENTO.md`, `docs/COME-SI-USA.md`.
+
+**Template:** L-012; L-010 e L-011 attuate da sanatura-storia.py nel template a f1c265a e registrate come recepite nello stesso giro
+
+---
+
 ## 2026-12-04 - Variante ATS rivista a video: niente grafico, niente voci spezzate
 
 Il proprietario ha aperto il PDF ATS italiano e ne ha mandato tre schermate. Avevano due difetti. Il primo: la voce della magistrale si spezzava fra le due pagine, con titolo e ateneo in fondo alla prima e date e tesi in cima alla seconda. Il secondo: il grafico di «Una giornata tipo», che in estrazione dà solo etichette sparse. Correzioni in `main.tex`, solo con `\CVats` a 1. Ogni `\cvevent` chiede prima cinque righe libere con `\cvatsneedspace`, che riscrive il `\needspace` del pacchetto omonimo con le primitive del nucleo, perché TinyTeX qui non ha `needspace.sty`. La sezione del grafico sta dentro `\ifnum\CVats=0`. Misura con `pdftotext -layout` sui tre PDF ATS: la prima pagina finisce ora con la voce intera della triennale e la seconda si apre con il titolo del master ISTAO; nel PDF ATS italiano «giornata» e «Sonno» compaiono 0 volte, nel PDF italiano a due colonne «Sonno» compare 1 volta. Pagine: ATS 2, a due colonne 1, in tutte e tre le lingue. Resta l'etichetta «Tesi:» seguita dalla sola icona del link, che in ATS si legge come un'etichetta vuota: non toccata, da decidere.
