@@ -47,3 +47,7 @@ Fino al 2026-10-29 lezioni-recepite.json del template riportava in chiaro il nom
 ## L-011 - 2026-12-03 - Riscrivere la storia stacca le ancore delle schede, e AGENTS.md generato nomina un file che il progetto non ha
 
 Dopo una sanatura con git-filter-repo tutte le ancore delle schede puntano a commit che non sono più antenati di HEAD: 12 schede in un progetto, 6 in un altro, e verifica-schede ferma chiudi. La commit-map di filter-repo basta a rimapparle; lo strumento di sanatura proposto in L-010 deve farlo da sé, e trattare PENDING-NEXT-COMMIT come il commit che ha scritto il segnaposto. Nello stesso giro lint-doc-references di un progetto ha fermato chiudi su AGENTS.md riga 9, generato dal template, che nomina .claude/instradamento-modelli.json, un file che il progetto non ha: il modello AGENTS.md del template va condizionato alla presenza del file, oppure lint-doc-references deve classificare quel riferimento come propagato e non come da correggere.
+
+## L-012 - 2026-12-04 - pulisci-scratchpad non toglie i file in sola lettura di un repository git
+
+Il 2026-12-04 pulisci-scratchpad.py si è fermato con accesso negato su una cartella di prova che conteneva un repository git: git lascia in sola lettura gli oggetti e il commit-graph, e la rimozione non li sblocca. Lo scratchpad ospita spesso cloni e copie di prova, quindi lo strumento deve togliere l'attributo di sola lettura prima di rimuovere, come fa shutil.rmtree con un gestore di errore.
