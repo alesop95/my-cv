@@ -6,7 +6,7 @@
 
 ```
 Branch attivo:         main
-Commit di riferimento: 4958cf4 (2026-12-03, "Voce 33: app-cross-training privato e anonimizzato")
+Commit di riferimento: 0e765e6 (2026-12-03, "Voce 33: app-cross-training privato e anonimizzato")
 Data snapshot:         2026-12-02
 ```
 

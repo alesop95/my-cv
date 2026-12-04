@@ -1,12 +1,12 @@
 ---
-generated-from-commit: 1ac5d0078e1a5b9a45f7d70793f28889b6e6ca72
+generated-from-commit: 4a4bf84aedd5d103a9e6da9d095fe84d5ed7b44f
 generated-from-branch: main
 generated-date: 2026-09-03
 covers-paths:
   - "main.tex"
   - "altacv.cls"
   - "tools/extract-cv-links.py"
-last-verified-commit: 7bf003a
+last-verified-commit: d32723e
 ---
 
 # Inventario dei link citati dal CV

@@ -1,5 +1,5 @@
 ---
-generated-from-commit: 828275c
+generated-from-commit: cab9897
 generated-from-branch: main
 generated-date: 2026-06-23
 covers-paths:
@@ -7,7 +7,7 @@ covers-paths:
   - "scripts/**"
   - ".latexmkrc"
   - "tex-packages.txt"
-last-verified-commit: 7bf003a
+last-verified-commit: d32723e
 ---
 
 # Build e distribuzione
