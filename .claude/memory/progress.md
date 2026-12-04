@@ -4,6 +4,16 @@
 
 ---
 
+## 2026-12-04 - Variante ATS rivista a video: niente grafico, niente voci spezzate
+
+Il proprietario ha aperto il PDF ATS italiano e ne ha mandato tre schermate. Avevano due difetti. Il primo: la voce della magistrale si spezzava fra le due pagine, con titolo e ateneo in fondo alla prima e date e tesi in cima alla seconda. Il secondo: il grafico di «Una giornata tipo», che in estrazione dà solo etichette sparse. Correzioni in `main.tex`, solo con `\CVats` a 1. Ogni `\cvevent` chiede prima cinque righe libere con `\cvatsneedspace`, che riscrive il `\needspace` del pacchetto omonimo con le primitive del nucleo, perché TinyTeX qui non ha `needspace.sty`. La sezione del grafico sta dentro `\ifnum\CVats=0`. Misura con `pdftotext -layout` sui tre PDF ATS: la prima pagina finisce ora con la voce intera della triennale e la seconda si apre con il titolo del master ISTAO; nel PDF ATS italiano «giornata» e «Sonno» compaiono 0 volte, nel PDF italiano a due colonne «Sonno» compare 1 volta. Pagine: ATS 2, a due colonne 1, in tutte e tre le lingue. Resta l'etichetta «Tesi:» seguita dalla sola icona del link, che in ATS si legge come un'etichetta vuota: non toccata, da decidere.
+
+File toccati: `main.tex`, i sei PDF, `.claude/memory/progress.md`.
+
+**Template:** nessuna
+
+---
+
 ## 2026-12-03 - Voce 17 chiusa: variante ATS a colonna singola
 
 main.tex accetta \CVats: a 1 rende neutri paracol e \switchcolumn, e il contenuto scorre in una colonna sola (ADR-020). Il primo tentativo ridefiniva \switchcolumn con \renewcommand e falliva, perché il comando esiste solo dentro l'ambiente paracol: ora si definisce con \def. build.ps1 e build.sh producono sei PDF, le tre varianti a due colonne di una pagina e le tre ATS di due pagine, cv-sopranzi-alessio-{en,it,es}-ats.pdf, versionate in radice e ammesse per nome in .guardia-pubblicazione.json. guardia-cv.py fermava i tre PDF nuovi come eccezioni invecchiate perché non ancora tracciati: ora un ammesso presente su disco è un candidato al commit, e resta riscontro solo se manca anche dal disco. Misura, con pdftotext -layout sulla versione italiana: 43 righe con le due colonne affiancate nel CV a due colonne, 10 nella variante ATS (le date allineate a destra). Aggiornati CLAUDE.md, STACK.md e deployment.md.

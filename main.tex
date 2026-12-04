@@ -312,9 +312,20 @@
 % \switchcolumn diventano neutri e il contenuto scorre in una colonna sola: stesso sorgente, nessun
 % secondo file da tenere allineato a mano.
 \providecommand\CVats{0}
+% Nella variante ATS, rivista a video il 2026-12-04, una voce si spezzava fra le due pagine (il
+% titolo della magistrale in fondo alla prima, le date in cima alla seconda): ogni \cvevent chiede
+% prima cinque righe libere, altrimenti va a pagina nuova. La macro riproduce il \needspace del
+% pacchetto omonimo, che TinyTeX qui non ha, con le sole primitive del nucleo.
+\makeatletter
+\newcommand\cvatsneedspace[1]{\par\begingroup\setlength{\dimen@}{#1}%
+  \vskip\z@\@plus\dimen@\penalty-100\vskip\z@\@plus-\dimen@
+  \vskip\dimen@\penalty9999\vskip-\dimen@\vskip\z@skip\endgroup}
+\makeatother
 \ifnum\CVats=1
   \renewenvironment{paracol}[1]{}{}
   \def\switchcolumn{\par}
+  \let\cvatsevent\cvevent
+  \renewcommand\cvevent{\cvatsneedspace{5\baselineskip}\cvatsevent}
 \fi
 \begin{paracol}{2}
 
@@ -494,6 +505,9 @@
 %%%%%%%% WHEELCHART
 %
 
+% Il grafico non entra nella variante ATS (2026-12-04): un lettore automatico ne estrae solo le
+% etichette sparse, senza le proporzioni, e la sezione non porta niente che un selezionatore cerchi.
+\ifnum\CVats=0
 \cvsection{\cvtext{Una giornata tipo}{Un día típico}{A Weekday of My Life}}
 \hspace*{-1.5cm}
 % Rimpicciolito il 2026-07-09 (raggio 1.5cm->0.95cm) e di nuovo il 2026-07-13 per l'obiettivo
@@ -512,6 +526,7 @@
 }
 
 \smallskip
+\fi
 
 
 
