@@ -14,7 +14,7 @@ Come i progetti si aggiornano da soli e arrivano nel CV, in quattro bande: le fo
 
 ## Due strati, due provenienze, e perché il confine è dichiarato
 
-Questa scheda ha due metà che non si mantengono nello stesso modo, e tenerle distinte è l'unica ragione per cui resterà affidabile. Lo scheletro architetturale è scritto a mano ed è conoscenza editoriale: nessuno script potrà dedurre che un progetto su X: è un caso speciale, che il monitoraggio via SSH delle VM è pianificato e non scritto, o che una pubblicazione è stata deliberatamente scartata per motivi di anonimizzazione. Lo strato dei numeri e dello stato è generato da `tools/extract-ecosystem.py` dentro la regione marcata, e cambia a ogni modifica reale dell'ecosistema.
+Questa scheda ha due metà che non si mantengono nello stesso modo, e tenerle distinte è l'unica ragione per cui resterà affidabile. Lo scheletro architetturale è scritto a mano ed è conoscenza editoriale: nessuno script potrà dedurre che un progetto di lavoro è un caso speciale, che il monitoraggio via SSH delle VM è pianificato e non scritto, o che una pubblicazione è stata deliberatamente scartata per motivi di anonimizzazione. Lo strato dei numeri e dello stato è generato da `tools/extract-ecosystem.py` dentro la regione marcata, e cambia a ogni modifica reale dell'ecosistema.
 
 Il predecessore di questo documento dimostra a cosa serve la distinzione. `_notes/architecture-diagram.html`, scritto a mano il 2026-07-13, al controllo del 2026-09-04 portava quattro affermazioni false, tutte e quattro di tipo numerico o di stato: dichiarava `projects` non ancora collegato al CV mentre il CV ne linka otto pagine, dichiarava gli interessi non ancora collegati alle topic page mentre i tag collegati sono quindici, contava ventinove repository personali dove oggi ce ne sono trentotto con un remote, e diceva di vivere anche in un `ARCHITECTURE.md` che non esiste in nessuna cartella del progetto. La prosa architetturale dello stesso documento era invece rimasta corretta. Non è una coincidenza: la prosa descrive intenzioni, che cambiano di rado e con consapevolezza, mentre i numeri descrivono uno stato, che cambia da solo.
 
@@ -32,7 +32,7 @@ python tools/extract-ecosystem.py --check
 ```mermaid
 flowchart TB
     subgraph FONTI["1. Fonti: dove il lavoro reale succede"]
-    D_ROOT["X:\ progetti aziendali<br/>28 cartelle, solo contate"]
+    D_ROOT["Unità di lavoro: progetti aziendali<br/>28 cartelle, solo contate"]
     VM["VM aziendali su Proxmox<br/>dettaglio nel repo projects"]
     E_ROOT["E:\ repository personali<br/>31 con remote GitHub<br/>più 6 di infrastruttura"]
     DOCS["Corpus documentali<br/>OneDrive aziendale e sorgenti personali"]
@@ -40,7 +40,7 @@ flowchart TB
 
     subgraph MOTORI["2. Motori: da fonte grezza a pagina"]
     UPD["update_personal_projects.py<br/>scopre i repo, genera le pagine"]
-    CHK["check_company_changes.py<br/>segnala i cambi su X:, solo metadati"]
+    CHK["check_company_changes.py<br/>segnala i cambi sui progetti di lavoro, solo metadati"]
     LETT["lettore-doc<br/>estrae la tassonomia di competenze"]
     GRAPHIFY["graphify<br/>corpus verso knowledge graph"]
     end
@@ -52,7 +52,7 @@ flowchart TB
     end
 
     subgraph CONSUMO["4. Consumo: il CV"]
-    CV["main.tex verso 3 PDF<br/>52 bersagli, 67 URL"]
+    CV["main.tex verso 3 PDF<br/>51 bersagli, 66 URL"]
     PROTON["Proton Drive<br/>archivio privato + link pubblici"]
     end
 
@@ -76,13 +76,13 @@ flowchart TB
 
 ## Banda 1, le fonti
 
-Il lavoro reale succede in quattro posti con nature diverse. I progetti aziendali stanno su X:, sulla macchina del datore di lavoro, e su un gruppo di VM Linux ospitate da Proxmox. I progetti personali sono repository sotto E:, ciascuno con un remote GitHub. I corpus documentali, cioè il OneDrive aziendale e le sorgenti personali, alimentano la tassonomia delle competenze.
+Il lavoro reale succede in quattro posti con nature diverse. I progetti aziendali stanno sull'unità di lavoro, sulla macchina del datore di lavoro, e su un gruppo di VM Linux ospitate da Proxmox. I progetti personali sono repository sotto E:, ciascuno con un remote GitHub. I corpus documentali, cioè il OneDrive aziendale e le sorgenti personali, alimentano la tassonomia delle competenze.
 
-Divisione di responsabilità, decisa il 2026-09-04: il dettaglio dei progetti che vivono su X: appartiene al repository `projects`, perché sono progetti aziendali e quello è il sito che li descrive. Qui si contano le cartelle e non si legge né si trascrive alcun nome, dominio o indirizzo. Il vincolo non è di stile: l'analisi del 2026-07-13, poi riconfermata il 2026-07-14, ha stabilito che l'anonimizzazione a monte del progetto sorgente è insufficiente, perché il materiale contiene indirizzi privati reali, domini di fornitori e clienti e l'organizzazione GitHub aziendale nonostante si dichiari anonimizzato. La soluzione adottata là non è stata lo scrubbing del testo ma il conteggio di elementi grafici per categoria, senza mai leggere il testo dei singoli eventi, e lo stesso principio vale per questo documento.
+Divisione di responsabilità, decisa il 2026-09-04: il dettaglio dei progetti che vivono sull'unità di lavoro appartiene al repository `projects`, perché sono progetti aziendali e quello è il sito che li descrive. Qui si contano le cartelle e non si legge né si trascrive alcun nome, dominio o indirizzo. Il vincolo non è di stile: l'analisi del 2026-07-13, poi riconfermata il 2026-07-14, ha stabilito che l'anonimizzazione a monte del progetto sorgente è insufficiente, perché il materiale contiene indirizzi privati reali, domini di fornitori e clienti e l'organizzazione GitHub aziendale nonostante si dichiari anonimizzato. La soluzione adottata là non è stata lo scrubbing del testo ma il conteggio di elementi grafici per categoria, senza mai leggere il testo dei singoli eventi, e lo stesso principio vale per questo documento.
 
 ## Banda 2, i motori
 
-`update_personal_projects.py` in `projects` scopre i repository sotto E: interrogando l'API GitHub e genera le pagine per lingua; il suo limite noto è il rate limit dell'API, sessanta richieste all'ora senza token e due per progetto, che con questo numero di progetti si consuma quasi tutto in una corsa sola. `check_company_changes.py` segnala i cambiamenti su X: ma pubblica solo metadati: le voci aziendali restano scritte a mano dopo la segnalazione, mai pubblicate in automatico. Il monitoraggio delle VM Proxmox via SSH ha lo stesso ruolo del precedente ma non è ancora scritto, in attesa di credenziali. `lettore-doc` legge i corpus documentali ed estrae la tassonomia di competenze; `graphify` trasforma un corpus in knowledge graph, ed è ciò che produce il grafo interattivo pubblicato accanto alla tassonomia.
+`update_personal_projects.py` in `projects` scopre i repository sotto E: interrogando l'API GitHub e genera le pagine per lingua; il suo limite noto è il rate limit dell'API, sessanta richieste all'ora senza token e due per progetto, che con questo numero di progetti si consuma quasi tutto in una corsa sola. `check_company_changes.py` segnala i cambiamenti nei progetti di lavoro ma pubblica solo metadati: le voci aziendali restano scritte a mano dopo la segnalazione, mai pubblicate in automatico. Il monitoraggio delle VM Proxmox via SSH ha lo stesso ruolo del precedente ma non è ancora scritto, in attesa di credenziali. `lettore-doc` legge i corpus documentali ed estrae la tassonomia di competenze; `graphify` trasforma un corpus in knowledge graph, ed è ciò che produce il grafo interattivo pubblicato accanto alla tassonomia.
 
 ## Banda 3, i siti pubblicati
 
@@ -100,7 +100,7 @@ Vincolo da conoscere sulla verifica: un link Proton non si verifica con una rich
 
 ## Vincolo di portabilità
 
-La banda delle fonti dipende da percorsi fissi di questa macchina Windows, cioè D: per i progetti aziendali ed E: per quelli personali, più il OneDrive aziendale il cui percorso contiene il nome dell'azienda e non viene riportato. Su un'altra macchina quei percorsi vanno riletti e non inventati: gli strumenti accettano `--e-root` e `--d-root` proprio per questo, e il secondo salto di `extract-cv-links.py` si disattiva da sé se la radice indicata non esiste.
+La banda delle fonti dipende da percorsi fissi di questa macchina Windows, cioè l'unità di lavoro per i progetti aziendali, letta da `_notes/radice-lavoro.txt` o da `MYCV_RADICE_LAVORO`, ed E: per quelli personali, più il OneDrive aziendale il cui percorso contiene il nome dell'azienda e non viene riportato. Su un'altra macchina quei percorsi vanno riletti e non inventati: gli strumenti accettano `--e-root` e `--d-root` proprio per questo, e il secondo salto di `extract-cv-links.py` si disattiva da sé se la radice indicata non esiste.
 
 ## Altre fonti di verità sull'architettura, e il loro stato
 
