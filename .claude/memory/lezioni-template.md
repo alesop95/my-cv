@@ -51,3 +51,23 @@ Dopo una sanatura con git-filter-repo tutte le ancore delle schede puntano a com
 ## L-012 - 2026-12-04 - pulisci-scratchpad non toglie i file in sola lettura di un repository git
 
 Il 2026-12-04 pulisci-scratchpad.py si è fermato con accesso negato su una cartella di prova che conteneva un repository git: git lascia in sola lettura gli oggetti e il commit-graph, e la rimozione non li sblocca. Lo scratchpad ospita spesso cloni e copie di prova, quindi lo strumento deve togliere l'attributo di sola lettura prima di rimuovere, come fa shutil.rmtree con un gestore di errore.
+
+## L-013 - 2026-12-04 - Uno strumento del template non installa avvii automatici
+
+Una versione di sanatura-storia.py programmava la rimozione differita delle copie scrivendo un file nella cartella di Esecuzione automatica. Scrivere in un percorso di avvio mette in esecuzione codice all'accesso senza che nessuno lo decida ogni volta. Una pulizia differita si affida a un promemoria datato con il comando da lanciare a mano.
+
+## L-014 - 2026-12-04 - Una corsa a passi irreversibili deve poter riprendere da ogni stato intermedio
+
+sanatura-storia.py pubblica si è interrotto dopo aver spinto e riallineato un repository; rilanciarlo falliva perché HEAD non era più quello della preparazione, anche se era esattamente quello atteso dopo la riscrittura, e rilanciare prepara avrebbe cancellato la copia mirror per rifarla dalla storia già riscritta. Uno strumento a passi irreversibili riconosce ogni stato intermedio previsto e riparte da lì, ritenta i passi che possono fallire per cause transitorie, e non cancella mai da sé una copia di sicurezza.
+
+## L-015 - 2026-12-04 - Un repository pubblico alimentato da documenti estratti richiede una scansione delle credenziali per forma
+
+Una pipeline che estrae testo da documenti di lavoro e lo pubblica in un sito pubblico ha copiato alla lettera una frase con nome utente e password di un pannello di amministrazione; il sanitizzatore ha sostituito nome host e indirizzo perché li conosceva, e ha lasciato le credenziali perché cercava valori noti e non forme. Il controllo di anonimizzazione a elenchi lo dichiara da sé: non sostituisce uno scanner di segreti. Ogni repository pubblico, e soprattutto ogni pipeline che pubblica testo estratto, esegue a ogni commit e sull'intera storia uno scanner di credenziali per forma, e chiudi si ferma su un riscontro.
+
+## L-016 - 2026-12-04 - Le radici di una passata su tutta la macchina sono un dato della macchina, non un default
+
+Uno strumento del template che percorre le cartelle di progetto non porta le lettere dei dischi di una postazione come valore predefinito: si propaga dove i dischi sono altri e una lista cablata non trova niente senza dirlo. Derivarle dai dischi fissi non basta, perché un disco in più, come una copia di riserva, entra nella scoperta e i progetti copiati verrebbero allineati come veri: misurato il 2026-12-04, la derivazione dava tre radici dove le vere erano due. Le radici stanno in un file privato del template, e senza quel file lo strumento si ferma invece di indovinare.
+
+## L-017 - 2026-12-04 - Le prove fatte a mano dall'agente si lanciano con la cartella temporanea dentro lo scratchpad
+
+Uno script di prova scritto in sessione che usa tempfile senza dire dove, o uno strumento lanciato a mano fuori dal suo autotest, crea cartelle nella Temp di sistema, fuori dallo scratchpad: pulisci-scratchpad non le accetta, rm -rf è negato, e la pulizia di fine lavoro le lascia. Caso del 2026-12-04: un debug con mkdtemp ha lasciato un repository di prova nella Temp dell'utente. Ne seguono due prescrizioni: le prove ad hoc girano con TEMP e TMP puntati a una sottocartella dello scratchpad, oppure con un try/finally che toglie ciò che creano; e uno strumento che pulisce dovrebbe accettare anche le cartelle temporanee create dalla sessione e registrate al momento della creazione.

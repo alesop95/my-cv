@@ -24,22 +24,22 @@ Il blocco è generato da `tools/extract-cv-links.py` e non si modifica a mano: s
 
 ```mermaid
 flowchart LR
-    CV["main.tex (EN/IT/ES)<br/>52 bersagli, 67 URL"]
+    CV["main.tex (EN/IT/ES)<br/>51 bersagli, 66 URL"]
 
     CV -->|"6 link<br/>check-links -Category skills"| SKILLS["skills-repo<br/>E:\skills"]
     CV -->|"8 pagine<br/>check-links -Category projects"| PROJECTS["projects<br/>E:\projects"]
     CV -->|"15 tag x 2 lingue + 1 home<br/>check-links -Category blog"| BLOG["blog<br/>E:\blog-alessio"]
-    CV -->|"5 contatti"| ID["Identità<br/>mail, tel, LinkedIn, GitHub x2"]
+    CV -->|"4 contatti"| ID["Identità<br/>mail, tel, LinkedIn, GitHub x2"]
     CV -->|"5 file migrati"| PROTON["Proton Drive<br/>destinazione"]
     CV -->|"8 redirect<br/>destinazione da seguire"| TINYURL["tinyurl.com"]
     CV -.->|"4 siti"| TERZI["Terze parti<br/>lavoro.example, labilia.it, rgsound.it, Prodotto-A.it"]
 
     subgraph HOP["Secondo salto: pagine di dettaglio in E:\projects\docs"]
     P_home["docs/index<br/>3 file, 6 link"]
-    P_company["docs/company<br/>48 file, 9 link"]
-    P_personal["docs/personal<br/>99 file, 102 link"]
+    P_company["docs/company<br/>66 file, 9 link"]
+    P_personal["docs/personal<br/>102 file, 105 link"]
     P_academic["docs/academic<br/>12 file, 9 link"]
-    P_courses["docs/courses<br/>9 file, 24 link"]
+    P_courses["docs/courses<br/>9 file, 30 link"]
     P_companynetworkinfrastructuredocumentation["docs/company/network-infrastructure-documentation<br/>3 file, 0 link"]
     P_personalharmonybook["docs/personal/harmony-book<br/>3 file, 3 link"]
     end

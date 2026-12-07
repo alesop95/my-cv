@@ -4,6 +4,198 @@
 
 ---
 
+## 2026-12-07 - Voce 41: chiusura immediata dei nove repository rimasti
+
+Il proprietario chiede di concludere subito la sanatura. Lo strumento si ferma su modifiche tracciate aperte, e tutti e nove i repository ne hanno (da 1 a 98 file); quindi il proprietario committa il lavoro aperto in ciascuno senza push, poi la sessione prepara le nove riscritture, fa la controprova e consegna gli script di pubblicazione. Prima del commit, `gitleaks stdin` sulle modifiche aperte dei nove: un solo riscontro, in my-wedding-day, un alfabeto di generazione delle password segnalato come chiave generica, falso positivo. Sessioni aperte su my-wedding-day (account1) e retrogame-mod-pok-dev (account2): vanno fermate fino alla pubblicazione, altrimenti lo strumento rifiuta la testa cambiata. Le copie precedenti di my-cv (sanatura del 2026-12-04, voce 38) e di retrogame (preparazione superata) sono state rinominate nella cartella delle copie, perché lo strumento non riprepara sopra una copia già pubblicata. Da qui alla pubblicazione questa sessione non scrive file tracciati di my-cv: la cronaca prosegue in `_notes/resume-prompt.md` e si riporta qui dopo.
+
+**Template:** nessuna
+
+## 2026-12-07 - Voce 14 passata a blog-alessio; stato della sanatura chiarito
+
+La voce 12 resta ferma sulla 18. Per la 14 letta in sola lettura l'impostazione delle lingue del blog: due lingue date per scontate in `routing.ts`, `otherLocale` in 19 punti, 29 confronti espliciti sulla lingua, cartelle statiche per lingua, tag dei temi tipizzati su due lingue. Decisione del proprietario: lavoro in una sessione su blog-alessio, solo interfaccia e pagine dei temi; passaggio di consegne scritto nel livello privato di quel repository. Stato della voce 41 riepilogato al proprietario: 22 repository riscritti e verificati (i 21 del lotto più skills), 2 senza riscontri, serp cancellato, 9 da fare, tutti pubblici su GitHub tranne my-wedding-day, la cui visibilità non è stata letta.
+
+**Template:** nessuna
+
+## 2026-12-07 - Voce 15: attestati letti, nessuna certificazione IT
+
+Su permesso espresso del proprietario letti i sette attestati nelle cartelle di `attachments/` che li contengono, altre cartelle escluse: K-Array Certified Operator (2019), RCF Ease Focus 3 (2020), seminario Studio One (2019), tre corsi Udemy (SOLIDWORKS e Agile nel 2022, Excel nel 2023) e uno LinkedIn Learning (2022). Elenco con date e verifiche nel livello privato. Nessuno è una certificazione IT o di sicurezza; decisione del proprietario: nessuna sezione nel CV, gli attestati entrano nella pagina dei corsi tecnici di `projects` nelle tre lingue (RCF fra i seminari audio, una sezione nuova per i corsi online, link di verifica Udemy controllati con risposta 200). Su richiesta del proprietario controllato anche il resto di `attachments/`: le date del corso ISTAO nel CV sono spostate di un anno rispetto agli attestati (aprile 2022 - gennaio 2023, non 04/2023 - 01/2024) e gli attestati lo chiamano corso di alta formazione; decisione del proprietario: nome e date come negli attestati, quindi in `main.tex` «Corso di Alta Formazione in Strategia e Management» (ES «Curso de Alta Formación…», EN «Executive Course in Strategy and Management»), 04/2022 - 01/2023. Sei PDF ricompilati con `scripts/build.ps1`: le tre varianti a due colonne su una pagina, le ATS su due come prima; inventario dei link rigenerato, `Test-Anonymization.py` a zero bloccanti. Tirocinio in Elettromedia, voto della magistrale ed esame singolo di fisica restano fuori dal CV per decisione del proprietario. Commit `e72285f` in projects, uguale al remoto, sito ripubblicato: voce 15 chiusa e tolta da `tools/roadmap-items.yml`. Nella pagina dei corsi di `projects` il segnaposto della sanatura sul corso Odoo è diventato «un partner Odoo locale», senza link.
+
+**Template:** nessuna
+
+## 2026-12-07 - Censimento dei progetti aggiornato, nessun progetto nuovo
+
+Il controllo di crescita segnalava 96 commit su `E:` e 8 su `D:` dopo il censimento del 2026-12-02. Letti i soggetti dei commit dal 2026-12-03 nei 23 repository segnalati più quello aziendale, esclusi allineamenti e ancore della sanatura: nessun progetto nuovo, la crescita è continuità, concentrata nell'app per matrimoni (36 commit) e nella progettazione di rete. Censimento nuovo nel livello privato, con il delta in testa e i conteggi ricontati con `git rev-list --count HEAD`; il controllo di crescita torna a zero. Il profilo professionale resta quello del 2026-12-02, già applicato a `main.tex`; la sola competenza nuova con prove è Terraform su Google Cloud. Decisione del proprietario: resta fuori dal CV e va soltanto nelle pagine del progetto sul sito `projects`, dove è stata aggiunta nelle tre lingue, frase e riga delle tecnologie; commit `8da67c2` in projects, uguale al remoto, pubblicazione del sito riuscita.
+
+**Template:** nessuna
+
+## 2026-12-07 - Lotto 1 della sanatura pubblicato: 21 storie riscritte sul remoto
+
+Il proprietario ha lanciato i 21 script di pubblicazione: tutti dichiarano «pubblicato e verificato sul remoto». Controprova di questa sessione, con `git fetch` e confronto fra ramo locale e `origin`: 21 repository su 21 su `main`, testa locale uguale al remoto, zero modifiche tracciate. Ancore rimappate in 11 repository, commit delle ancore spinto in ciascuno. Due avvisi «ancora non nella mappa» sono difetti anteriori alla riscrittura e non prodotti da essa: in analog-to-digital-VHS-converter sei schede sono ancorate a un commit iniziale che esisteva nel vecchio remoto ma non era antenato della testa pubblicata (una storia precedente già riscritta), con un candidato di pari data e oggetto da verificare per contenuto; in holiday-template `current-work.md` porta un'ancora breve che non esisteva nemmeno prima. Si sistemano con `sync-context` nelle sessioni di quei progetti. Il reinstallatore degli agenti su account2 ha risposto «settings.json aggiornato» con le sessioni aperte: la correzione della scrittura sul posto funziona. Tolto serp.systems dagli elenchi privati del lotto, aggiornato il passo della voce 41, ripulito lo scratchpad.
+
+**Template:** nessuna
+
+## 2026-12-07 - SEO: tolta la skill propria, catalogata la suite già in uso; controprova delle 21 riscritture
+
+Correzione della voce precedente, su obiezione del proprietario: la skill `seo-per-siti` duplicava una suite di terzi già usata in esercizio da un progetto di lavoro sul suo sito (Claude SEO, `AgriciDaniel/claude-seo`, v2.5.0 allora). Non era stata cercata prima di costruire, contro la procedura di `cerca-pacchetto`. Letta la suite alla v2.7.1 (MIT, 29 skill, 20 agenti, hook PreToolUse su lettura e scrittura di file, chiavi in `~/.config/claude-seo/`): copre tutto ciò che le fonti avevano di corretto, Indexing API e densità comprese. Nel template (nessun commit): pacchetto `seo-siti` cancellato, voce di catalogo `claude-seo` al suo posto (110 voci invariate), `riferimento-voci.json` e indice dei filoni aggiornati, `docs/filone-seo-per-siti.md` chiuso con la ragione e cinque alternative viste per descrizione e registrate come candidate fra le fonti a monte; controlli del template verdi. Nel template anche `merge-claude-settings.js`: se la sostituzione di `settings.json` fallisce con EPERM, EBUSY o EACCES riprova cinque volte e poi scrive sul posto il contenuto già verificato e lo rilegge, per l'account2 con sessioni aperte che il proprietario non può chiudere; provato su un file finto.
+
+Controprova indipendente (scratchpad `controprova.py`, prova a vuoto ricaricata sulla copia riscritta) sulle 21 copie: restano solo categorie ammesse, cioè prodotti conservati (Bitdefender GravityZone, NinjaOne, Seeweb, OpenProject, in lettore-doc), Prodotto-A nelle sole pagine di projects, il percorso del magazzino dei design system e i nomi generici log-collector e password-manager fuori dagli apici inversi; due repository a zero. Tutti e 21 con HEAD uguale a quello della preparazione e nessuna modifica tracciata: pubblicazione consegnata al proprietario.
+
+**Template:** nessuna
+
+## 2026-12-07 - Skill SEO nel template dal materiale di serp.systems
+
+Su mandato del proprietario il materiale SEO di serp.systems-full-early_mvp è diventato una skill del template, e il progetto si toglie dal disco. Lette le quattro guide di un forum SEO, procurate dal proprietario come PDF perché il sito rifiuta il recupero automatico, solo nel primo messaggio, e il post di Reddit sul RAG per un blog SEO, da tre schermate. Verificate sulla fonte primaria sei pagine di Google Search Central da un subagent: norme anti-spam, Indexing API (solo JobPosting e BroadcastEvent), contenuti generati con l'AI, testo dei collegamenti, contenuti utili (nessuna lunghezza preferita), idoneità a Google News (automatica). Nel template (nessun commit): pacchetto `seo-siti` con la skill `seo-per-siti` (`SKILL.md` e `RIFERIMENTO.md`, con la tabella delle tecniche vietate e la norma accanto, e i miti smentiti), `README.md` del pacchetto con l'estensione del consulente SEO sul proprio sito, documento del filone `docs/filone-seo-per-siti.md` con le fonti valutate e citate per indirizzo, riga di catalogo (110 voci), riga dell'indice dei filoni, voce di `riferimento-voci.json`, indici derivati rigenerati; `chiudi -SoloControlli` del template verde. Le copie scaricate delle fonti sono state cancellate dopo la lettura, come chiesto; nessuna copia conservata altrove.
+
+**Template:** nessuna
+
+## 2026-12-07 - Agenti reinstallati; serp.systems fuori dai progetti, materiale SEO non recuperato
+
+Installatore degli agenti applicato dal proprietario (`scripts/Agenti.ps1 installa` del progetto di stato della macchina): hook della cassetta presente in `settings.json` di account1 e account3 (2 occorrenze ciascuno, contate con grep), assente in account2, dove la sostituzione del file è fallita con EPERM sul rename (file non in sola lettura, nessun temporaneo rimasto, originale intatto); da rilanciare. Codex: `AGENTS.md` riscritto sui tre account.
+
+Decisione del proprietario: serp.systems-full-early_mvp non ha remoto e non è più un progetto da considerare, né per il CV né per la riscrittura (già saltato dalla preparazione per l'assenza di `origin`); se ne tiene solo cio' che serve a un sito, come possibile skill di SEO per il template. Misura del contenuto proprio, fuori dal template: descrizione del SaaS, un'idea di consulente SEO in-app, quattro collegamenti a discussioni di un forum SEO e un collegamento a un repository GitHub non raggiungibile. Il sapere SEO non sta nel repository ma nelle quattro discussioni: rifiutano il recupero automatico (403 su tutte e quattro); il recupero da riga di comando e dall'archivio pubblico è stato negato dal classificatore dei permessi e non è stato aggirato. Fonti non lette, nessuna skill scritta.
+
+**Template:** nessuna
+
+## 2026-12-07 - Iscrizione alla cassetta fra sessioni anche fuori dal comando di avvio
+
+Causa misurata: una sessione si iscriveva alla cassetta solo passando da `Avvia-Claude.ps1` o `Avvia-Codex.ps1`, attraverso `Posta-Sessioni.ps1`; la sessione Codex su diy-2way-monitors-home è aperta dall'estensione di VS Code (`"source":"vscode"` nel suo registro) e non era iscritta, mentre le cinque iscritte erano partite da terminale. Nel template (nessun commit): nuovo `agenti-terminale/tools/posta-hook.py`, che iscrive all'apertura e congeda alla chiusura, ricava il nome del partecipante dall'identificativo della sessione (una ripresa non duplica), non fa niente se il comando di avvio ha già iscritto la sessione o fuori da un progetto del template, e registra il PID del client risalendo i processi padre (sui processi reali ha trovato il PID di questa sessione, 60396); 8 prove verdi. Claude Code: `merge-claude-settings.js` aggiunge alle impostazioni di account un hook SessionStart `startup|resume` e mette il congedo prima del wipe in SessionEnd, conservando gli altri hook dell'utente (provato due volte su un file finto: la seconda corsa non cambia niente); `Installa-Claude.ps1` copia `posta-hook.py` e `posta-sessioni.py` nella cartella degli hook di account. Codex: `codex-ponte.py` chiama lo stesso strumento all'apertura (26 prove verdi); il congedo in Codex resta affidato alla fine del processo, perché attivare SessionEnd chiederebbe di riapprovare gli hook in ogni progetto, limite dichiarato nella riga `avvio` della matrice di parità. Istruzioni di CLAUDE.md e AGENTS.md aggiornate; `verifica-parita.py --esegui` con 0 problemi, `chiudi -SoloControlli` del template con «Controlli verdi». La cassetta reale non è stata toccata dalle prove. Per avere effetto: `Installa-Claude.ps1` lanciato dal proprietario per le impostazioni di account, e l'allineamento dei progetti per il ponte nuovo.
+
+**Template:** nessuna
+
+---
+
+## 2026-12-07 - Consegna alla sessione di diy, preparazione delle riscritture a lotti
+
+Le due sessioni Codex che il registro dava vive su diy-2way-monitors-home sono una sessione sola e un suo subagent, partito alle 10:03 e finito subito, che il demone di VS Code tiene nell'elenco. Quella sessione non è registrata nella cassetta della posta fra sessioni, quindi la consegna è un file privato nel suo `_notes/` (`DA-MY-CV-2026-12-07-design-system.md`): commit del lavoro aperto, passaggio al design privato con la stessa corrispondenza di colori e caratteri delle regole di storia, rinomina del modulo dei caratteri e dell'intestazione LaTeX, rigenerazione di figure e PDF dai generatori, verifica finale con `git grep`, e nessuna scrittura fra il commit e la pubblicazione della riscrittura. Preparazioni: una prima corsa lanciata con le regole comuni al posto di quelle per repository è stata fermata prima di produrre copie, perché avrebbe lasciato fuori la regola su Prodotto-A e l'eccezione di projects. Le preparazioni non pubblicate del 2026-12-04 con HEAD superato (analog-to-digital-VHS-converter, e-scooter-diagnosys) sono state spostate in `_preparazioni-superate-20261204/` della cartella di backup. `prepara` rifiuta un albero con modifiche tracciate aperte, quindi restano fuori home-lab-cybersec-networking, legal-consultant, spanish-learning, my-wedding-day e retrogame-mod-pok-dev; restano fuori anche template, my-cv e windows-status, che hanno lavoro non committato di questa sessione, e diy, che aspetta il passaggio al design privato. Gli altri 22 si preparano uno per uno con il proprio file di regole.
+
+**Template:** nessuna
+
+---
+
+## 2026-12-07 - Installatore dei design system applicato; regole del brand per la storia
+
+Il proprietario ha lanciato `Installa-DesignSystem.ps1 -Applica`: verificato un solo blocco di istruzioni in tutti e sei gli account con entrambi i design system, il magazzino di macchina con i due pacchetti e quello dell'organizzazione identico alla sorgente, la variabile utente `DESIGN_SYSTEMS_DEPOSITO` impostata, e `craft-documento` che su skills sceglie da sé il design privato dal magazzino. Il generatore delle regole private ha una categoria nuova, i valori del brand dell'organizzazione: tredici colori distintivi, le famiglie di caratteri e il prefisso dei token, mappati sul design privato (245 regole comuni; provate a campione, un esadecimale dentro una stringa più lunga resta intatto). La credenziale del pannello non si trova più nella storia di skills, che è già riscritta, quindi il generatore ne conta zero righe. diy-2way-monitors-home non è stato toccato: due sessioni Codex risultano aperte su quel repository, con quindici file modificati e due nuovi non committati. Il suo ristilizzamento va fatto prima della riscrittura, perché la regola sul nome dell'organizzazione renderebbe non importabile il modulo Python che porta quel nome.
+
+Prova a vuoto ripetuta con le 245 regole su tutti i repository: le sostituzioni salgono soprattutto in diy-2way-monitors-home (1423, 80 file correnti) per i colori delle figure, negli altri crescono di qualche decina per i file di analisi-codice arrivati dal template. Dopo le regole restano soltanto i prodotti tenuti, Prodotto-A e le pagine aziendali di projects (ammessi), il nome generico di una guida in pw-manager, il percorso dei profili di stile e un nome di allenatore in un salvataggio di gioco, nessuno dei quali è un riferimento al contesto lavorativo.
+
+**Template:** nessuna
+
+---
+
+## 2026-12-07 - skills pubblicato; design system fuori dai repository pubblici
+
+Il proprietario ha pubblicato la riscrittura di skills; il remoto è stato verificato allineato, con zero occorrenze della credenziale e del nome dell'organizzazione. Censimento dei valori di design in tutti i repository (`git log -G` e `git grep` sulla punta): i colori, i caratteri e i token del brand dell'organizzazione stavano in due file della skill analisi-codice del template, propagati in 30 repository, e in 22 file di diy-2way-monitors-home; la palette privata del proprietario sta nel template, nel CV e nel CSS dei siti skills e projects, dove per decisione del proprietario resta (ADR-022). Nel template (nessun commit): `documento.css` usa un vocabolario neutro `--ds-*` con il design privato come ripiego, e il componente a fisarmonica di `documento-genera.py` non porta più colori del brand; il generatore carica il `documento-ponte.css` del tema, che collega i token di un design system a quel vocabolario (24 prove verdi, fra cui una che sul foglio vecchio scatta); `craft-documento.py` prende lo stile predefinito dal magazzino di macchina (`DESIGN_SYSTEMS_DEPOSITO`, altrimenti `~/.design-systems`) e accetta in `.claude/craft-stile.json` di un progetto `{"design_system": "<nome>"}` (12 prove verdi); i due file di stile privati sono usciti dal pacchetto; documentazione e skill aggiornate, parità Codex rigenerata, `chiudi -SoloControlli` del template con «Controlli verdi». Nella parte non versionata del template, `_notes/design-systems/`, ci sono i due pacchetti: quello dell'organizzazione, copiato identico dal magazzino di macchina, e quello privato, con il proprio ponte e un `SKILL.md`. In windows-status (nessun commit) `Installa-DesignSystem.ps1` senza argomenti serve tutti i pacchetti di quella cartella, riallinea per contenuto un pacchetto già depositato, imposta la variabile `DESIGN_SYSTEMS_DEPOSITO` e scrive un solo blocco di istruzioni di account che elenca tutti i design system con la regola di scelta per progetto, perché con il marcatore unico l'ultimo pacchetto installato sovrascriveva il blocco degli altri. Verifica in sola lettura riuscita su entrambi i pacchetti; la prova con `-Applica` su un magazzino finto è stata fermata dal classificatore dei permessi, perché avrebbe cambiato la variabile utente, e resta da fare.
+
+**Template:** nessuna
+
+---
+
+## 2026-12-07 - Sanatura di skills preparata e verificata sulla copia
+
+`riscrittura-storia.py prepara` su skills con le regole private e `--consenti-punta`: 21 occorrenze tolte, 9 commit invariati, punta cambiata solo nelle sostituzioni; copia mirror e copia riscritta nella cartella di backup fuori dai repository. Controprova indipendente con la prova a vuoto sulla copia riscritta: zero sostituzioni residue, e restano soltanto i prodotti tenuti per decisione del proprietario (NinjaOne, OpenProject, Bitdefender GravityZone, Seeweb); la credenziale del pannello e il nome dell'organizzazione non compaiono in nessun commit della copia. La pubblicazione, che riscrive il remoto, resta al proprietario con lo script generato da `prepara` nella cartella di backup; le copie si tolgono dal 2027-01-06.
+
+**Template:** nessuna
+
+---
+
+## 2026-12-07 - Segnaposto approvati, generatore di architettura anonimizzato
+
+Il proprietario ha approvato i segnaposto della sanatura e lasciato il percorso generico della cartella dei profili di stile (ADR-022, precisazione del 2026-12-07). Correzione a un'affermazione del giro precedente: `tools/extract-ecosystem.py` non riscriveva i nomi delle cartelle di lavoro, che conta senza leggerli, ma portava cablata la lettera dell'unità nel codice, nelle etichette del grafo e nell'uscita JSON. Ora legge la radice da `MYCV_RADICE_LAVORO` o da `_notes/radice-lavoro.txt` (privato, ignorato da git) e scrive solo l'etichetta neutra; senza radice il nodo sparisce invece di inventare un conteggio. Rigenerata la regione di `architecture.md` (che ha assorbito anche la deriva del conteggio dei link del CV, 52 bersagli e 67 URL scesi a 51 e 66 dopo la rimozione del link all'account GitHub di lavoro) e neutralizzate le quattro menzioni in prosa. Verifiche: `extract-ecosystem.py --check` allineato, `session-check.sh` uscita 0, `md-unwrap.py --check` 0 da modificare, `Test-Anonymization.py` 0 bloccanti.
+
+**Template:** nessuna
+
+---
+
+## 2026-12-04 - Sanatura: regole per categoria e prova a vuoto su tutti i repository
+
+Scritto nel layer privato il generatore delle sostituzioni (`_notes/sanatura-strumenti/genera-regole.py`): 230 regole comuni per categoria, cioè segreti, caselle e domini, organizzazione, persone, luoghi, fornitori, cliente, rete, unità e cartelle di lavoro, più un file per ciascuno dei 34 repository con le eccezioni (in my-cv esenti `main.tex`, i PDF e la scheda dei link; in projects il nome del prodotto si toglie solo dai file arrivati dal template). La prova a vuoto (`prova-a-vuoto.py`, sola lettura, stessa funzione `applica` della riscrittura) misura per repository le occorrenze sostituite nella storia e nei messaggi, i file correnti che cambiano e ciò che resta dopo le regole. Esito con 228 regole: da 0 (real-estate, sync-dev) a circa 800 sostituzioni per repository, nessun residuo nei metadati degli autori. Restano soltanto i prodotti che il proprietario ha deciso di tenere (OpenProject, NinjaOne, Seeweb, Bitdefender GravityZone), il nome del prodotto nelle pagine di projects, ammesso, il percorso generico di profilo `.design-systems` e una cartella di lavoro citata fra apici inversi nel README degli strumenti del template, coperta da una regola aggiunta dopo e verificata sul solo template (restano OpenProject e `.design-systems`). Aperti per il proprietario: rilettura dei segnaposto, il generatore `extract-ecosystem.py` di my-cv che riscriverebbe in `architecture.md` i nomi delle cartelle di lavoro, e la scelta su `.design-systems`. Nessun repository è stato toccato.
+
+**Template:** nessuna
+
+---
+
+## 2026-12-04 - Cartella temporanea di prova tolta, pulizia completa
+
+Un debug dello strumento di riscrittura, scritto in sessione con `tempfile.mkdtemp` senza cartella indicata, aveva lasciato un repository di prova nella Temp di sistema, fuori dallo scratchpad e quindi fuori dalla portata di `pulisci-scratchpad.py`. Su richiesta del proprietario, che vuole tolto ogni temporaneo non utile allo storico, la cartella è stata tolta dopo averne verificato il contenuto (solo repository e copie di prova). Controllato che non restino altre cartelle `sanatura-*` dagli autotest, che si puliscono da sé. Scratchpad vuoto. La prescrizione per il futuro è L-017.
+
+**Template:** L-017
+
+---
+
+## 2026-12-04 - Template sanato nei file correnti, regole per percorso nello strumento di riscrittura
+
+File correnti del template, su 51 file. Lettere di disco negli esempi, nelle prove e nei commenti portate su segnaposto `X:` e `Y:`, compresi i prefissi degli slug; il nome di un progetto in un commento del wipe e una cartella con accento in `Installa-Comandi.ps1` tolti; i racconti con fatti dell'organizzazione di lavoro (numero di repository coinvolti, un collega) riscritti senza numeri e persone. Il lessico che descrive l'assetto del proprietario, cioè progetti, repository, macchine e design di lavoro, dice «di lavoro» in diciotto file; il lessico generale (strategia d'impresa, licenze, laboratorio di sicurezza) resta. Il dominio di prova degli strumenti di identità diventa `lavoro.example` e il modello di stile `design-system-lavoro.esempio.json`. `allinea-tutti.ps1` non ha più le radici cablate: le legge da `_notes/allineamento/radici.txt` del template, privato, e senza quel file si ferma; derivarle dai dischi fissi dava tre radici dove le vere sono due (L-016). Inventario dei termini privati sull'albero di lavoro del template, 740 file: restano cinque righe su OpenProject, prodotto che per decisione resta. Controlli di chiusura del template verdi dopo la rigenerazione di `docs/RIFERIMENTO.md`, `docs/COME-SI-USA.md` e `docs/guida-grafica.html` e la rinomina dello strumento in matrice di parità, fonti a monte, lezioni recepite e README.
+
+`riscrittura-storia.py`: righe `esente:<schema>` e `in:<schema>::<regola>` nel file delle sostituzioni. Con regole per percorso i contenuti passano dal `--file-info-callback` di git-filter-repo, che chiama la stessa `applica` della verifica, e i messaggi seguono le sole regole globali da un file temporaneo tolto subito; `conta_residui` conta ogni riga con le regole del percorso del suo diff. Autotest verde con un caso nuovo: file esente intatto in tutta la storia, regola limitata a una cartella, messaggio riscritto, punte identiche. Docstring senza i fatti di lavoro. Nessun commit: il template si committa quando la sanatura è stabile.
+
+**Template:** L-016
+
+---
+
+## 2026-12-04 - gitleaks registrato nel filone sicurezza del template, windows-status aggiornato
+
+In windows-status la sezione 8 di `scripts/Controlla-Salute.ps1` segnala gitleaks assente e ogni configurazione globale (variabili `GITLEAKS_CONFIG` e `GITLEAKS_CONFIG_TOML` a qualunque livello, file nel profilo utente), provata con e senza la variabile; il doc 09 porta la voce con installazione, hash, precedenza e ripristino. La chiusura di windows-status resta ferma su `fix-accents.py` per otto strumenti arrivati dal template il 2026-11-05, preesistenti e non toccati: provati file per file, i quattro file modificati nell'albero sono puliti. Nel template il censimento del filone sicurezza ha la famiglia 7, segreti nei repository, con gitleaks e la modalità `secret` di Trivy, la misura sulle due tecniche e la ricetta di configurazione per progetto; `docs/FILONI.md` e l'intestazione del filone dicono sette famiglie, e `docs/attese-dai-filoni.json` registra l'attesa di my-cv sullo strumento di progetto, voce 42.
+
+**Template:** L-015
+
+---
+
+## 2026-12-04 - gitleaks installato e confrontato con lo scanner per forma
+
+Su decisione del proprietario è installato gitleaks 8.30.1 (winget, CLI con licenza MIT, nessun account: la chiave di licenza serve solo alla GitHub Action dalla v2 sui repository di un'organizzazione). Eseguito con valori oscurati sull'intera storia dei 38 repository di E:: 1.863 riscontri in cinque repository, riletti per regola e file. Nessun segreto vero: chiavi bibliografiche scambiate per chiavi API (1.842), alfabeti di generazione delle password, chiavi pubblicitarie e configurazioni web pubbliche per costruzione, l'intestazione standard di un JWT troncata in un esempio e un segnaposto in un esempio curl. gitleaks non ha visto la credenziale scritta in prosa del 2026-12-04, che lo scanner per forma aveva visto; lo scanner per forma non ha visto l'assegnazione con prefisso di variabile che gitleaks ha visto. Ne segue il disegno del presidio del template: gitleaks per token e chiavi, regole per forma per le credenziali in prosa, elenco locale delle eccezioni accertate, e chiudi che si ferma su un riscontro e non dichiara verde se gitleaks manca (voce 42).
+
+File toccati: `.claude/memory/progress.md`, `tools/roadmap-items.yml`.
+
+**Template:** L-015
+
+---
+
+## 2026-12-04 - Credenziale esposta tolta dal sito, scansione per forma sull'intera storia
+
+La credenziale esposta nel repository pubblico delle competenze era quella del pannello di un server cloud del contesto lavorativo, entrata il 2026-08-03 con un contenuto estratto da un documento e copiato alla lettera: il sanitizzatore aveva tolto nome host e indirizzo, che conosceva, e lasciato utente e password. Il proprietario ha ruotato le credenziali e ha pubblicato un commit che toglie il paragrafo dal file corrente e dal sito; la storia si sana con il resto della voce 41.
+
+Scansione delle credenziali per forma, in sola lettura, sulle righe aggiunte da ogni commit di tutti i 38 repository di E:, con regole per chiavi private, token dei principali servizi, URL con utente e password, assegnazioni a nomi di segreto e frasi di accesso con utente e password; valori sempre mascherati nel rapporto privato. Righe 581, rilette per classe: oltre alla credenziale già nota, nessuna credenziale vera; il resto sono segnaposto, dati di prova, password generate a runtime e configurazioni web pubbliche per costruzione. Lo scanner è a espressioni regolari e non sostituisce uno strumento dedicato, che va scelto per il presidio permanente (lezione L-015).
+
+File toccati: `.claude/memory/progress.md`, `.claude/memory/lezioni-template.md`.
+
+**Template:** L-015
+
+---
+
+## 2026-12-04 - Inventario della sanatura completa e CV senza l'account di lavoro
+
+Il proprietario ha deciso che il CV conserva il link al sito del datore di lavoro, un progetto che ha sviluppato, e perde quello all'account GitHub di lavoro: tolta la riga da `main.tex`, ricompilati i sei PDF (a due colonne in una pagina, ATS in due come prima), verificato sul testo e sulle annotazioni dei PDF che l'account non c'è e il sito sì, rigenerato l'inventario dei link.
+
+Inventario in sola lettura sui 37 repository personali di E:, storia intera (righe aggiunte da ogni commit, messaggi, autori, nomi di file e rami) più i file correnti, con 316 termini presi dalle mappe private di anonimizzazione e dall'elenco delle categorie; esclusi il contenuto del CV e i binari, contati a parte. Righe trovate 9.677, rumore riconoscibile tolto 994; restano riscontri in 34 repository su 37. Circa settanta righe per repository arrivano da file propagati dal template, quindi il template va sanato per primo nei file correnti, altrimenti ogni allineamento li ripropaga. Il riscontro più grave: un repository pubblico contiene in un file corrente le credenziali di accesso a un pannello di un servizio del contesto lavorativo; segnalato al proprietario per la rotazione, che precede ogni altra operazione. Il dettaglio per repository sta nel livello privato.
+
+File toccati: `main.tex`, i sei PDF del CV, `.claude/context/external-links.md`, `.claude/context/external-dependencies.md`, `.claude/memory/decisions.md`, `.claude/memory/progress.md`.
+
+**Template:** nessuna
+
+---
+
+## 2026-12-04 - ADR-022: sanatura completa prima di ogni nuova pubblicazione
+
+La sanatura della voce 38 era parziale: ha cercato tre famiglie arrivate dal template, mentre nei file tracciati di my-cv restavano riferimenti al contesto lavorativo, e i testi sostitutivi lo richiamavano. Il proprietario ha deciso (ADR-022) un inventario completo prima di ogni nuova riscrittura, una sola riscrittura per repository e il blocco permanente nel controllo di `chiudi`; il contenuto del CV resta l'unica eccezione. L'elenco delle categorie sta nel livello privato, in attesa che il proprietario lo completi; la voce 38 è sospesa e assorbita dalla 41.
+
+File toccati: `.claude/memory/decisions.md`, `.claude/memory/progress.md`, `tools/roadmap-items.yml`.
+
+**Template:** nessuna
+
+---
+
+## 2026-12-04 - Voce 38: my-cv sanato, strumento da correggere prima degli altri
+
+Il proprietario ha lanciato i due script di pubblicazione. my-cv è sanato: storia riscritta sul remoto, zero occorrenze delle cinque forme nella storia locale, commit `4293c2a` con nove ancore delle schede e il commit di riferimento dell'indice rimappati, `verifica-schede` a zero difetti; l'impronta di ripresa è rimappata, e `verifica-ripresa` segnala come nuovo il solo commit delle ancore. Lo strumento aveva già corretto il nome dello script di pubblicazione, che portava la sola data (template `4af90df`).
+
+Dei 16 repository dello script, il primo si è fermato a metà pubblicazione e gli altri 15 non sono partiti; i dettagli stanno nel livello privato. La corsa ha mostrato tre difetti dello strumento, corretti in una versione pronta da mettere nel template: una pulizia differita affidata a un avvio automatico, sostituita da un comando `rimuovi` che il proprietario lancia con un promemoria datato (voce 40, dal 2027-01-03); una pubblicazione interrotta che non si poteva riprendere; e, emerso rileggendo il codice, una `prepara` rilanciata su un repository con HEAD cambiato che cancellava la copia mirror per rifarla, cioè su una pubblicazione interrotta l'unico backup. Ora si ferma, e l'autotest lo prova. Nessuna `prepara` è ripartita.
+
+File toccati: `.claude/memory/progress.md`, `.claude/memory/lezioni-template.md`, `tools/roadmap-items.yml`.
+
+**Template:** L-013, L-014
+
+---
+
 ## 2026-12-04 - Voce 38: misura, decisioni, strumento nel template, 16 copie pronte
 
 Il proprietario ha chiesto di fare la voce 38 adesso, di passare le lezioni al template e di aggiornare gli hash delle ancore dopo la riscrittura. Misura rifatta con lo stesso metodo del 2026-12-03, cioè righe aggiunte o tolte nella storia delle cartelle di E: con remoto personale: 25 repository invece di 28, perché home-lab e spanish-learning sono già sanati e discoteca-api non c'è più. Le righe si dividono in tre famiglie arrivate dal template e in contenuto proprio dei progetti, che resta fuori (ADR-021, dettaglio nel livello privato). Il proprietario ha scelto le tre famiglie insieme e lo strumento nel template. Le copie vanno in una cartella della postazione fuori da E: e dalle cartelle sincronizzate, e si rimuovono al primo avvio dopo trenta giorni, solo se la pubblicazione è verificata. L'etichetta «Tesi:» della variante ATS resta com'è.

@@ -69,16 +69,8 @@ voci:
     dove: my-cv, blog-alessio
     titolo: Le macro del blog hanno due lingue e non tre
     stato: Nella versione spagnola i quindici interessi linkano le topic page inglesi, perché il blog ha due lingue.
-    passo: "Decisione del 2026-12-03: aggiungere lo spagnolo al blog, poi far puntare la versione spagnola del CV alle topic page spagnole."
+    passo: "Decisione del 2026-12-03: aggiungere lo spagnolo al blog, poi far puntare la versione spagnola del CV alle topic page spagnole. Il 2026-12-07 il proprietario ha deciso: lavoro in una sessione su blog-alessio, solo interfaccia e pagine dei temi, articoli non tradotti; passaggio di consegne in blog-alessio/_notes/DA-MY-CV-2026-12-07-spagnolo.md. Qui resta il cambio delle due macro quando gli indirizzi spagnoli sono online."
     fonte: "main.tex, macro bloglink e bloglinkwrap"
-
-  - id: 15
-    livello: 2
-    dove: my-cv
-    titolo: Le certificazioni non hanno una sezione propria
-    stato: Sono annegate nel paragrafo Org-A e in Istruzione, e una decina di attestati in attachments/ non compare affatto.
-    passo: "Decisione del 2026-12-03: costruire con il proprietario il racconto di un profilo senior e manageriale, e dentro quello decidere se e come le certificazioni entrano, sempre su una pagina. Serve l'elenco delle certificazioni dal proprietario: gli attestati sono documenti personali e non si aprono senza un permesso che li nomini."
-    fonte: "main.tex, voce IT governance di Org-A e sezione Istruzione; attachments/"
 
   - id: 18
     livello: 3
@@ -148,6 +140,28 @@ voci:
     livello: 3
     dove: 25 repository personali, template-claude-developing
     titolo: Righe propagate dal template nella storia dei repository personali
-    stato: "Misurato il 2026-12-04 (ADR-021): tre famiglie arrivate dal template, cioè il nome di un repository aziendale (24 repository), il dominio in un esempio (24) e la vecchia regola sull'identità git con caselle di lavoro (16). Strumento nel template, sanatura-storia.py, con autotest. Copie riscritte e verificate per 16 repository puliti, zero residui, commit e punte invariati; script di pubblicazione pronto nella cartella di backup."
-    passo: "Il proprietario committa il template e lancia lo script di pubblicazione. Poi: my-cv dopo il proprio commit; legal-consultant, pw-manager, telegram-drive-secure-fork e windows-status quando non hanno modifiche aperte; diy-2way-monitors-home e my-wedding-day hanno righe anche nei file correnti, da correggere prima; blog-alessio ha il nome nei file correnti; il template si decide a parte, perché la sua storia è il riferimento degli allineamenti."
+    stato: "Misurato il 2026-12-04 (ADR-021): tre famiglie arrivate dal template in 25 repository. my-cv sanato e verificato, ancore rimappate (4293c2a). Un repository fermo a metà pubblicazione e 15 con le copie pronte; dettagli nel livello privato. Lo strumento ha una versione corretta pronta, da mettere nel template prima di proseguire."
+    passo: "Sospesa e assorbita dalla voce 41 (ADR-022): nessuna pubblicazione prima dell'inventario completo. Mettere nel template la versione corretta di sanatura-storia.py. Restano fuori: legal-consultant, pw-manager, telegram-drive-secure-fork e windows-status finché hanno modifiche aperte; diy-2way-monitors-home, my-wedding-day e blog-alessio, che hanno righe anche nei file correnti; il template, da decidere a parte."
     fonte: "L-010; misura con git log -p su tutte le cartelle di E: con remoto personale"
+
+  - id: 40
+    livello: 1
+    dove: "cartella delle copie della sanatura, fuori da E:"
+    titolo: "Dal 2027-01-03: togliere le copie della sanatura verificate"
+    stato: "Le copie mirror della voce 30 (2026-12-03) e della voce 38 (dal 2026-12-04) contengono le righe tolte dalla storia. Decisione del 2026-12-04: nessun avvio automatico, un promemoria e un comando."
+    passo: "Dal 2027-01-03 il proprietario lancia sanatura-storia.py rimuovi --backup sulla cartella delle copie, prima senza --applica per vedere l'elenco, poi con --applica; toglie solo le copie la cui pubblicazione è verificata."
+    fonte: "ADR-021"
+  - id: 41
+    livello: 1
+    dove: "tutti i repository personali, storia compresa"
+    titolo: "Sanatura completa dei riferimenti al contesto lavorativo (ADR-022)"
+    stato: "Inventario completo del 2026-12-04 nel livello privato: riscontri in 34 repository su 37, in gran parte arrivati dal template; un repository pubblico espone credenziali di un servizio del contesto lavorativo, da ruotare per prime."
+    passo: "Credenziali ruotate e template sanato nei file correnti il 2026-12-04, strumento con regole per percorso. Regole per categoria scritte e prova a vuoto fatta su 34 repository il 2026-12-04 (restano solo i prodotti tenuti). Segnaposto approvati e generatore di architecture.md anonimizzato il 2026-12-07. Il 2026-12-07 pubblicate e verificate sul remoto 21 riscritture (lotto 1), ancore rimappate dove esistevano. Ora: i repository rimasti fuori, cioè i cinque con modifiche aperte, diy, e template, my-cv e windows-status dopo i loro commit."
+    fonte: "ADR-022"
+  - id: 42
+    livello: 1
+    dove: "template, strumenti e chiudi; poi tutti i progetti con l'allineamento"
+    titolo: "Presidio dei segreti nel template: gitleaks più regole per forma, in chiudi"
+    stato: "gitleaks 8.30.1 installato il 2026-12-04 e provato sull'intera storia di 38 repository; i due strumenti si completano (L-015). Lato postazione fatto in windows-status (sezione 8 del controllo di salute contro la configurazione globale, voce del doc 09); registrato nel filone sicurezza del template come famiglia 7 del censimento e come attesa di my-cv in docs/attese-dai-filoni.json. Manca lo strumento di progetto."
+    passo: "Scrivere nel template lo strumento che esegue gitleaks sui file in commit e, a richiesta, sulla storia, aggiunge le regole per forma sulle credenziali in prosa e un elenco di eccezioni accertate, con autotest e riga di parità per Claude Code e Codex; chiudi si ferma su un riscontro e su gitleaks assente."
+    fonte: "L-015"

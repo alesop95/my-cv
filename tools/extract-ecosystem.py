@@ -14,7 +14,7 @@ stesso difetto che ADR-008 ha risolto per l'inventario dei link.
 
 Divisione di responsabilità, decisa il 2026-09-04. Questo strumento misura e disegna a livello di
 banda: quante fonti, quanti motori, quanti siti, quanti bersagli. Il dettaglio dei progetti che
-vivono su X: appartiene al repository `projects`, perché sono progetti aziendali e quello è il
+vivono sull'unità di lavoro appartiene al repository `projects`, perché sono progetti aziendali e quello è il
 sito che li descrive; qui si contano le cartelle e non si leggono né si trascrivono nomi, domini
 o indirizzi, per la stessa ragione già registrata nel diagramma di luglio a proposito
 dell'anonimizzazione insufficiente a monte.
@@ -48,7 +48,19 @@ CARD = os.path.join(ROOT, '.claude', 'context', 'architecture.md')
 REGION = 'ecosistema'
 
 DEFAULT_E = 'E:' + os.sep
-DEFAULT_D = 'D:' + os.sep
+# La radice dei progetti di lavoro non sta nel codice: si legge dalla variabile MYCV_RADICE_LAVORO
+# oppure dal file privato _notes/radice-lavoro.txt, ignorato da git. Nell'uscita compare solo
+# l'etichetta neutra, mai il percorso.
+RADICE_LAVORO_FILE = os.path.join(ROOT, '_notes', 'radice-lavoro.txt')
+ETICHETTA_LAVORO = 'unità di lavoro'
+
+
+def default_d():
+    v = os.environ.get('MYCV_RADICE_LAVORO', '').strip()
+    if not v and os.path.isfile(RADICE_LAVORO_FILE):
+        with open(RADICE_LAVORO_FILE, encoding='utf-8') as fh:
+            v = next((r.strip() for r in fh if r.strip() and not r.startswith('#')), '')
+    return v
 
 # I repository di E: che sono infrastruttura dell'ecosistema, non progetti personali da mostrare
 # nel navigator: si contano a parte perché il loro numero non deve gonfiare il conteggio dei
@@ -148,16 +160,16 @@ def measure_d(d_root):
     indirizzi reali, e il diagramma di luglio registra che l'anonimizzazione a monte del progetto
     sorgente era insufficiente. Contare è sufficiente per un diagramma di architettura; leggere no.
     """
-    if not os.path.isdir(d_root):
-        return {'available': False, 'root': d_root, 'folders': 0}
+    if not d_root or not os.path.isdir(d_root):
+        return {'available': False, 'root': ETICHETTA_LAVORO, 'folders': 0}
     n = 0
     try:
         for entry in os.listdir(d_root):
             if os.path.isdir(os.path.join(d_root, entry)) and not entry.startswith('$'):
                 n += 1
     except OSError:
-        return {'available': False, 'root': d_root, 'folders': 0}
-    return {'available': True, 'root': d_root, 'folders': n}
+        return {'available': False, 'root': ETICHETTA_LAVORO, 'folders': 0}
+    return {'available': True, 'root': ETICHETTA_LAVORO, 'folders': n}
 
 
 def measure_blog(path):
@@ -264,7 +276,7 @@ def render_mermaid(m):
     L.append('flowchart TB')
     L.append('    subgraph FONTI["1. Fonti: dove il lavoro reale succede"]')
     if d['available']:
-        L.append('    D_ROOT["X:\\ progetti aziendali<br/>%d cartelle, solo contate"]' % d['folders'])
+        L.append('    D_ROOT["Unità di lavoro: progetti aziendali<br/>%d cartelle, solo contate"]' % d['folders'])
     L.append('    VM["VM aziendali su Proxmox<br/>dettaglio nel repo projects"]')
     if e['available']:
         # L'infrastruttura sta nell'etichetta e non in un nodo proprio: come nodo resterebbe
@@ -276,7 +288,7 @@ def render_mermaid(m):
     L.append('')
     L.append('    subgraph MOTORI["2. Motori: da fonte grezza a pagina"]')
     L.append('    UPD["update_personal_projects.py<br/>scopre i repo, genera le pagine"]')
-    L.append('    CHK["check_company_changes.py<br/>segnala i cambi su X:, solo metadati"]')
+    L.append('    CHK["check_company_changes.py<br/>segnala i cambi sui progetti di lavoro, solo metadati"]')
     L.append('    LETT["lettore-doc<br/>estrae la tassonomia di competenze"]')
     L.append('    GRAPHIFY["graphify<br/>corpus verso knowledge graph"]')
     L.append('    end')
@@ -334,7 +346,7 @@ def render_summary(m):
         out.append('  E:\\  %d repository con remote, di cui %d progetti e %d infrastruttura'
                    % (len(e['repos']), len(e['projects']), len(e['infrastructure'])))
     if m['d']['available']:
-        out.append('  X:\\  %d cartelle di primo livello, solo contate' % m['d']['folders'])
+        out.append('  lavoro   %d cartelle di primo livello, solo contate' % m['d']['folders'])
     b = m['blog']
     if b['available']:
         out.append('  blog     %d post, %d topic nel registro, %d con almeno un post'
@@ -358,13 +370,13 @@ def render_summary(m):
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Misura l'ecosistema e rigenera il grafo di architettura.")
     ap.add_argument('--e-root', default=DEFAULT_E, help='radice dei repository personali')
-    ap.add_argument('--d-root', default=DEFAULT_D, help='radice dei progetti aziendali, solo contata')
+    ap.add_argument('--d-root', default=None, help='radice dei progetti di lavoro, solo contata (predefinita: MYCV_RADICE_LAVORO o _notes/radice-lavoro.txt)')
     ap.add_argument('--format', choices=('summary', 'json', 'mermaid'), default='summary')
     ap.add_argument('--write', action='store_true', help='aggiorna la regione generata della scheda')
     ap.add_argument('--check', action='store_true', help='verifica la deriva, exit 1 se presente')
     args = ap.parse_args(argv)
 
-    m = measure(args.e_root, args.d_root)
+    m = measure(args.e_root, args.d_root if args.d_root is not None else default_d())
 
     if args.check or args.write:
         if not os.path.exists(CARD):
