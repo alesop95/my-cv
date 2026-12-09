@@ -782,15 +782,69 @@ REGIONS = [
     (DEPS_CARD, 'grafo', render_mermaid),
 ]
 
+# Le sostituzioni con cui la storia del repository è stata ripulita stanno in un file privato,
+# ignorato da git (decisione del 2026-12-09). Una regione generata in una scheda non esente
+# passa dalle stesse sostituzioni, altrimenti il generatore rimetterebbe nel file pubblico i
+# nomi che la sanatura ha tolto. Senza il file privato le regioni si scrivono come sono, e lo
+# si dice: il controllo di deriva segnala allora la differenza invece di nasconderla.
+SANATURA = os.path.join(ROOT, '_notes', 'sanatura-regole', 'my-cv.txt')
+
+
+def load_sanatura():
+    if not os.path.exists(SANATURA):
+        return None
+    esenti, regole = [], []
+    with open(SANATURA, encoding='utf-8') as f:
+        for riga in f.read().splitlines():
+            if not riga.strip() or riga.startswith('#'):
+                continue
+            if riga.startswith('esente:'):
+                esenti.append(riga[7:].strip())
+                continue
+            schemi = None
+            if riga.startswith('in:'):
+                testa, _, riga = riga[3:].partition('::')
+                schemi = [s.strip() for s in testa.split('|') if s.strip()]
+            sinistra, freccia, destra = riga.partition('==>')
+            if not freccia:
+                destra = '***REMOVED***'
+            if sinistra.startswith('regex:'):
+                regole.append(('regex', re.compile(sinistra[6:].encode('utf-8')), destra.encode('utf-8'), schemi))
+            else:
+                if sinistra.startswith('literal:'):
+                    sinistra = sinistra[8:]
+                regole.append(('testo', sinistra.encode('utf-8'), destra.encode('utf-8'), schemi))
+    return esenti, regole
+
+
+def sanifica(sanatura, path, body):
+    if sanatura is None:
+        return body
+    import fnmatch
+    esenti, regole = sanatura
+    rel_path = os.path.relpath(path, ROOT).replace('\\', '/')
+    if any(fnmatch.fnmatch(rel_path, e) for e in esenti):
+        return body
+    dati = body.encode('utf-8')
+    for tipo, sinistra, destra, schemi in regole:
+        if schemi and not any(fnmatch.fnmatch(rel_path, s) for s in schemi):
+            continue
+        dati = sinistra.sub(destra, dati) if tipo == 'regex' else dati.replace(sinistra, destra)
+    return dati.decode('utf-8')
+
 
 def apply_regions(state, write):
     drift = []
+    sanatura = load_sanatura()
+    if sanatura is None:
+        print('[extract-cv-links] manca %s: le regioni si confrontano senza le sostituzioni della sanatura'
+              % '_notes/sanatura-regole/my-cv.txt', file=sys.stderr)
     for path, name, renderer in REGIONS:
         if not os.path.exists(path):
             drift.append((path, name, 'scheda assente'))
             continue
         text, newline, bom = read_text(path)
-        body = renderer(state)
+        body = sanifica(sanatura, path, renderer(state))
         current = region_body(text, name)
         if current is None:
             drift.append((path, name, 'marcatori assenti'))

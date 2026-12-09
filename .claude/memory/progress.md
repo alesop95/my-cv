@@ -4,6 +4,14 @@
 
 ---
 
+## 2026-12-09 - Il grafo dei link passa dalle sostituzioni della sanatura
+
+Il controllo di apertura segnalava deriva nella regione generata di `external-dependencies.md`: rigenerata, rimetteva nel file pubblico i nomi di due siti di terze parti che la sanatura aveva sostituito, perché il generatore li legge dai link del CV. Ora `extract-cv-links.py` applica alle regioni generate le stesse sostituzioni del file privato della sanatura, con le stesse esenzioni per percorso (l'inventario dei link resta esente, come nella storia); senza il file privato lo dichiara e il controllo segnala la differenza. Provato dalla radice, da fuori del repository e senza il file privato: schede allineate nei primi due casi, deriva dichiarata nel terzo.
+
+**Template:** nessuna
+
+---
+
 ## 2026-12-09 - Voce 41: altre tre rotture funzionali trovate e corrette
 
 Una sessione di un progetto applicativo ha segnalato le radici predefinite di `allinea-tutti.ps1`, che nelle copie dei progetti puntano a `X:`. Lo strumento vivo del template legge già le radici da un file privato, quindi le copie si correggono con il prossimo allineamento. Misurate poi tutte le righe non di commento con `X:` nei file di codice tracciati di tutti i repository di E: (261 righe): sono esempi d'uso, tranne due casi. In projects `scripts/check_company_changes.py` aveva la radice predefinita `X:`; ora la legge da `_notes/radice-aziendale.txt`, privato, e senza quel file chiede `--source`. In home-lab-cybersec-networking i tre script Proxmox leggevano il file del token da un percorso riscritto; ora lo prendono da `PROXMOX_ENV_FILE` o da `_notes/proxmox-env.txt`, privato, ricostruito dalla copia di prima della sanatura. In my-cv `tools/latest-screenshot.ps1` era rotto da un correttore degli accenti, che aveva preso l'apice di chiusura di una stringa per un accento: corretto, e salvato con BOM perché PowerShell 5 legge come ANSI il testo UTF-8 senza BOM. La stessa rottura non c'è negli altri repository.
@@ -76,7 +84,7 @@ Su mandato del proprietario il materiale SEO di serp.systems-full-early_mvp è d
 
 Installatore degli agenti applicato dal proprietario (`scripts/Agenti.ps1 installa` del progetto di stato della macchina): hook della cassetta presente in `settings.json` di account1 e account3 (2 occorrenze ciascuno, contate con grep), assente in account2, dove la sostituzione del file è fallita con EPERM sul rename (file non in sola lettura, nessun temporaneo rimasto, originale intatto); da rilanciare. Codex: `AGENTS.md` riscritto sui tre account.
 
-Decisione del proprietario: serp.systems-full-early_mvp non ha remoto e non è più un progetto da considerare, né per il CV né per la riscrittura (già saltato dalla preparazione per l'assenza di `origin`); se ne tiene solo cio' che serve a un sito, come possibile skill di SEO per il template. Misura del contenuto proprio, fuori dal template: descrizione del SaaS, un'idea di consulente SEO in-app, quattro collegamenti a discussioni di un forum SEO e un collegamento a un repository GitHub non raggiungibile. Il sapere SEO non sta nel repository ma nelle quattro discussioni: rifiutano il recupero automatico (403 su tutte e quattro); il recupero da riga di comando e dall'archivio pubblico è stato negato dal classificatore dei permessi e non è stato aggirato. Fonti non lette, nessuna skill scritta.
+Decisione del proprietario: serp.systems-full-early_mvp non ha remoto e non è più un progetto da considerare, né per il CV né per la riscrittura (già saltato dalla preparazione per l'assenza di `origin`); se ne tiene solo ciò che serve a un sito, come possibile skill di SEO per il template. Misura del contenuto proprio, fuori dal template: descrizione del SaaS, un'idea di consulente SEO in-app, quattro collegamenti a discussioni di un forum SEO e un collegamento a un repository GitHub non raggiungibile. Il sapere SEO non sta nel repository ma nelle quattro discussioni: rifiutano il recupero automatico (403 su tutte e quattro); il recupero da riga di comando e dall'archivio pubblico è stato negato dal classificatore dei permessi e non è stato aggirato. Fonti non lette, nessuna skill scritta.
 
 **Template:** nessuna
 
