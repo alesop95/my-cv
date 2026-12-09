@@ -1,4 +1,4 @@
-# ============================================================================
+﻿# ============================================================================
 # latest-screenshot.ps1
 # Stampa il percorso dell'immagine Più RECENTE nella cartella di cattura
 # (Screenpresso su Windows) e la sua eta in secondi. Serve all'agente per
@@ -13,7 +13,7 @@
 # Esce 0 se trova un'immagine valida, 1 altrimenti.
 # ============================================================================
 param(
-  [string]$Folder = (Join-Path $env:USERPROFILE 'Pictures\Screenpressò),
+  [string]$Folder = (Join-Path $env:USERPROFILE 'Pictures\Screenpresso'),
   [int]$MaxAgeSeconds = 0
 )
 if (-not (Test-Path -LiteralPath $Folder)) {

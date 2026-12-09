@@ -4,6 +4,14 @@
 
 ---
 
+## 2026-12-09 - Voce 41: altre tre rotture funzionali trovate e corrette
+
+Una sessione di un progetto applicativo ha segnalato le radici predefinite di `allinea-tutti.ps1`, che nelle copie dei progetti puntano a `X:`. Lo strumento vivo del template legge già le radici da un file privato, quindi le copie si correggono con il prossimo allineamento. Misurate poi tutte le righe non di commento con `X:` nei file di codice tracciati di tutti i repository di E: (261 righe): sono esempi d'uso, tranne due casi. In projects `scripts/check_company_changes.py` aveva la radice predefinita `X:`; ora la legge da `_notes/radice-aziendale.txt`, privato, e senza quel file chiede `--source`. In home-lab-cybersec-networking i tre script Proxmox leggevano il file del token da un percorso riscritto; ora lo prendono da `PROXMOX_ENV_FILE` o da `_notes/proxmox-env.txt`, privato, ricostruito dalla copia di prima della sanatura. In my-cv `tools/latest-screenshot.ps1` era rotto da un correttore degli accenti, che aveva preso l'apice di chiusura di una stringa per un accento: corretto, e salvato con BOM perché PowerShell 5 legge come ANSI il testo UTF-8 senza BOM. La stessa rottura non c'è negli altri repository.
+
+**Template:** nessuna
+
+---
+
 ## 2026-12-09 - Voce 41: la sanatura aveva rotto righe di codice, riparate; voce 42 fatta
 
 Ai controlli di chiusura del template è emerso che la riscrittura aveva cambiato codice. La regola per la prosa sulla lettera di unità dopo una preposizione non distingueva maiuscole e minuscole, e quella sui percorsi accettava una barra rovesciata prima della lettera: così `if chiave not in d:` è diventato `... in X:` nello strumento di ripresa di ogni progetto, e `\d\d:\d\d` è diventato `\d\X:\d` in due espressioni regolari di un progetto. Misura sulle punte prima e dopo di tutti i repository riscritti, file di codice per estensione: 83 righe rotte in 26 repository più il template, cioè lo strumento di ripresa (in `tools/` e nella copia dei modelli), un dato di prova di `allinea-tutti.ps1`, due espressioni regolari di diy-2way-monitors-home, uno script di home-lab-cybersec-networking e uno di retrogame-mod-pok-dev; 86 righe con un percorso di unità cambiato di proposito, quasi tutte commenti ed esempi; il resto commenti. Riparate le 82 righe nei file di lavoro con uno script che rimette la riga originale passata dalle altre regole, e controllata la sintassi di ogni file toccato; nel template corretta a mano. Le due regole ora valgono solo per la lettera maiuscola e non dopo una barra rovesciata, provate su otto casi, in tutti i 35 file di regole (copia di prima accanto). Lezione L-018 per il template: la preparazione deve elencare ogni riga di codice che la riscrittura cambia.
