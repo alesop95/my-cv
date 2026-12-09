@@ -24,7 +24,7 @@ Il blocco è generato da `tools/extract-cv-links.py` e non si modifica a mano: s
 
 ```mermaid
 flowchart LR
-    CV["main.tex (EN/IT/ES)<br/>51 bersagli, 66 URL"]
+    CV["main.tex (EN/IT/ES)<br/>51 bersagli, 81 URL"]
 
     CV -->|"6 link<br/>check-links -Category skills"| SKILLS["skills-repo<br/>E:\skills"]
     CV -->|"8 pagine<br/>check-links -Category projects"| PROJECTS["projects<br/>E:\projects"]

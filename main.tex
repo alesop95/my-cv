@@ -39,18 +39,51 @@
   #3\fi\fi
 }
 
-% Link a una topic page del blog (alesop95.github.io/blog), bilingue EN/IT: lo spagnolo ricade
-% sulla versione inglese perché il blog non ha una terza lingua. La scelta tra i due URL avviene
-% PRIMA di chiamare \href, non dentro il suo argomento URL: hyperref applica catcode speciali
-% all'argomento di \href, e un \cvtext annidato lì dentro rischierebbe di non espandersi,
-% stampando il testo letterale della macro invece del link risolto.
-\newcommand{\bloglink}[2]{%
+% Slug spagnolo di ogni topic page del blog, indicizzato dallo slug italiano. Dal 2026-12-09 il
+% blog ha le pagine dei temi anche in spagnolo, sotto /es/temas/<slug>, con slug propri (ADR-022
+% del blog, tabella in src/config/topics.ts, di cui questa è la copia). Un tag senza riga qui
+% ricade, nel CV spagnolo, sulla pagina inglese.
+\newcommand{\blogtages}[2]{\expandafter\def\csname blogtages-#1\endcsname{#2}}
+\blogtages{musica}{musica}
+\blogtages{audiofilia}{audiofilia}
+\blogtages{finanza-personale}{finanzas-personales}
+\blogtages{videogiochi}{videojuegos}
+\blogtages{collezionismo}{coleccionismo}
+\blogtages{ripetizioni}{docencia}
+\blogtages{psicologia}{psicologia}
+\blogtages{ottimizzazione-domestica}{optimizacion-domestica}
+\blogtages{linux}{linux}
+\blogtages{ecosistema-digitale}{ecosistema-digital}
+\blogtages{android}{android}
+\blogtages{stampa-3d}{impresion-3d}
+\blogtages{analisi-dati}{analisis-de-datos}
+\blogtages{puzzle}{rompecabezas}
+\blogtages{pedagogia}{pedagogia}
+\blogtages{songwriting}{composicion}
+
+% Link a una topic page del blog (alesop95.github.io/blog) nella lingua del CV: #1 slug
+% italiano, #2 slug inglese, #3 contenuto cliccabile. La scelta dell'URL avviene PRIMA di
+% chiamare \href, non dentro il suo argomento URL: hyperref applica catcode speciali
+% all'argomento di \href, e una macro annidata lì dentro rischierebbe di non espandersi,
+% stampando il testo letterale della macro invece del link risolto. Lo slug spagnolo si espande
+% con \expandafter prima che \href legga l'argomento.
+\newcommand{\blogtopichref}[3]{%
   \ifx\CVlanguage\CVlangIT
-    \href{https://alesop95.github.io/blog/it/tag/#1}{\faFolderOpen}%
+    \href{https://alesop95.github.io/blog/it/tag/#1}{#3}%
+  \else\ifx\CVlanguage\CVlangES
+    \ifcsname blogtages-#1\endcsname
+      \expandafter\blogtopichrefes\expandafter{\csname blogtages-#1\endcsname}{#3}%
+    \else
+      \href{https://alesop95.github.io/blog/en/tags/#2}{#3}%
+    \fi
   \else
-    \href{https://alesop95.github.io/blog/en/tags/#2}{\faFolderOpen}%
-  \fi
+    \href{https://alesop95.github.io/blog/en/tags/#2}{#3}%
+  \fi\fi
 }
+\newcommand{\blogtopichrefes}[2]{\expandafter\blogtopichrefesx\expandafter{#1}{#2}}
+\newcommand{\blogtopichrefesx}[2]{\href{https://alesop95.github.io/blog/es/temas/#1}{#2}}
+
+\newcommand{\bloglink}[2]{\blogtopichref{#1}{#2}{\faFolderOpen}}
 
 % Variante di \bloglink che rende cliccabile il contenuto stesso (#3, tipicamente il titolo di
 % una voce) invece di aggiungere un'iconcina separata dopo di esso: usata in "Interessi" dal
@@ -62,11 +95,7 @@
 % righe con gli articoli reali a ogni apertura di sessione e segnala quando vanno aggiunte o tolte.
 \newcommand{\bloglinkwrap}[3]{%
   \ifcsname blogconpost-#1\endcsname
-    \ifx\CVlanguage\CVlangIT
-      \href{https://alesop95.github.io/blog/it/tag/#1}{#3}%
-    \else
-      \href{https://alesop95.github.io/blog/en/tags/#2}{#3}%
-    \fi
+    \blogtopichref{#1}{#2}{#3}%
   \else
     #3%
   \fi
