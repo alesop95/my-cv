@@ -64,14 +64,6 @@ voci:
     fonte: "main.tex, blocco iffalse della sezione Ongoing studies"
     sonda: "presente:main.tex:iffalse"
 
-  - id: 14
-    livello: 2
-    dove: my-cv, blog-alessio
-    titolo: Le macro del blog hanno due lingue e non tre
-    stato: Nella versione spagnola i quindici interessi linkano le topic page inglesi, perché il blog ha due lingue.
-    passo: "Decisione del 2026-12-03: aggiungere lo spagnolo al blog, poi far puntare la versione spagnola del CV alle topic page spagnole. Il 2026-12-07 il proprietario ha deciso: lavoro in una sessione su blog-alessio, solo interfaccia e pagine dei temi, articoli non tradotti; passaggio di consegne in blog-alessio/_notes/DA-MY-CV-2026-12-07-spagnolo.md. Qui resta il cambio delle due macro quando gli indirizzi spagnoli sono online."
-    fonte: "main.tex, macro bloglink e bloglinkwrap"
-
   - id: 18
     livello: 3
     dove: lettore-doc

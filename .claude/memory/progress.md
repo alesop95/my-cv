@@ -4,6 +4,16 @@
 
 ---
 
+## 2026-12-09 - Voce 14 chiusa: il CV spagnolo linka le pagine spagnole dei temi del blog
+
+Il blog ha ora lo spagnolo come lingua dell'interfaccia, senza articoli propri: home, indice dei temi, sedici pagine `/es/temas/<slug>` e archivio, decisi dal proprietario il 2026-12-09 e registrati nell'ADR-022 del blog (commit `0bc21f0`, deploy verde). Nello stesso commit il primo giro di design del blog con il design system del CV: Roboto Slab e Lato al posto di Fraunces e Inter Tight, i due blu secondari di `main.tex` al posto delle trasparenze grigie; prove di accessibilità e smoke da 18 a 27 su 27, `lint-ui` del template da 5 segnalazioni a 1. La rifinitura con impeccable non l'ha fatta l'agente: il classificatore dei permessi ha rifiutato `npx impeccable`, e il catalogo del template lo dice ora nella voce (template `4fddf38`).
+
+In `main.tex` la tabella `\blogtages{<slug italiano>}{<slug spagnolo>}` copia quella di `src/config/topics.ts` del blog, e la macro nuova `\blogtopichref` sceglie l'URL nella lingua del CV prima di chiamare `\href`; `\bloglink` e `\bloglinkwrap` passano da lì. `tools/extract-cv-links.py` legge il template spagnolo da `\blogtopichrefesx` e la tabella, e conta tre varianti per tema: regioni generate di `external-links.md` ed `external-dependencies.md` rigenerate, `--check` allineato. Misura: nei PDF il solo tema linkato (`songwriting`, l'unico con articoli) punta a `/blog/es/temas/composicion` nello spagnolo, `/blog/it/tag/songwriting` nell'italiano, `/blog/en/tags/songwriting` nell'inglese, letti dai byte dei sei PDF; i due a colonne restano di una pagina. `check-links.ps1 -Category blog`: tutti raggiungibili, comprese le sedici pagine spagnole. Voce 14 tolta da `tools/roadmap-items.yml`.
+
+**Template:** nessuna
+
+---
+
 ## 2026-12-09 - Il grafo dei link passa dalle sostituzioni della sanatura
 
 Il controllo di apertura segnalava deriva nella regione generata di `external-dependencies.md`: rigenerata, rimetteva nel file pubblico i nomi di due siti di terze parti che la sanatura aveva sostituito, perché il generatore li legge dai link del CV. Ora `extract-cv-links.py` applica alle regioni generate le stesse sostituzioni del file privato della sanatura, con le stesse esenzioni per percorso (l'inventario dei link resta esente, come nella storia); senza il file privato lo dichiara e il controllo segnala la differenza. Provato dalla radice, da fuori del repository e senza il file privato: schede allineate nei primi due casi, deriva dichiarata nel terzo.

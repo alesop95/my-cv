@@ -245,11 +245,12 @@ def parse_blog_templates(text):
 
     Si leggono dal corpo di \\newcommand{\\bloglinkwrap} invece di essere scritti qui, così un
     cambio di template non produce un inventario silenziosamente sbagliato. Il template italiano
-    è quello che consuma il primo parametro (#1), l'inglese il secondo (#2); lo spagnolo ricade
-    sull'inglese perché il blog non ha una terza lingua.
+    è quello che consuma il primo parametro (#1), l'inglese il secondo (#2). Dal 2026-12-09 il
+    blog ha anche le pagine dei temi in spagnolo: il template spagnolo sta in
+    \\blogtopichrefesx, dove #1 è lo slug spagnolo preso dalla tabella \\blogtages.
     """
     templates = {}
-    for macro in ('bloglinkwrap', 'bloglink'):
+    for macro in ('blogtopichref', 'blogtopichrefesx', 'bloglinkwrap', 'bloglink'):
         pattern = re.compile(re.escape(BS + 'newcommand') + r'\s*\{\s*' + re.escape(BS + macro) + r'\s*\}')
         for match in pattern.finditer(text):
             j = skip_ws(text, match.end())
@@ -262,7 +263,9 @@ def parse_blog_templates(text):
                 continue
             for _off, args in find_calls(body, 'href', 1):
                 url = args[0]
-                if re.search(r'(?<!' + re.escape(BS) + r')#1', url):
+                if macro == 'blogtopichrefesx':
+                    templates.setdefault('es', url)
+                elif re.search(r'(?<!' + re.escape(BS) + r')#1', url):
                     templates.setdefault('it', url)
                 elif re.search(r'(?<!' + re.escape(BS) + r')#2', url):
                     templates.setdefault('en', url)
@@ -271,6 +274,16 @@ def parse_blog_templates(text):
                          'le definizioni di \\bloglink/\\bloglinkwrap sono cambiate, '
                          'lo strumento va aggiornato invece di indovinare.')
     return templates
+
+
+def parse_blog_es_tags(text):
+    """Tabella slug italiano -> slug spagnolo, dalle righe \\blogtages{it}{es} di main.tex."""
+    tags = {}
+    for _off, args in find_calls(text, 'blogtages', 2):
+        if '#' in args[0]:
+            continue
+        tags[args[0].strip()] = args[1].strip()
+    return tags
 
 
 def parse_sections(text, starts):
@@ -345,6 +358,7 @@ def extract_cv(tex_path, cls_path):
     fields.update(parse_info_fields(text))
 
     templates = parse_blog_templates(text)
+    es_tags = parse_blog_es_tags(text)
     param_re = re.compile(r'(?<!' + re.escape(BS) + r')#[0-9]')
 
     targets = {}
@@ -399,14 +413,17 @@ def extract_cv(tex_path, cls_path):
             tag_it, tag_en = args[0].strip(), args[1].strip()
             url_it = templates['it'].replace('#1', tag_it)
             url_en = templates['en'].replace('#2', tag_en)
-            add(url_it, offset, 'blogtag', variants={'it': url_it, 'en': url_en},
+            variants = {'it': url_it, 'en': url_en}
+            if 'es' in templates and tag_it in es_tags:
+                variants['es'] = templates['es'].replace('#1', es_tags[tag_it])
+            add(url_it, offset, 'blogtag', variants=variants,
                 note='tag `%s` / `%s`' % (tag_it, tag_en))
 
     ordered = sorted(targets.values(),
                      key=lambda e: (CATEGORY_ORDER.index(e['category']), e['url']))
     url_strings = 0
     for entry in ordered:
-        url_strings += 2 if entry['variants'] else 1
+        url_strings += len(entry['variants']) or 1
 
     counts = {key: 0 for key in CATEGORY_ORDER}
     for entry in ordered:
@@ -559,7 +576,7 @@ def render_md(state):
     out.append('|---|---|---|')
     for key in CATEGORY_ORDER:
         n = cv['counts_by_category'][key]
-        strings = sum(2 if e['variants'] else 1
+        strings = sum(len(e['variants']) or 1
                       for e in cv['targets'] if e['category'] == key)
         out.append('| %s | %d | %d |' % (CATEGORY_LABELS[key], n, strings))
     out.append('| **Totale** | **%d** | **%d** |'
@@ -582,7 +599,9 @@ def render_md(state):
             sects = ', '.join(e['sections'])
             note = e['note'] or ''
             if e['variants'] and e['variants'].get('en'):
-                note = (note + ' - EN/ES: `%s`' % e['variants']['en']).strip(' -')
+                note = (note + ' - EN: `%s`' % e['variants']['en']).strip(' -')
+            if e['variants'] and e['variants'].get('es'):
+                note = (note + ' - ES: `%s`' % e['variants']['es']).strip(' -')
             out.append('| `%s` | %s | %s | %s |' % (url, lines, sects, note))
         out.append('')
 
@@ -724,7 +743,7 @@ def render_urls(state):
     rows = []
     for entry in state['cv']['targets']:
         if entry['variants']:
-            for lang in ('it', 'en'):
+            for lang in ('it', 'en', 'es'):
                 url = entry['variants'].get(lang)
                 if url:
                     rows.append('%s\t%s\t%s' % (entry['category'], lang, url))
