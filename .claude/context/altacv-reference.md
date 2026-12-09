@@ -1,11 +1,11 @@
 ---
-generated-from-commit: cab9897
+generated-from-commit: 7fdbe68
 generated-from-branch: main
 generated-date: 2026-07-06
 covers-paths:
   - "main.tex"
   - "altacv.cls"
-last-verified-commit: d32723e
+last-verified-commit: 256e0da
 ---
 
 # Riferimento tecnico: la classe altaCV
