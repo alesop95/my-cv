@@ -1,5 +1,5 @@
 ---
-generated-from-commit: cab9897
+generated-from-commit: 7fdbe68
 generated-from-branch: main
 generated-date: 2026-06-23
 covers-paths:
@@ -7,7 +7,7 @@ covers-paths:
   - "altacv.cls"
   - ".latexmkrc"
   - "tex-packages.txt"
-last-verified-commit: d32723e
+last-verified-commit: 256e0da
 ---
 
 # Stack applicativo
