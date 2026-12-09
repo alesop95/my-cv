@@ -156,7 +156,7 @@ voci:
     dove: "tutti i repository personali, storia compresa"
     titolo: "Sanatura completa dei riferimenti al contesto lavorativo (ADR-022)"
     stato: "Inventario completo del 2026-12-04 nel livello privato: riscontri in 34 repository su 37, in gran parte arrivati dal template; un repository pubblico espone credenziali di un servizio del contesto lavorativo, da ruotare per prime."
-    passo: "Credenziali ruotate e template sanato nei file correnti il 2026-12-04, strumento con regole per percorso. Regole per categoria scritte e prova a vuoto fatta su 34 repository il 2026-12-04 (restano solo i prodotti tenuti). Segnaposto approvati e generatore di architecture.md anonimizzato il 2026-12-07. Il 2026-12-07 pubblicate e verificate sul remoto 21 riscritture (lotto 1), ancore rimappate dove esistevano. Ora: i repository rimasti fuori, cioè i cinque con modifiche aperte, diy, e template, my-cv e windows-status dopo i loro commit."
+    passo: "Sanatura conclusa il 2026-12-09: 30 repository riscritti e verificati sul remoto, due senza riscontri, uno cancellato. Resta da sistemare con sync-context, nei rispettivi progetti, le ancore fuori storia anteriori alla sanatura di windows-status, analog-to-digital-VHS-converter e holiday-template; la rimozione delle copie è la voce 40."
     fonte: "ADR-022"
   - id: 42
     livello: 1
