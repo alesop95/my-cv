@@ -8,12 +8,18 @@ erano «cresciuti di molto» rispetto a ciò che il CV raccontava. Decisione del
 voce 35): un controllo all'apertura di ogni sessione confronta la data del censimento più recente
 con i commit successivi dei repository delle due radici e avvisa quando conviene rifarlo.
 
-Che cosa misura. Per ogni cartella di primo livello di E: e di X: che sia un repository git conta i
+Che cosa misura. Per ogni cartella di primo livello delle radici dei progetti che sia un repository git conta i
 commit con data successiva al giorno del censimento, su tutti i rami ed esclusi i commit di allineamento del template, che non sono lavoro sul
 progetto («Strumenti di progetto aggiornati», «Allineamento dal template»), e segnala le cartelle
 il cui nome il censimento non nomina, cioè i progetti nati dopo; questo repository è escluso. Legge soltanto i repository locali:
-non apre la rete e non usa gh. I progetti di X: sono aziendali, quindi per loro stampa soltanto i
+non apre la rete e non usa gh. Per i progetti delle radici aziendali stampa soltanto i
 numeri, mai i nomi, anche se l'uscita resta nella sessione e non in un file tracciato.
+
+Le radici stanno in `_notes/radici-progetti.txt`, privato, una per riga nella forma
+`personale <percorso>` oppure `aziendale <percorso>`: il percorso di una radice aziendale non
+entra nel codice pubblico (decisione del 2026-12-09, dopo che la sanatura della storia aveva
+sostituito la lettera di unità nel codice e il controllo misurava una radice inesistente). Senza
+il file si misura soltanto E:, e lo si dice.
 
 Quando avvisa. Esce 1 se un singolo repository ha almeno --soglia commit dopo il censimento
 (predefinita 30), se compare un progetto nuovo, o se il censimento ha più di --giorni giorni
@@ -33,7 +39,19 @@ import sys
 from pathlib import Path
 
 RADICE = Path(__file__).resolve().parent.parent
-RADICI = [("E", Path("E:/")), ("D", Path("X:/"))]
+FILE_RADICI = RADICE / "_notes" / "radici-progetti.txt"
+
+
+def radici():
+    """(tipo, radice) dal file privato; senza file, la sola radice personale E:."""
+    if not FILE_RADICI.is_file():
+        return [("personale", Path("E:/"))], False
+    out = []
+    for riga in FILE_RADICI.read_text(encoding="utf-8").splitlines():
+        tipo, _, percorso = riga.split("#", 1)[0].strip().partition(" ")
+        if tipo in ("personale", "aziendale") and percorso.strip():
+            out.append((tipo, Path(percorso.strip())))
+    return out, True
 SALTA = {"$RECYCLE.BIN", "System Volume Information"}
 
 
@@ -72,7 +90,10 @@ def main():
     nominati = testo.lower()
 
     avvisi, righe = [], []
-    for sigla, radice in RADICI:
+    elenco, dal_file = radici()
+    if not dal_file:
+        righe.append("radici aziendali non misurate: manca _notes/radici-progetti.txt")
+    for tipo, radice in elenco:
         if not radice.is_dir():
             continue
         cresciuti, nuovi, tot = [], 0, 0
@@ -83,19 +104,20 @@ def main():
             tot += n
             if cartella.name.lower() not in nominati:
                 nuovi += 1
-                if sigla == "E":
-                    avvisi.append("progetto nuovo dopo il censimento: E:/%s" % cartella.name)
+                if tipo == "personale":
+                    avvisi.append("progetto nuovo dopo il censimento: %s" % (radice / cartella.name).as_posix())
             if n >= a.soglia:
                 cresciuti.append((cartella.name, n))
-        righe.append("%s: %d commit dopo il censimento" % (sigla, tot))
-        if sigla == "D":
+        if tipo == "aziendale":
+            righe.append("radice aziendale: %d commit dopo il censimento" % tot)
             if cresciuti:
-                avvisi.append("D: %d progetti aziendali con almeno %d commit ciascuno (nomi non stampati)" % (len(cresciuti), a.soglia))
+                avvisi.append("%d progetti aziendali con almeno %d commit ciascuno (nomi non stampati)" % (len(cresciuti), a.soglia))
             if nuovi:
-                avvisi.append("D: %d progetti aziendali nuovi dopo il censimento (nomi non stampati)" % nuovi)
+                avvisi.append("%d progetti aziendali nuovi dopo il censimento (nomi non stampati)" % nuovi)
         else:
+            righe.append("%s: %d commit dopo il censimento" % (radice.as_posix(), tot))
             for nome, n in cresciuti:
-                avvisi.append("E:/%s ha %d commit dopo il censimento" % (nome, n))
+                avvisi.append("%s ha %d commit dopo il censimento" % ((radice / nome).as_posix(), n))
     if eta > a.giorni:
         avvisi.append("il censimento ha %d giorni (soglia %d)" % (eta, a.giorni))
 

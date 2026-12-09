@@ -136,32 +136,18 @@ voci:
     passo: "Decisione del 2026-12-03: un file di pendenze in arrivo per repository, letto all'apertura di sessione da Claude Code e da Codex, proposto al template come lezione."
     fonte: "ADR-019"
 
-  - id: 38
-    livello: 3
-    dove: 25 repository personali, template-claude-developing
-    titolo: Righe propagate dal template nella storia dei repository personali
-    stato: "Misurato il 2026-12-04 (ADR-021): tre famiglie arrivate dal template in 25 repository. my-cv sanato e verificato, ancore rimappate (4293c2a). Un repository fermo a metà pubblicazione e 15 con le copie pronte; dettagli nel livello privato. Lo strumento ha una versione corretta pronta, da mettere nel template prima di proseguire."
-    passo: "Sospesa e assorbita dalla voce 41 (ADR-022): nessuna pubblicazione prima dell'inventario completo. Mettere nel template la versione corretta di sanatura-storia.py. Restano fuori: legal-consultant, pw-manager, telegram-drive-secure-fork e windows-status finché hanno modifiche aperte; diy-2way-monitors-home, my-wedding-day e blog-alessio, che hanno righe anche nei file correnti; il template, da decidere a parte."
-    fonte: "L-010; misura con git log -p su tutte le cartelle di E: con remoto personale"
-
   - id: 40
     livello: 1
     dove: "cartella delle copie della sanatura, fuori da E:"
-    titolo: "Dal 2027-01-03: togliere le copie della sanatura verificate"
-    stato: "Le copie mirror della voce 30 (2026-12-03) e della voce 38 (dal 2026-12-04) contengono le righe tolte dalla storia. Decisione del 2026-12-04: nessun avvio automatico, un promemoria e un comando."
-    passo: "Dal 2027-01-03 il proprietario lancia sanatura-storia.py rimuovi --backup sulla cartella delle copie, prima senza --applica per vedere l'elenco, poi con --applica; toglie solo le copie la cui pubblicazione è verificata."
-    fonte: "ADR-021"
+    titolo: "Dal 2027-01-08: togliere le copie della sanatura verificate, conservando le commit-map"
+    stato: "Le copie mirror delle voci 30, 38 e 41 (dal 2026-12-03 al 2026-12-09) contengono le righe tolte dalla storia; ciascuna ha accanto la commit-map, l unico modo di tradurre un hash vecchio citato nella prosa dei work-log nel commit nuovo. Decisione del 2026-12-04: nessun avvio automatico, un promemoria e un comando. Decisione del 2026-12-09: le commit-map si conservano."
+    passo: "Dal 2027-01-08 il proprietario copia la commit-map di ogni repository nel suo _notes/ (privato), poi lancia riscrittura-storia.py rimuovi --backup sulla cartella delle copie, prima senza --applica per vedere l elenco, poi con --applica; toglie solo le copie la cui pubblicazione è verificata, comprese le cartelle rinominate delle preparazioni scartate."
+    fonte: "ADR-021, ADR-022"
+
   - id: 41
     livello: 1
     dove: "tutti i repository personali, storia compresa"
     titolo: "Sanatura completa dei riferimenti al contesto lavorativo (ADR-022)"
     stato: "Inventario completo del 2026-12-04 nel livello privato: riscontri in 34 repository su 37, in gran parte arrivati dal template; un repository pubblico espone credenziali di un servizio del contesto lavorativo, da ruotare per prime."
-    passo: "Sanatura conclusa il 2026-12-09: 30 repository riscritti e verificati sul remoto, due senza riscontri, uno cancellato. Resta da sistemare con sync-context, nei rispettivi progetti, le ancore fuori storia anteriori alla sanatura di windows-status, analog-to-digital-VHS-converter e holiday-template; la rimozione delle copie è la voce 40."
+    passo: "Sanatura conclusa il 2026-12-09: 30 repository riscritti e verificati sul remoto. Il 2026-12-09 trovate e riparate 83 righe di codice rotte dalla regola su D: (L-018): i commit di riparazione si lanciano con lo script ripara-righe-d nella cartella delle copie; in diy-2way-monitors-home due script restano alla sessione di quel progetto. Restano le ancore anteriori alla sanatura di windows-status, analog-to-digital-VHS-converter e holiday-template, da sistemare con sync-context in quei progetti."
     fonte: "ADR-022"
-  - id: 42
-    livello: 1
-    dove: "template, strumenti e chiudi; poi tutti i progetti con l'allineamento"
-    titolo: "Presidio dei segreti nel template: gitleaks più regole per forma, in chiudi"
-    stato: "gitleaks 8.30.1 installato il 2026-12-04 e provato sull'intera storia di 38 repository; i due strumenti si completano (L-015). Lato postazione fatto in windows-status (sezione 8 del controllo di salute contro la configurazione globale, voce del doc 09); registrato nel filone sicurezza del template come famiglia 7 del censimento e come attesa di my-cv in docs/attese-dai-filoni.json. Manca lo strumento di progetto."
-    passo: "Scrivere nel template lo strumento che esegue gitleaks sui file in commit e, a richiesta, sulla storia, aggiunge le regole per forma sulle credenziali in prosa e un elenco di eccezioni accertate, con autotest e riga di parità per Claude Code e Codex; chiudi si ferma su un riscontro e su gitleaks assente."
-    fonte: "L-015"
