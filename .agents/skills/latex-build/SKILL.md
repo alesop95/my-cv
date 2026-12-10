@@ -4,8 +4,8 @@ description: >
   Bootstrap e compilazione dell'ambiente LaTeX del progetto (TinyTeX user-local), guidati dal
   manifesto tex-packages.txt e dagli script in scripts/. Usare per preparare l'ambiente la
   prima volta (o dopo aver aggiunto pacchetti al manifesto) e per compilare il documento in
-  modo riproducibile con l'engine pdflatex fissato in .latexmkrc. Riusabile su qualsiasi
-  progetto LaTeX che adotti questo stesso layout.
+  modo riproducibile con pdflatex invocato direttamente dagli script di build. Riusabile su
+  qualsiasi progetto LaTeX che adotti questo stesso layout.
 ---
 
 <!-- generato da sync-codex-skills.py; non modificare -->

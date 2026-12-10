@@ -52,7 +52,7 @@ flowchart TB
     end
 
     subgraph CONSUMO["4. Consumo: il CV"]
-    CV["main.tex verso 3 PDF<br/>51 bersagli, 66 URL"]
+    CV["main.tex verso 3 PDF<br/>51 bersagli, 81 URL"]
     PROTON["Proton Drive<br/>archivio privato + link pubblici"]
     end
 
