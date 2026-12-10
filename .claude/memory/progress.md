@@ -4,6 +4,22 @@
 
 ---
 
+## 2026-12-10 - projects: home riscritta, schede tradotte, logo più grande; ADR-023 sulle competenze
+
+Su indicazione del proprietario, da uno screenshot della home: la scheda «Projects» diventa la pagina d'ingresso, rinominata Panoramica, Overview e Resumen, con le quattro sezioni descritte e collegate; tolta la sezione «Struttura», che diceva anche il falso sulle pagine personali (generate «dai metadati reali di ciascun repository», non più vero dal 2026-09-24). Le etichette delle schede di navigazione erano i nomi delle cartelle in inglese in tutte le lingue: ora `nav_translations` le traduce in italiano e spagnolo, e i titoli degli indici aziendale e personale, che erano in inglese anche nelle pagine italiana e spagnola, sono tradotti alla fonte (pagina scritta a mano per l'aziendale, etichette del generatore per il personale). Il logo del volto passa da 1,2 a 2,2 rem. Verifica: `mkdocs build --strict` pulito, etichette lette dalle pagine compilate nelle tre lingue, `lint-prosa.py` zero segnalazioni sulle tre home. Decisione del proprietario sul sito delle competenze in ADR-023, voce 45 aggiornata. Un secondo screenshot del proprietario era una cattura fallita di 11x4 pixel: da rifare.
+
+**Template:** nessuna
+
+---
+
+## 2026-12-10 - projects: traduzioni delle pagine personali, favicon, tre voci nuove
+
+Il proprietario ha segnalato con uno screenshot testi non tradotti nelle pagine inglese e spagnola dei progetti personali. Causa misurata: il campo `tecnologie` di `data/personal_meta.json` era una sola stringa italiana per tutte le lingue (13 progetti su 33 con parole italiane), e la descrizione breve veniva dalla descrizione GitHub del repository, in inglese in tutte e tre le lingue o vuota (18 su 33 vuote). Correzione alla fonte in `projects`: `tecnologie` accetta un oggetto `{it, en, es}` e il generatore lo legge con la funzione nuova `localized`; ogni progetto ha ora una `descrizione` in tre lingue scritta a mano dai paragrafi delle pagine. Rigenerando è emerso che il commit `8da67c2` di `projects` aveva aggiunto Terraform nelle pagine generate di `my-wedding-day` e non nelle fonti, quindi la rigenerazione lo toglieva: riportato in `personal_meta.json` e nei tre override. Misure dopo la correzione, sulle 192 pagine del sito: zero parole italiane residue nelle pagine inglesi e spagnole con l'elenco di parole usato per trovarle, `lint-prosa.py` zero segnalazioni su `docs/personal`, `mkdocs build --strict` pulito. Favicon e logo sono ora il volto del proprietario, ritagliato in cerchio dalla foto del CV (`docs/assets/face.png`, `favicon.png`). Tre richieste nuove nella roadmap: 43 preferiti e progetti oscurati (decisioni prese: selezione pubblica, salvataggio con commit manuale, oscurato significa non generato), 44 pagina di Scenia (contributo ricostruito dai commit nel livello privato, da far rileggere), 45 sito delle competenze da rifare con i progetti di E: e D: e le fonti. Pubblicato in `projects` con `cf9f2c2` dal proprietario; deploy di GitHub Pages verde, favicon raggiungibile (200) e testo inglese corretto letto dalla pagina pubblicata.
+
+**Template:** nessuna
+
+---
+
 ## 2026-12-10 - Censimento dei progetti rifatto: nessun progetto nuovo, CV invariato
 
 Il controllo di apertura segnalava `my-wedding-day` con 37 commit dopo il censimento del 2026-12-07. Perimetro della misura: soggetti dei commit dal 2026-12-08, su tutti i rami, nei 27 repository personali e nei 2 aziendali con almeno un commit, esclusi allineamenti dal template e commit delle ancore. Diciannove repository hanno come unico commit nuovo il ripristino delle righe rotte dalla sanatura (voce 41), che non è lavoro sul progetto. Il resto è continuità: revisione di sicurezza, prove E2E e rilascio scriptato in `my-wedding-day` (990 commit), giri di prova in `retrogame-mod-pok-dev`, misure in `diy-2way-monitors-home`, sandbox del portale SaaS e grafo dei clienti nell'analisi ERP, entrambi già nel CV con etichetta anonima. Nessun progetto nuovo su nessuna delle due radici, quindi la figura professionale e `main.tex` restano invariati; il formato a una pagina non ha comunque spazio per righe nuove. Il censimento aggiornato e la nota al profilo stanno nel livello privato; `check-crescita-progetti.py` torna a uscire 0.

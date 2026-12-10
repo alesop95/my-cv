@@ -143,3 +143,35 @@ voci:
     stato: "Inventario completo del 2026-12-04 nel livello privato: riscontri in 34 repository su 37, in gran parte arrivati dal template; un repository pubblico espone credenziali di un servizio del contesto lavorativo, da ruotare per prime."
     passo: "Sanatura conclusa il 2026-12-09: 30 repository riscritti e verificati sul remoto. Il 2026-12-09 trovate e riparate 83 righe di codice rotte dalla regola su D: (L-018): i commit di riparazione si lanciano con lo script ripara-righe-d nella cartella delle copie; in diy-2way-monitors-home due script restano alla sessione di quel progetto. Restano le ancore anteriori alla sanatura di windows-status, analog-to-digital-VHS-converter e holiday-template, da sistemare con sync-context in quei progetti."
     fonte: "ADR-022"
+
+  - id: 43
+    livello: 2
+    dove: "projects"
+    titolo: "Preferiti con stellina e progetti oscurati, scelti dalla pagina del sito"
+    stato: "Decisione del 2026-12-10: la selezione è pubblica e vale per tutti i visitatori; una modalità di modifica nella pagina produce il file dati aggiornato, che il proprietario mette nel repository e committa a mano (nessun token nel browser); un progetto oscurato non viene generato affatto, quindi sparisce anche dall indirizzo diretto e dalla ricerca. I preferiti stanno in cima agli indici con la stellina."
+    passo: "Progettare il campo nei dati (personal_meta.json e pagine aziendali), il generatore che lo legge e la modalità di modifica in JavaScript; prova sul sito in locale prima del commit."
+    fonte: "richiesta del proprietario del 2026-12-10"
+
+  - id: 44
+    livello: 2
+    dove: "projects"
+    titolo: "Pagina di Scenia: contributo reale e stato attuale, non solo l integrazione con il gestionale"
+    stato: "Il proprietario segnala il 2026-12-10 che la pagina riduce il suo contributo all integrazione con il gestionale e la presenta come in corso. Ricostruzione dai suoi commit nel repository aziendale, nel livello privato, da far rileggere prima di pubblicare."
+    passo: "Bozza nelle tre lingue di ruolo, contributo e stato, approvata dal proprietario; poi riga dell indice aziendale e pagina."
+    fonte: "richiesta del proprietario del 2026-12-10"
+
+  - id: 45
+    livello: 3
+    dove: "skills-repo, lettore-doc"
+    titolo: "Sito delle competenze da rifare: curato e aggiornato con i progetti di E: e di D:, con le fonti, network-design in primo piano"
+    stato: "Giudizio del proprietario del 2026-12-10: le skill pubblicate sono del tutto inadeguate. La tassonomia nasce oggi dalla pipeline di lettore-doc; i progetti aziendali entrano solo anonimizzati."
+    passo: "Decisioni prese in ADR-023: mappa progetti-competenze nei dati di projects, pagine generate su /skills, testi scritti dall agente e approvati dal proprietario, controllo di apertura. Sessione dedicata: proporre l elenco delle competenze e la mappa, poi generatore e pagine, una competenza alla volta da approvare."
+    fonte: "richiesta del proprietario del 2026-12-10"
+
+  - id: 46
+    livello: 2
+    dove: "lettore-doc"
+    titolo: "lettore-doc allineato ai pacchetti del template, senza codice dal repository aziendale"
+    stato: "Decisione del 2026-12-10: le parti generiche che compilatore-documenti ha in più (ingestione, esclusione dei documenti personali, controlli) arrivano a lettore-doc dai pacchetti del template, non copiando dal repository aziendale, che è di proprietà dell azienda e porterebbe contesto lavorativo in un repository pubblico (ADR-022). Con ADR-023 lettore-doc non alimenta più le pagine delle competenze."
+    passo: "Confrontare le capacità di compilatore-documenti con i pacchetti del template, elencare quelle generiche mancanti in lettore-doc, adottarle con il gate dei pacchetti di quel progetto."
+    fonte: "ADR-022, ADR-023"
