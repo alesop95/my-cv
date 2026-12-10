@@ -5,7 +5,6 @@ generated-date: 2026-06-23
 covers-paths:
   - "main.tex"
   - "scripts/**"
-  - ".latexmkrc"
   - "tex-packages.txt"
 last-verified-commit: 256e0da
 ---

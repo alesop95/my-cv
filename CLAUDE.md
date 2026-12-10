@@ -52,7 +52,6 @@ scripts/check-skill-links.sh   involucro storico su check-links --category skill
 scripts/build-multilang.ps1    compila i tre PDF datati EN/IT/ES (Windows)
 scripts/build-multilang.sh     compila i tre PDF datati EN/IT/ES (Unix/macOS)
 build/                         derivati di compilazione, ignorato da git (dal 2026-09-04)
-.latexmkrc                     configurazione latexmk, non più usata dalla build (vedi STACK.md)
 tex-packages.txt               manifesto dei pacchetti tlmgr (fonte riproducibile dell'ambiente)
 ```
 

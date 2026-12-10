@@ -4,6 +4,14 @@
 
 ---
 
+## 2026-12-10 - Ripresa e pulizia della radice
+
+Ripresa con `verifica-ripresa.py`: nessun commit non raccontato, `progress.md` copre tutti i 17 commit da `42d3636` a `8be3b25`; arretrato era solo lo snapshot di `index.md`, riancorato a `8be3b25`. L'unica modifica pendente trovata, il conteggio degli URL in `architecture.md` (66 diventa 81), coincide con lo stato misurato: `extract-ecosystem.py --check` la dichiara allineata, quindi è il residuo rigenerato e non committato della sessione del 2026-12-09. Rimossi dalla radice cinque file ignorati e privi di valore: `.B.log`, `.C.log`, `.D.log` ed `.E.log`, di 161 byte ciascuno, contenevano soltanto l'errore di Python «unknown option --out=B» di un comando del 2026-12-04, e `pdfa.xmpi`, del 2026-12-02, è un derivato di pdfx che la build scrive ormai in `build/`. Sulla radice tracciata il proprietario ha accettato la proposta: i sei PDF restano in radice perché sono link stabili (ADR-004), `main.tex` e `altacv.cls` restano dove sono, e `.latexmkrc`, che nessuno script leggeva dal 2026-07-08, è rimosso. Ne sono stati tolti i riferimenti vivi in `CLAUDE.md`, `STACK.md`, `deployment.md` (`covers-paths`) e nella skill `latex-build`, rigenerata per Codex con `codex-parita.py`; in `decisions.md` una precisazione datata ad ADR-001. Le voci storiche del work-log che lo citano restano come sono. La prima `chiudi` si è fermata su «stage già presente», perché la rimozione era stata fatta con `git rm`, che mette in stage: va fatta con una cancellazione semplice, lasciando lo stage a `chiudi`.
+
+**Template:** nessuna
+
+---
+
 ## 2026-12-09 - Voce 14 chiusa: il CV spagnolo linka le pagine spagnole dei temi del blog
 
 Il blog ha ora lo spagnolo come lingua dell'interfaccia, senza articoli propri: home, indice dei temi, sedici pagine `/es/temas/<slug>` e archivio, decisi dal proprietario il 2026-12-09 e registrati nell'ADR-022 del blog (commit `0bc21f0`, deploy verde). Nello stesso commit il primo giro di design del blog con il design system del CV: Roboto Slab e Lato al posto di Fraunces e Inter Tight, i due blu secondari di `main.tex` al posto delle trasparenze grigie; prove di accessibilità e smoke da 18 a 27 su 27, `lint-ui` del template da 5 segnalazioni a 1. La rifinitura con impeccable non l'ha fatta l'agente: il classificatore dei permessi ha rifiutato `npx impeccable`, e il catalogo del template lo dice ora nella voce (template `4fddf38`).

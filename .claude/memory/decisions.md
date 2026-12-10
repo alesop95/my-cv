@@ -18,6 +18,8 @@ Conferma del 2026-07-06: con altaCV scelta in ADR-002, il timore che servisse lu
 
 Precisazione del 2026-08-27: la scelta di pdflatex resta valida, ma la frase "fissato in .latexmkrc" qui sopra non descrive più il meccanismo reale. Dal 2026-07-08 (ADR-006) la build invoca pdflatex direttamente e nessuno script legge `.latexmkrc`, che resta in radice solo come comodità per chi compila a mano con latexmk. L'engine è oggi fissato dal preambolo di `main.tex` e dalla riga di comando degli script di build.
 
+Precisazione del 2026-12-10: `.latexmkrc` è stato rimosso dalla radice nella riorganizzazione della cartella accettata dal proprietario, perché nessuno script lo leggeva più. Chi compila a mano usa la riga di comando di `scripts/build.ps1`; la scelta di pdflatex resta invariata.
+
 ---
 
 ## ADR-002 - Classe CV: altaCV
