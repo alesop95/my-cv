@@ -4,6 +4,14 @@
 
 ---
 
+## 2026-12-10 - Censimento dei progetti rifatto: nessun progetto nuovo, CV invariato
+
+Il controllo di apertura segnalava `my-wedding-day` con 37 commit dopo il censimento del 2026-12-07. Perimetro della misura: soggetti dei commit dal 2026-12-08, su tutti i rami, nei 27 repository personali e nei 2 aziendali con almeno un commit, esclusi allineamenti dal template e commit delle ancore. Diciannove repository hanno come unico commit nuovo il ripristino delle righe rotte dalla sanatura (voce 41), che non è lavoro sul progetto. Il resto è continuità: revisione di sicurezza, prove E2E e rilascio scriptato in `my-wedding-day` (990 commit), giri di prova in `retrogame-mod-pok-dev`, misure in `diy-2way-monitors-home`, sandbox del portale SaaS e grafo dei clienti nell'analisi ERP, entrambi già nel CV con etichetta anonima. Nessun progetto nuovo su nessuna delle due radici, quindi la figura professionale e `main.tex` restano invariati; il formato a una pagina non ha comunque spazio per righe nuove. Il censimento aggiornato e la nota al profilo stanno nel livello privato; `check-crescita-progetti.py` torna a uscire 0.
+
+**Template:** nessuna
+
+---
+
 ## 2026-12-10 - Ripresa e pulizia della radice
 
 Ripresa con `verifica-ripresa.py`: nessun commit non raccontato, `progress.md` copre tutti i 17 commit da `42d3636` a `8be3b25`; arretrato era solo lo snapshot di `index.md`, riancorato a `8be3b25`. L'unica modifica pendente trovata, il conteggio degli URL in `architecture.md` (66 diventa 81), coincide con lo stato misurato: `extract-ecosystem.py --check` la dichiara allineata, quindi è il residuo rigenerato e non committato della sessione del 2026-12-09. Rimossi dalla radice cinque file ignorati e privi di valore: `.B.log`, `.C.log`, `.D.log` ed `.E.log`, di 161 byte ciascuno, contenevano soltanto l'errore di Python «unknown option --out=B» di un comando del 2026-12-04, e `pdfa.xmpi`, del 2026-12-02, è un derivato di pdfx che la build scrive ormai in `build/`. Sulla radice tracciata il proprietario ha accettato la proposta: i sei PDF restano in radice perché sono link stabili (ADR-004), `main.tex` e `altacv.cls` restano dove sono, e `.latexmkrc`, che nessuno script leggeva dal 2026-07-08, è rimosso. Ne sono stati tolti i riferimenti vivi in `CLAUDE.md`, `STACK.md`, `deployment.md` (`covers-paths`) e nella skill `latex-build`, rigenerata per Codex con `codex-parita.py`; in `decisions.md` una precisazione datata ad ADR-001. Le voci storiche del work-log che lo citano restano come sono. La prima `chiudi` si è fermata su «stage già presente», perché la rimozione era stata fatta con `git rm`, che mette in stage: va fatta con una cancellazione semplice, lasciando lo stage a `chiudi`.
