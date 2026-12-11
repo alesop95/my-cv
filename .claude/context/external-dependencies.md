@@ -36,7 +36,7 @@ flowchart LR
 
     subgraph HOP["Secondo salto: pagine di dettaglio in E:\projects\docs"]
     P_home["docs/index<br/>3 file, 6 link"]
-    P_company["docs/company<br/>66 file, 9 link"]
+    P_company["docs/company<br/>69 file, 9 link"]
     P_personal["docs/personal<br/>102 file, 105 link"]
     P_academic["docs/academic<br/>12 file, 9 link"]
     P_courses["docs/courses<br/>9 file, 30 link"]

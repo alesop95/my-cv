@@ -131,7 +131,7 @@ Il documento più esteso trovato nell'archivio (890 righe, circa 14800 parole) d
 
 ## Note di direzione
 
-Il CV è sia un documento tradizionale (PDF per invio diretto) sia un pezzo del portfolio pubblico. Il grafo delle skill a `alesop95.github.io/skills/graphify-out/graph.html` è il complemento interattivo: il CV dichiara le competenze, il grafo le contestualizza con le relazioni semantiche e i progetti che le evidenziano.
+Il CV è sia un documento tradizionale (PDF per invio diretto) sia un pezzo del portfolio pubblico. Il sito delle competenze `alesop95.github.io/skills/` è il complemento: il CV dichiara le competenze, il sito le collega ai progetti che le dimostrano, generato dalla stessa mappa delle pagine dei progetti (ADR-023).
 
 Idea futura segnalata dall'utente il 2026-07-10, non implementata: valutare se accomodare alcune delle Soft Skills attualmente elencate per intero nel CV anche dentro `skills-repo`, sullo stesso modello delle Capability tecniche. Da riprendere quando si torna a lavorare su `skills-repo` in una sessione dedicata a quel progetto, non qui.
 

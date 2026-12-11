@@ -4,9 +4,9 @@
 
 ## Cos'è questo progetto
 
-`my-cv` è il Curriculum Vitae in formato LaTeX di Alessio Sopranzi. Il CV è scritto a mano e aggiornato manualmente: non si genera automaticamente da nessuna pipeline. La tassonomia delle competenze IT in `skills-repo` è però la fonte di verità per selezionare, nominare e descrivere le skill da includere: quando si aggiunge o rimuove una competenza, si verifica prima che il nome sia coerente con come quella skill compare nel sito pubblico `alesop95.github.io/skills/`. Il grafo interattivo a `alesop95.github.io/skills/graphify-out/graph.html` (141 nodi, 195 archi, 14 comunità) è lo strumento di lettura per capire i cluster di competenze e decidere cosa enfatizzare.
+`my-cv` è il Curriculum Vitae in formato LaTeX di Alessio Sopranzi. Il CV è scritto a mano e aggiornato manualmente: non si genera automaticamente da nessuna pipeline. La tassonomia delle competenze IT in `skills-repo` è però la fonte di verità per selezionare, nominare e descrivere le skill da includere: quando si aggiunge o rimuove una competenza, si verifica prima che il nome sia coerente con come quella skill compare nel sito pubblico `alesop95.github.io/skills/`. Dal 2026-12-11 (ADR-023) il sito si genera dalla mappa progetto-competenze in `projects/data/competenze.json`: 22 competenze in sette aree, ciascuna con i progetti che la dimostrano, ed è quella mappa lo strumento di lettura per decidere cosa enfatizzare. Il grafo interattivo della tassonomia vecchia è stato tolto.
 
-`skills-repo` vive localmente a `$env:LETTERDOC_SKILLS_REPO`. La pipeline che lo popola parte da `lettore-doc` (E:\lettore-doc). `my-cv` non chiama nessuna pipeline: legge come riferimento.
+`skills-repo` vive localmente a `$env:LETTERDOC_SKILLS_REPO`. Lo popola `scripts/genera_competenze.py` di quel repository a partire dalla mappa del repository `projects`; `lettore-doc` non scrive più le pagine pubbliche. `my-cv` non chiama nessuna pipeline: legge come riferimento, e l'apertura di sessione controlla con `genera_competenze.py --check` che il sito sia allineato alla mappa.
 
 ## Procedura di ripresa in una sessione nuova
 
