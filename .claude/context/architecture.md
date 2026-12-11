@@ -46,9 +46,9 @@ flowchart TB
     end
 
     subgraph SITI["3. Siti pubblicati su GitHub Pages"]
-    S_PROJ["projects<br/>academic 3, company 21, courses 2, personal 33"]
+    S_PROJ["projects<br/>academic 3, company 23, courses 2, javascripts 0, personal 33"]
     S_BLOG["blog<br/>13 post, 16 topic di cui 2 con post"]
-    S_SKILLS["skills<br/>35 pagine + grafo graphify"]
+    S_SKILLS["skills<br/>110 pagine + grafo graphify"]
     end
 
     subgraph CONSUMO["4. Consumo: il CV"]

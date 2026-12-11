@@ -140,7 +140,7 @@ Le due colonne del riepilogo non misurano la stessa cosa, e confonderle è ciò 
 | Rimando dal CV | Cartella o pagina | File | Link esterni | |
 |---|---|---|---|---|
 | `/projects` | `docs/index` | 3 | 6 |  |
-| `/projects/company/` | `docs/company` | 66 | 9 |  |
+| `/projects/company/` | `docs/company` | 69 | 9 |  |
 | `/projects/personal/` | `docs/personal` | 102 | 105 |  |
 | `/projects/academic/` | `docs/academic` | 12 | 9 |  |
 | `/projects/courses/` | `docs/courses` | 9 | 30 |  |

@@ -25,7 +25,7 @@ Il ciclo è modifica-compila-leggi. Non esiste una test suite automatizzata: la 
 
 ## Revisione del contenuto
 
-La tassonomia delle competenze in `skills-repo` è la fonte di verità per i nomi delle skill incluse nel CV. Prima di aggiungere o rimuovere una competenza, verificare come è denominata nel sito `alesop95.github.io/skills/` o nel grafo `graphify-out/graph.html`.
+La tassonomia delle competenze in `skills-repo` è la fonte di verità per i nomi delle skill incluse nel CV. Prima di aggiungere o rimuovere una competenza, verificare come è denominata nel sito `alesop95.github.io/skills/`, generato dalla mappa progetto-competenze del repository `projects`.
 
 ## Verifica visiva pre-distribuzione
 

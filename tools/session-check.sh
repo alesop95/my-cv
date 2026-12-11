@@ -35,6 +35,7 @@ CHECKS=(
   "inventario dei link|python tools/extract-cv-links.py --check"
   "topic del blog linkati dal CV|python tools/check-blog-topics.py"
   "crescita dei progetti dal censimento|python tools/check-crescita-progetti.py"
+  "competenze del sito skills (ADR-023)|python ../skills/scripts/genera_competenze.py --check"
   "grafo di architettura|python tools/extract-ecosystem.py --check|python tools/extract-ecosystem.py --write"
 )
 
