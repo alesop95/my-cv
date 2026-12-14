@@ -62,7 +62,7 @@ Le due colonne del riepilogo non misurano la stessa cosa, e confonderle è ciò 
 
 | URL | Riga | Sezione del CV | Nota |
 |---|---|---|---|
-| `https://alesop95.github.io/skills/` | 387, 825 | Esperienza lavorativa, Skills |  |
+| `https://alesop95.github.io/skills/` | 387, 824 | Esperienza lavorativa, Skills |  |
 | `https://alesop95.github.io/skills/technical/infrastructure/infrastructure-virtualization/` | 383 | Esperienza lavorativa |  |
 | `https://alesop95.github.io/skills/technical/management/leadership-management/` | 384 | Esperienza lavorativa |  |
 | `https://alesop95.github.io/skills/technical/management/project-planning-scheduling/` | 382 | Esperienza lavorativa |  |
@@ -74,44 +74,44 @@ Le due colonne del riepilogo non misurano la stessa cosa, e confonderle è ciò 
 | URL | Riga | Sezione del CV | Nota |
 |---|---|---|---|
 | `https://alesop95.github.io/projects` | 309 | Header |  |
-| `https://alesop95.github.io/projects/academic/` | 503 | Progetti principali |  |
+| `https://alesop95.github.io/projects/academic/` | 502 | Progetti principali |  |
 | `https://alesop95.github.io/projects/company/` | 465 | Progetti principali |  |
-| `https://alesop95.github.io/projects/company/network-infrastructure-documentation/` | 709 | Di cosa sono fiero |  |
-| `https://alesop95.github.io/projects/courses/` | 576 | Corsi ed eventi |  |
-| `https://alesop95.github.io/projects/personal/` | 483 | Progetti principali |  |
-| `https://alesop95.github.io/projects/personal/harmony-book/` | 779 | Interessi |  |
-| `https://alesop95.github.io/projects/personal/spanish-learning/` | 736 | Lingue |  |
+| `https://alesop95.github.io/projects/company/network-infrastructure-documentation/` | 708 | Di cosa sono fiero |  |
+| `https://alesop95.github.io/projects/courses/` | 575 | Corsi ed eventi |  |
+| `https://alesop95.github.io/projects/personal/` | 482 | Progetti principali |  |
+| `https://alesop95.github.io/projects/personal/harmony-book/` | 778 | Interessi |  |
+| `https://alesop95.github.io/projects/personal/spanish-learning/` | 735 | Lingue |  |
 
 ### blog (16)
 
 | URL | Riga | Sezione del CV | Nota |
 |---|---|---|---|
 | `https://alesop95.github.io/blog` | 308 | Header |  |
-| `https://alesop95.github.io/blog/it/tag/analisi-dati` | 791 | Interessi | tag `analisi-dati` / `data-analysis` - EN: `https://alesop95.github.io/blog/en/tags/data-analysis` - ES: `https://alesop95.github.io/blog/es/temas/analisis-de-datos` |
-| `https://alesop95.github.io/blog/it/tag/android` | 789 | Interessi | tag `android` / `android` - EN: `https://alesop95.github.io/blog/en/tags/android` - ES: `https://alesop95.github.io/blog/es/temas/android` |
-| `https://alesop95.github.io/blog/it/tag/audiofilia` | 780 | Interessi | tag `audiofilia` / `audiophile` - EN: `https://alesop95.github.io/blog/en/tags/audiophile` - ES: `https://alesop95.github.io/blog/es/temas/audiofilia` |
-| `https://alesop95.github.io/blog/it/tag/collezionismo` | 783 | Interessi | tag `collezionismo` / `collecting` - EN: `https://alesop95.github.io/blog/en/tags/collecting` - ES: `https://alesop95.github.io/blog/es/temas/coleccionismo` |
-| `https://alesop95.github.io/blog/it/tag/ecosistema-digitale` | 788 | Interessi | tag `ecosistema-digitale` / `digital-ecosystem` - EN: `https://alesop95.github.io/blog/en/tags/digital-ecosystem` - ES: `https://alesop95.github.io/blog/es/temas/ecosistema-digital` |
-| `https://alesop95.github.io/blog/it/tag/finanza-personale` | 781 | Interessi | tag `finanza-personale` / `personal-finance` - EN: `https://alesop95.github.io/blog/en/tags/personal-finance` - ES: `https://alesop95.github.io/blog/es/temas/finanzas-personales` |
-| `https://alesop95.github.io/blog/it/tag/linux` | 787 | Interessi | tag `linux` / `linux` - EN: `https://alesop95.github.io/blog/en/tags/linux` - ES: `https://alesop95.github.io/blog/es/temas/linux` |
-| `https://alesop95.github.io/blog/it/tag/ottimizzazione-domestica` | 786 | Interessi | tag `ottimizzazione-domestica` / `home-optimization` - EN: `https://alesop95.github.io/blog/en/tags/home-optimization` - ES: `https://alesop95.github.io/blog/es/temas/optimizacion-domestica` |
-| `https://alesop95.github.io/blog/it/tag/pedagogia` | 793 | Interessi | tag `pedagogia` / `education-theory` - EN: `https://alesop95.github.io/blog/en/tags/education-theory` - ES: `https://alesop95.github.io/blog/es/temas/pedagogia` |
-| `https://alesop95.github.io/blog/it/tag/psicologia` | 785 | Interessi | tag `psicologia` / `psychology` - EN: `https://alesop95.github.io/blog/en/tags/psychology` - ES: `https://alesop95.github.io/blog/es/temas/psicologia` |
-| `https://alesop95.github.io/blog/it/tag/puzzle` | 792 | Interessi | tag `puzzle` / `puzzles` - EN: `https://alesop95.github.io/blog/en/tags/puzzles` - ES: `https://alesop95.github.io/blog/es/temas/rompecabezas` |
-| `https://alesop95.github.io/blog/it/tag/ripetizioni` | 784 | Interessi | tag `ripetizioni` / `teaching` - EN: `https://alesop95.github.io/blog/en/tags/teaching` - ES: `https://alesop95.github.io/blog/es/temas/docencia` |
-| `https://alesop95.github.io/blog/it/tag/songwriting` | 794 | Interessi | tag `songwriting` / `songwriting` - EN: `https://alesop95.github.io/blog/en/tags/songwriting` - ES: `https://alesop95.github.io/blog/es/temas/composicion` |
-| `https://alesop95.github.io/blog/it/tag/stampa-3d` | 790 | Interessi | tag `stampa-3d` / `3d-printing` - EN: `https://alesop95.github.io/blog/en/tags/3d-printing` - ES: `https://alesop95.github.io/blog/es/temas/impresion-3d` |
-| `https://alesop95.github.io/blog/it/tag/videogiochi` | 782 | Interessi | tag `videogiochi` / `gaming` - EN: `https://alesop95.github.io/blog/en/tags/gaming` - ES: `https://alesop95.github.io/blog/es/temas/videojuegos` |
+| `https://alesop95.github.io/blog/it/tag/analisi-dati` | 790 | Interessi | tag `analisi-dati` / `data-analysis` - EN: `https://alesop95.github.io/blog/en/tags/data-analysis` - ES: `https://alesop95.github.io/blog/es/temas/analisis-de-datos` |
+| `https://alesop95.github.io/blog/it/tag/android` | 788 | Interessi | tag `android` / `android` - EN: `https://alesop95.github.io/blog/en/tags/android` - ES: `https://alesop95.github.io/blog/es/temas/android` |
+| `https://alesop95.github.io/blog/it/tag/audiofilia` | 779 | Interessi | tag `audiofilia` / `audiophile` - EN: `https://alesop95.github.io/blog/en/tags/audiophile` - ES: `https://alesop95.github.io/blog/es/temas/audiofilia` |
+| `https://alesop95.github.io/blog/it/tag/collezionismo` | 782 | Interessi | tag `collezionismo` / `collecting` - EN: `https://alesop95.github.io/blog/en/tags/collecting` - ES: `https://alesop95.github.io/blog/es/temas/coleccionismo` |
+| `https://alesop95.github.io/blog/it/tag/ecosistema-digitale` | 787 | Interessi | tag `ecosistema-digitale` / `digital-ecosystem` - EN: `https://alesop95.github.io/blog/en/tags/digital-ecosystem` - ES: `https://alesop95.github.io/blog/es/temas/ecosistema-digital` |
+| `https://alesop95.github.io/blog/it/tag/finanza-personale` | 780 | Interessi | tag `finanza-personale` / `personal-finance` - EN: `https://alesop95.github.io/blog/en/tags/personal-finance` - ES: `https://alesop95.github.io/blog/es/temas/finanzas-personales` |
+| `https://alesop95.github.io/blog/it/tag/linux` | 786 | Interessi | tag `linux` / `linux` - EN: `https://alesop95.github.io/blog/en/tags/linux` - ES: `https://alesop95.github.io/blog/es/temas/linux` |
+| `https://alesop95.github.io/blog/it/tag/ottimizzazione-domestica` | 785 | Interessi | tag `ottimizzazione-domestica` / `home-optimization` - EN: `https://alesop95.github.io/blog/en/tags/home-optimization` - ES: `https://alesop95.github.io/blog/es/temas/optimizacion-domestica` |
+| `https://alesop95.github.io/blog/it/tag/pedagogia` | 792 | Interessi | tag `pedagogia` / `education-theory` - EN: `https://alesop95.github.io/blog/en/tags/education-theory` - ES: `https://alesop95.github.io/blog/es/temas/pedagogia` |
+| `https://alesop95.github.io/blog/it/tag/psicologia` | 784 | Interessi | tag `psicologia` / `psychology` - EN: `https://alesop95.github.io/blog/en/tags/psychology` - ES: `https://alesop95.github.io/blog/es/temas/psicologia` |
+| `https://alesop95.github.io/blog/it/tag/puzzle` | 791 | Interessi | tag `puzzle` / `puzzles` - EN: `https://alesop95.github.io/blog/en/tags/puzzles` - ES: `https://alesop95.github.io/blog/es/temas/rompecabezas` |
+| `https://alesop95.github.io/blog/it/tag/ripetizioni` | 783 | Interessi | tag `ripetizioni` / `teaching` - EN: `https://alesop95.github.io/blog/en/tags/teaching` - ES: `https://alesop95.github.io/blog/es/temas/docencia` |
+| `https://alesop95.github.io/blog/it/tag/songwriting` | 793 | Interessi | tag `songwriting` / `songwriting` - EN: `https://alesop95.github.io/blog/en/tags/songwriting` - ES: `https://alesop95.github.io/blog/es/temas/composicion` |
+| `https://alesop95.github.io/blog/it/tag/stampa-3d` | 789 | Interessi | tag `stampa-3d` / `3d-printing` - EN: `https://alesop95.github.io/blog/en/tags/3d-printing` - ES: `https://alesop95.github.io/blog/es/temas/impresion-3d` |
+| `https://alesop95.github.io/blog/it/tag/videogiochi` | 781 | Interessi | tag `videogiochi` / `gaming` - EN: `https://alesop95.github.io/blog/en/tags/gaming` - ES: `https://alesop95.github.io/blog/es/temas/videojuegos` |
 
 ### Proton Drive (5)
 
 | URL | Riga | Sezione del CV | Nota |
 |---|---|---|---|
-| `https://drive.proton.me/urls/7SBW3DYAHR#buQVD8BaWWFt` | 672 | Istruzione |  |
-| `https://drive.proton.me/urls/7TATA1QNPM#no37osQdgl8W` | 643 | Istruzione |  |
-| `https://drive.proton.me/urls/B21CAEJ2FC#PGIa6X2RwsOs` | 625 | Istruzione |  |
-| `https://drive.proton.me/urls/BNH881T9J4#Qx6e2d0KNf2j` | 655 | Istruzione |  |
-| `https://drive.proton.me/urls/VG4VKJEG7G#97SFMKdZe3OC` | 634 | Istruzione |  |
+| `https://drive.proton.me/urls/7SBW3DYAHR#buQVD8BaWWFt` | 671 | Istruzione |  |
+| `https://drive.proton.me/urls/7TATA1QNPM#no37osQdgl8W` | 642 | Istruzione |  |
+| `https://drive.proton.me/urls/B21CAEJ2FC#PGIa6X2RwsOs` | 624 | Istruzione |  |
+| `https://drive.proton.me/urls/BNH881T9J4#Qx6e2d0KNf2j` | 654 | Istruzione |  |
+| `https://drive.proton.me/urls/VG4VKJEG7G#97SFMKdZe3OC` | 633 | Istruzione |  |
 
 ### Redirect tinyurl (8)
 
@@ -124,7 +124,7 @@ Le due colonne del riepilogo non misurano la stessa cosa, e confonderle è ciò 
 | `https://tinyurl.com/elettromedia-location` | 421 | Esperienza lavorativa |  |
 | `https://tinyurl.com/elettromedia-site` | 418 | Esperienza lavorativa |  |
 | `https://tinyurl.com/h0mem1` | 305 | Header |  |
-| `https://tinyurl.com/hundredwords` | 714 | Di cosa sono fiero |  |
+| `https://tinyurl.com/hundredwords` | 713 | Di cosa sono fiero |  |
 
 ### Siti di terze parti (4)
 
@@ -133,7 +133,7 @@ Le due colonne del riepilogo non misurano la stessa cosa, e confonderle è ciò 
 | `https://intrawelt.com` | 368 | Esperienza lavorativa |  |
 | `https://scenia.it/` | 469 | Progetti principali |  |
 | `https://www.labilia.it/` | 454 | Esperienza lavorativa |  |
-| `https://www.rgsound.it/stampa/p-id-45507.html` | 715 | Di cosa sono fiero |  |
+| `https://www.rgsound.it/stampa/p-id-45507.html` | 714 | Di cosa sono fiero |  |
 
 ### Secondo salto: pagine di dettaglio in `projects`
 
