@@ -82,6 +82,17 @@ ISTRUZIONE PER L'AGENTE: il gate dei pacchetti e' dovuto. Dillo all'utente nella
   esac
 fi
 
+# Domande ricorrenti, dal 2026-12-14 su richiesta del proprietario: a ogni apertura l'agente chiede
+# se ci sono aggiornamenti sui temi elencati nel file privato, che resta fuori da git perché nomina
+# materiale non pubblicabile. Il file manca su una copia nuova del repository, e allora non succede
+# niente.
+if [ -f _notes/domande-ricorrenti.md ]; then
+  gate_note="${gate_note} Domande ricorrenti per il proprietario."
+  gate_ctx="${gate_ctx}
+$(cat _notes/domande-ricorrenti.md)
+ISTRUZIONE PER L'AGENTE: nella prima risposta della sessione chiedi al proprietario se ci sono aggiornamenti sui temi qui sopra, in una riga per tema, e scrivi le risposte nei file che il file privato indica."
+fi
+
 fixed_note=""
 if [ "${#fixed_names[@]}" -gt 0 ]; then
   fixed_joined=$(printf '%s, ' "${fixed_names[@]}")
