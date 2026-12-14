@@ -41,14 +41,14 @@ flowchart TB
     subgraph MOTORI["2. Motori: da fonte grezza a pagina"]
     UPD["update_personal_projects.py<br/>scopre i repo, genera le pagine"]
     CHK["check_company_changes.py<br/>segnala i cambi sui progetti di lavoro, solo metadati"]
-    LETT["lettore-doc<br/>estrae la tassonomia di competenze"]
-    GRAPHIFY["graphify<br/>corpus verso knowledge graph"]
+    LETT["lettore-doc<br/>vault privato dei documenti, non pubblica"]
+    GEN["genera_competenze.py<br/>competenze dalla mappa dei progetti"]
     end
 
     subgraph SITI["3. Siti pubblicati su GitHub Pages"]
-    S_PROJ["projects<br/>academic 3, company 23, courses 2, javascripts 0, personal 33"]
+    S_PROJ["projects<br/>academic 3, company 22, courses 2, javascripts 0, personal 34"]
     S_BLOG["blog<br/>13 post, 16 topic di cui 2 con post"]
-    S_SKILLS["skills<br/>110 pagine + grafo graphify"]
+    S_SKILLS["skills<br/>111 pagine generate"]
     end
 
     subgraph CONSUMO["4. Consumo: il CV"]
@@ -60,10 +60,10 @@ flowchart TB
     D_ROOT --> CHK
     VM -.->|"monitoraggio SSH da scrivere"| CHK
     DOCS --> LETT
-    LETT --> GRAPHIFY
+    S_PROJ -->|"competenze.json"| GEN
     UPD --> S_PROJ
     CHK -->|"segnala, non pubblica"| S_PROJ
-    GRAPHIFY --> S_SKILLS
+    GEN --> S_SKILLS
 
     CV -->|"8 pagine"| S_PROJ
     CV -->|"6 link"| S_SKILLS
@@ -82,7 +82,7 @@ Divisione di responsabilità, decisa il 2026-09-04: il dettaglio dei progetti ch
 
 ## Banda 2, i motori
 
-`update_personal_projects.py` in `projects` scopre i repository sotto E: interrogando l'API GitHub e genera le pagine per lingua; il suo limite noto è il rate limit dell'API, sessanta richieste all'ora senza token e due per progetto, che con questo numero di progetti si consuma quasi tutto in una corsa sola. `check_company_changes.py` segnala i cambiamenti nei progetti di lavoro ma pubblica solo metadati: le voci aziendali restano scritte a mano dopo la segnalazione, mai pubblicate in automatico. Il monitoraggio delle VM Proxmox via SSH ha lo stesso ruolo del precedente ma non è ancora scritto, in attesa di credenziali. `lettore-doc` legge i corpus documentali ed estrae la tassonomia di competenze; `graphify` trasforma un corpus in knowledge graph, ed è ciò che produce il grafo interattivo pubblicato accanto alla tassonomia.
+`update_personal_projects.py` in `projects` scopre i repository sotto E: interrogando l'API GitHub e genera le pagine per lingua; il suo limite noto è il rate limit dell'API, sessanta richieste all'ora senza token e due per progetto, che con questo numero di progetti si consuma quasi tutto in una corsa sola. `check_company_changes.py` segnala i cambiamenti nei progetti di lavoro ma pubblica solo metadati: le voci aziendali restano scritte a mano dopo la segnalazione, mai pubblicate in automatico. Il monitoraggio delle VM Proxmox via SSH ha lo stesso ruolo del precedente ma non è ancora scritto, in attesa di credenziali. `lettore-doc` legge i corpus documentali e tiene il vault privato, ma dal 2026-12-11 non scrive più pagine pubbliche (ADR-023): le competenze del sito `skills` le genera `genera_competenze.py` di quel repository dalla mappa progetto-competenze `data/competenze.json` di `projects`, e il grafo interattivo della tassonomia vecchia è stato tolto.
 
 ## Banda 3, i siti pubblicati
 

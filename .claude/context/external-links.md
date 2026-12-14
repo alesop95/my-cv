@@ -140,8 +140,8 @@ Le due colonne del riepilogo non misurano la stessa cosa, e confonderle è ciò 
 | Rimando dal CV | Cartella o pagina | File | Link esterni | |
 |---|---|---|---|---|
 | `/projects` | `docs/index` | 3 | 6 |  |
-| `/projects/company/` | `docs/company` | 69 | 9 |  |
-| `/projects/personal/` | `docs/personal` | 102 | 105 |  |
+| `/projects/company/` | `docs/company` | 69 | 15 |  |
+| `/projects/personal/` | `docs/personal` | 105 | 108 |  |
 | `/projects/academic/` | `docs/academic` | 12 | 9 |  |
 | `/projects/courses/` | `docs/courses` | 9 | 30 |  |
 | `/projects/company/network-infrastructure-documentation/` | `docs/company/network-infrastructure-documentation` | 3 | 0 | sottoinsieme della riga di sezione |
@@ -149,7 +149,7 @@ Le due colonne del riepilogo non misurano la stessa cosa, e confonderle è ciò 
 
 Le due righe marcate come sottoinsieme sono pagine di dettaglio che il CV linka direttamente ma che stanno dentro una sezione linkata per intero: le loro colonne non si sommano alle altre, mentre i bersagli restano corretti perché deduplicati per URL.
 
-I 31 repository `github.com` distinti (93 occorrenze nelle pagine `/personal/`, moltiplicate dalle varianti di lingua) sono generati da `scripts/update_personal_projects.py` e valgono un solo nodo aggregato: non sono manutenzione manuale del CV.
+I 32 repository `github.com` distinti (96 occorrenze nelle pagine `/personal/`, moltiplicate dalle varianti di lingua) sono generati da `scripts/update_personal_projects.py` e valgono un solo nodo aggregato: non sono manutenzione manuale del CV.
 
 | Host | Bersagli |
 |---|---|
@@ -159,10 +159,11 @@ I 31 repository `github.com` distinti (93 occorrenze nelle pagine `/personal/`, 
 | `youtube.com` | 2 |
 | `contemporanea2-0.it` | 1 |
 | `guide.univpm.it` | 1 |
+| `intrawelt.com` | 1 |
 | `klippel.de` | 1 |
 | `linkedin.com` | 1 |
 | `scenia.it` | 1 |
-| `github.com` (aggregato) | 31 |
+| `github.com` (aggregato) | 32 |
 
 | Bersaglio | Host | Pagine che lo citano |
 |---|---|---|
@@ -178,6 +179,7 @@ I 31 repository `github.com` distinti (93 occorrenze nelle pagine `/personal/`, 
 | `https://drive.proton.me/urls/TYRNWAFCW0#FA9w8CgUMvtG` | `drive.proton.me` | `docs/academic/eolo-tv-spot.en.md`, `docs/academic/eolo-tv-spot.es.md`, `docs/academic/eolo-tv-spot.md` |
 | `https://drive.proton.me/urls/X17ZP29GR4#zwkFN_Cx9ipD` | `drive.proton.me` | `docs/academic/channel-estimation-mimo.en.md`, `docs/academic/channel-estimation-mimo.es.md`, `docs/academic/channel-estimation-mimo.md` |
 | `https://guide.univpm.it/af.php?af=113475` | `guide.univpm.it` | `docs/academic/nonlinear-devices-guitar-speakers.en.md`, `docs/academic/nonlinear-devices-guitar-speakers.es.md`, `docs/academic/nonlinear-devices-guitar-speakers.md` |
+| `https://intrawelt.com/` | `intrawelt.com` | `docs/company/company-website-migration-containerization.en.md`, `docs/company/company-website-migration-containerization.es.md`, `docs/company/company-website-migration-containerization.md`, `docs/company/index.en.md`, `docs/company/index.es.md`, `docs/company/index.md` |
 | `https://www.klippel.de/fileadmin/klippel/Files/News/VIRTUAL%20LECTURE%20202...` | `klippel.de` | `docs/courses/technical-training.en.md`, `docs/courses/technical-training.es.md`, `docs/courses/technical-training.md` |
 | `https://www.linkedin.com/in/simone-priori-b8669611a/` | `linkedin.com` | `docs/personal/harmonic-tension-vst3.en.md`, `docs/personal/harmonic-tension-vst3.es.md`, `docs/personal/harmonic-tension-vst3.md` |
 | `https://scenia.it/` | `scenia.it` | `docs/company/index.en.md`, `docs/company/index.es.md`, `docs/company/index.md`, `docs/company/translation-service-portal.en.md`, `docs/company/translation-service-portal.es.md`, `docs/company/translation-service-portal.md` |
