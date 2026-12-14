@@ -289,8 +289,8 @@ def render_mermaid(m):
     L.append('    subgraph MOTORI["2. Motori: da fonte grezza a pagina"]')
     L.append('    UPD["update_personal_projects.py<br/>scopre i repo, genera le pagine"]')
     L.append('    CHK["check_company_changes.py<br/>segnala i cambi sui progetti di lavoro, solo metadati"]')
-    L.append('    LETT["lettore-doc<br/>estrae la tassonomia di competenze"]')
-    L.append('    GRAPHIFY["graphify<br/>corpus verso knowledge graph"]')
+    L.append('    LETT["lettore-doc<br/>vault privato dei documenti, non pubblica"]')
+    L.append('    GEN["genera_competenze.py<br/>competenze dalla mappa dei progetti"]')
     L.append('    end')
     L.append('')
     L.append('    subgraph SITI["3. Siti pubblicati su GitHub Pages"]')
@@ -301,7 +301,7 @@ def render_mermaid(m):
         L.append('    S_BLOG["blog<br/>%d post, %d topic di cui %d con post"]'
                  % (blog['posts'], blog['topics'], blog['topics_with_posts']))
     if skills['available']:
-        L.append('    S_SKILLS["skills<br/>%d pagine + grafo graphify"]' % skills['pages'])
+        L.append('    S_SKILLS["skills<br/>%d pagine generate"]' % skills['pages'])
     L.append('    end')
     L.append('')
     L.append('    subgraph CONSUMO["4. Consumo: il CV"]')
@@ -319,10 +319,10 @@ def render_mermaid(m):
         L.append('    D_ROOT --> CHK')
     L.append('    VM -.->|"monitoraggio SSH da scrivere"| CHK')
     L.append('    DOCS --> LETT')
-    L.append('    LETT --> GRAPHIFY')
+    L.append('    S_PROJ -->|"competenze.json"| GEN')
     L.append('    UPD --> S_PROJ')
     L.append('    CHK -->|"segnala, non pubblica"| S_PROJ')
-    L.append('    GRAPHIFY --> S_SKILLS')
+    L.append('    GEN --> S_SKILLS')
     L.append('')
     if cv['available']:
         c = cv['by_category']
