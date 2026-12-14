@@ -4,6 +4,12 @@
 
 ---
 
+## 2026-12-14 - Domande ricorrenti all'apertura, Portfolio privato
+
+Il proprietario ha chiarito che non ha ancora svolto consulenza in forma formale: i diciannove documenti del Portfolio, convertiti in testo nel livello privato di lettore-doc, non vanno né nel CV né nei siti. Ha chiesto di conservare quanto letto e di chiedergli a ogni ripresa se ci sono aggiornamenti. Il riassunto sta in un dossier privato; tools/session-check.sh legge da questa sessione un file privato di domande ricorrenti, se esiste, e porta nel contesto di apertura le domande con l'istruzione di farle nella prima risposta. Il file manca su una copia nuova del repository, e allora il controllo non cambia comportamento. Provato lanciando lo script: il messaggio di apertura riporta le domande e i quattro controlli passano.
+
+**Template:** nessuna
+
 ## 2026-12-14 - Pulizia dei residui di sanatura e bonifica
 
 Su richiesta del proprietario, con uno script privato lanciato da lui: tolte 34 copie di backup delle riscritture di storia la cui pubblicazione risultava verificata sul remoto, con riscrittura-storia.py rimuovi --giorni 0, più le prove a vuoto, le preparazioni superate e gli script di pubblicazione già eseguiti; nel livello privato di my-cv tolti gli inventari della sanatura, i rapporti di gitleaks, gli inventari di credenziali, i file della voce 38, i log e gli script una tantum di settembre, le copie .bak e la coda notturna chiusa. Restano i file che gli strumenti leggono, i censimenti, le proposte per il CV e i dossier. Restavano due copie fuori dallo script, la copia della bonifica di skills e una prova a vuoto di my-wedding-day, consegnate a parte. Snapshot della memoria riancorato a 27399a2.
