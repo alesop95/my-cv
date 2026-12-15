@@ -4,6 +4,30 @@
 
 ---
 
+## 2026-12-15 - Competenza sulla finanza e certificazioni
+
+Su decisione del proprietario la finanza diventa una competenza della mappa: in `projects/data/competenze.json` la voce `fin` («Finanza quantitativa, fiscalità e previdenza»), con prove fiscal-toolkit e real-estate e testo di apertura in `skills/contenuti/competenze/fin.json` sugli studi degli ultimi tre anni (educazione e matematica finanziaria, programma CFA letto come percorso, previdenza complementare), senza nomi di persona; il CV resta di una pagina e la competenza si raggiunge dai link al sito skills. Nel testo della competenza reti entrano le procedure proprie sulla gestione dei domini e della posta. Sito skills rigenerato e allineato (`genera_competenze.py --check`), pagina di fiscal-toolkit aggiornata nelle tre lingue con la previdenza complementare. Otto attestati nuovi censiti nel livello privato, letti dalle immagini. Corretta in legal-consultant la reindicizzazione del supplemento. Subagent: due in questo giro.
+
+**Template:** nessuna
+
+## 2026-12-15 - Censimento dei progetti rifatto, due strumenti esterni valutati
+
+Su mandato del proprietario di procedere in autonomia, lavoro in gran parte nel livello privato. Due CLI di terzi per LinkedIn sono stati letti nel codice e non installati, perché uno è un servizio terzo che pilota l'account e l'altro usa l'API interna con elusione dei controlli; lezione L-020 per il template. Censimento rifatto al 2026-12-15: il «progetto nuovo» segnalato era un albero di lavoro del template, e `check-crescita-progetti.py` torna a zero. In fiscal-toolkit corretta la seconda aliquota IRPEF 2026 e aggiunto il calcolo della previdenza complementare. I materiali di studio sono stati inventariati per competenze da tre subagent in sola lettura, con l'elenco locale di esclusione dei documenti personali applicato prima di aprire ogni file; proposte nel livello privato, nessuna modifica al CV o alla mappa senza decisione del proprietario. Subagent: cinque in questo giro.
+
+**Template:** L-020
+
+## 2026-12-15 - Linea del tempo dai progetti
+
+Due subagent di sola lettura hanno ricostruito una linea del tempo dai progetti, senza aprire dati. Esito solo nel livello privato. Rilievo di metodo: la memoria dei progetti è scritta in gran parte da agenti, quindi come prova servono documenti primari datati. Subagent: due.
+
+**Template:** nessuna
+
+## 2026-12-15 - Documenti personali nel livello privato, pattern di anonimizzazione estesi
+
+Documenti personali, letti su richiesta espressa, spostati nel livello ignorato di fiscal-toolkit con verifica byte per byte (31 file su 31) e poi tolti dalla posizione di origine. Il file di pattern privato di Test-Anonymization ha ora anche gli identificativi personali del proprietario come valori letterali, e il controllo resta pulito (821 file tracciati, 0 bloccanti). Emerso un difetto in fiscal-toolkit: i parametri 2026 non recepiscono la seconda aliquota IRPEF al 33% della Legge di Bilancio 2026, da correggere in quel progetto. Subagent: uno.
+
+**Template:** nessuna
+
 ## 2026-12-14 - Domande ricorrenti all'apertura, Portfolio privato
 
 Il proprietario ha chiarito che non ha ancora svolto consulenza in forma formale: i diciannove documenti del Portfolio, convertiti in testo nel livello privato di lettore-doc, non vanno né nel CV né nei siti. Ha chiesto di conservare quanto letto e di chiedergli a ogni ripresa se ci sono aggiornamenti. Il riassunto sta in un dossier privato; tools/session-check.sh legge da questa sessione un file privato di domande ricorrenti, se esiste, e porta nel contesto di apertura le domande con l'istruzione di farle nella prima risposta. Il file manca su una copia nuova del repository, e allora il controllo non cambia comportamento. Provato lanciando lo script: il messaggio di apertura riporta le domande e i quattro controlli passano.
