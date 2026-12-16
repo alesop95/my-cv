@@ -4,6 +4,14 @@
 
 ---
 
+## 2026-12-16 - Commit dei repository, pulizia del livello privato
+
+Il proprietario ha committato my-cv (27a591d), legal-consultant (e75c42b), fiscal-toolkit (d12739d) e projects (9ee6621). Il commit del template non è entrato: il controllo misura-istruzioni lo ha fermato perché una regola sempre attiva, modificata da un'altra sessione che sta portando al template la capacità di collaborazione persistente, supera il tetto di 15.000 caratteri; il push ha pubblicato soltanto un commit precedente di quella sessione. Nel blocco incollato una riga git add si è spezzata e il messaggio di commit è andato a capo: lezione L-021 nel registro per il template, righe sotto i 70 caratteri, add per cartella, git status prima del commit.
+
+Pulizia del livello privato su direttiva del proprietario (cancellare ciò che è già assorbito): i testi estratti dai documenti di carriera sono condensati in un solo file privato, verificato con il confronto di tutti i link, e la cartella delle sorgenti è stata tolta; tolti anche i thread grezzi dell'archivio della comunità, assorbiti nella sintesi, mentre resta l'archivio completo come base del prossimo aggiornamento. In fiscal-toolkit, nel suo livello privato, tolti i testi estratti dei documenti retributivi, assorbiti nella tabella mensile che resta. Ascolto dei progetti: nessun effetto sull'analisi privata, stato registrato.
+
+**Template:** L-021
+
 ## 2026-12-15 sera - CV con il ruolo nuovo, corsi, ascolto dei progetti
 
 Titolo del CV portato a «Head of IT & Information Security, Applied AI Engineer», su decisione del proprietario; la voce di esperienza usa la forma breve «Head of IT & InfoSec» perché la forma lunga spingeva lo spagnolo su due pagine. Il toolkit fiscale e previdenziale entra fra le web app (in spagnolo «fiscalidad», per la stessa ragione). Misura dopo la compilazione: i sei PDF compilano, le tre versioni a due colonne su una pagina, le ATS su due come prima; un solo overfull nello spagnolo, di 4,5 pt, che c'era già. Nuovi corsi online con verifica (quattro Udemy 2025, due LinkedIn Learning) aggiunti nelle tre lingue alla pagina dei corsi di `projects`, che il CV linka; nel CV non c'era spazio per nominarli. Rigenerati inventario e grafo dei link.
