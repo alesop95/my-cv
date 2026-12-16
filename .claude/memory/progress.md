@@ -4,6 +4,12 @@
 
 ---
 
+## 2026-12-16 notte - Documenti di carriera spostati nel livello privato
+
+Su decisione del proprietario i documenti di carriera non vivono più sull'unità esterna: 141 file copiati nel livello privato del progetto (cartella ignorata da git, verificata con check-ignore), confrontati uno per uno con SHA-256 e solo dopo tolti dall'origine, cartella compresa. Nessun file è stato aperto per lo spostamento.
+
+**Template:** nessuna
+
 ## 2026-12-16 sera - Documenti di carriera letti in modo protetto
 
 Su richiesta espressa del proprietario sono stati letti i documenti personali di carriera rimasti nella cartella esterna: contratti, apprendistato, dimissioni, attestati, scheda del Centro per l'impiego, certificazioni dei redditi, adesione al fondo pensione e il foglio delle ore. Estrazione e OCR in locale nello scratchpad, poi rimosso; condensa e rimandi solo nel livello privato. Non aperti per scelta: credenziali, documenti d'identità, firma, fotografie, idoneità medica, casellario, coordinate bancarie. Un file creduto una nota conteneva una password in chiaro: non è stata riportata da nessuna parte e il proprietario è stato avvisato. Gli originali restano dove sono finché il proprietario non decide.
