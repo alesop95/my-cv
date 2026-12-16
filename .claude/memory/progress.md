@@ -4,6 +4,12 @@
 
 ---
 
+## 2026-12-16 notte - Secondo allineamento, con la procedura ufficiale
+
+Il template ha committato le consegne persistenti fra sessioni e agenti e ha riportato sotto soglia la regola sulla memoria. Passata con `allinea-tutti.ps1 -Solo` sui sei progetti personali, a vuoto e poi applicata: per ciascuno 16-21 file aggiornati, 4 nuovi (il motore delle consegne e le sue prove, la guida CONSEGNE della skill riprendi), una fusione su craft-apps e AGENTS.md riportato alla testa e poi rigenerato con codex-parita. Zero conflitti, controlli verdi tranne windows-status, fermo sugli stessi due segni tipografici nei file del suo lavoro aperto. Questa volta la chiusura passa da `chiudi-allineamento.ps1`, che riconosce la corsa e committa i soli file scritti, lasciando fuori il lavoro altrui (9 file in windows-status, il backup in spanish-learning).
+
+**Template:** nessuna
+
 ## 2026-12-16 notte - Documenti di carriera spostati nel livello privato
 
 Su decisione del proprietario i documenti di carriera non vivono più sull'unità esterna: 141 file copiati nel livello privato del progetto (cartella ignorata da git, verificata con check-ignore), confrontati uno per uno con SHA-256 e solo dopo tolti dall'origine, cartella compresa. Nessun file è stato aperto per lo spostamento.
