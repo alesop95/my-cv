@@ -39,7 +39,7 @@ flowchart LR
     P_company["docs/company<br/>69 file, 15 link"]
     P_personal["docs/personal<br/>105 file, 108 link"]
     P_academic["docs/academic<br/>12 file, 9 link"]
-    P_courses["docs/courses<br/>9 file, 30 link"]
+    P_courses["docs/courses<br/>9 file, 42 link"]
     P_companynetworkinfrastructuredocumentation["docs/company/network-infrastructure-documentation<br/>3 file, 0 link"]
     P_personalharmonybook["docs/personal/harmony-book<br/>3 file, 3 link"]
     end

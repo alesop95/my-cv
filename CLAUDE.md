@@ -65,6 +65,7 @@ tools/roadmap-items.yml       le voci aperte, ordinate per costo: l unico file d
 tools/session-check.sh        i controlli di coerenza, invocati dall hook SessionStart
 tools/check-blog-topics.py    il CV linka solo i topic del blog con articoli
 tools/check-crescita-progetti.py  avvisa quando i progetti sono cresciuti dall ultimo censimento
+tools/ascolto-progetti.py     dice a ogni apertura che cosa è cambiato nei progetti in ascolto (elenco privato)
 tools/md-unwrap.py            applica e verifica la convenzione Markdown a riga sorgente unica
 tools/lint-md-commands.py     linter dei comandi di shell nei blocchi Markdown
 tools/fix-accents.py          converte gli accenti scritti con l'apostrofo in accenti veri

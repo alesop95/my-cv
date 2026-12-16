@@ -4,6 +4,14 @@
 
 ---
 
+## 2026-12-15 sera - CV con il ruolo nuovo, corsi, ascolto dei progetti
+
+Titolo del CV portato a «Head of IT & Information Security, Applied AI Engineer», su decisione del proprietario; la voce di esperienza usa la forma breve «Head of IT & InfoSec» perché la forma lunga spingeva lo spagnolo su due pagine. Il toolkit fiscale e previdenziale entra fra le web app (in spagnolo «fiscalidad», per la stessa ragione). Misura dopo la compilazione: i sei PDF compilano, le tre versioni a due colonne su una pagina, le ATS su due come prima; un solo overfull nello spagnolo, di 4,5 pt, che c'era già. Nuovi corsi online con verifica (quattro Udemy 2025, due LinkedIn Learning) aggiunti nelle tre lingue alla pagina dei corsi di `projects`, che il CV linka; nel CV non c'era spazio per nominarli. Rigenerati inventario e grafo dei link.
+
+Nuovo `tools/ascolto-progetti.py`, chiamato da `tools/session-check.sh`: confronta HEAD, voci di calendario e file dei progetti elencati nel file privato con lo stato registrato, e a ogni apertura dice che cosa è cambiato e quale analisi privata aggiornare; `--segna` registra lo stato dopo averla aggiornata. Primo giro: un commit nuovo di un progetto in ascolto, riportato nell'analisi privata. Materiale di lavoro assorbito tolto dall'unità esterna; restano lì solo documenti personali mai letti, su cui decide il proprietario.
+
+**Template:** nessuna; la correzione degli strumenti tipografici sta nel template stesso.
+
 ## 2026-12-15 - Competenza sulla finanza e certificazioni
 
 Su decisione del proprietario la finanza diventa una competenza della mappa: in `projects/data/competenze.json` la voce `fin` («Finanza quantitativa, fiscalità e previdenza»), con prove fiscal-toolkit e real-estate e testo di apertura in `skills/contenuti/competenze/fin.json` sugli studi degli ultimi tre anni (educazione e matematica finanziaria, programma CFA letto come percorso, previdenza complementare), senza nomi di persona; il CV resta di una pagina e la competenza si raggiunge dai link al sito skills. Nel testo della competenza reti entrano le procedure proprie sulla gestione dei domini e della posta. Sito skills rigenerato e allineato (`genera_competenze.py --check`), pagina di fiscal-toolkit aggiornata nelle tre lingue con la previdenza complementare. Otto attestati nuovi censiti nel livello privato, letti dalle immagini. Corretta in legal-consultant la reindicizzazione del supplemento. Subagent: due in questo giro.
