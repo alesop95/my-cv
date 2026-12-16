@@ -4,6 +4,12 @@
 
 ---
 
+## 2026-12-16 sera - Documenti di carriera letti in modo protetto
+
+Su richiesta espressa del proprietario sono stati letti i documenti personali di carriera rimasti nella cartella esterna: contratti, apprendistato, dimissioni, attestati, scheda del Centro per l'impiego, certificazioni dei redditi, adesione al fondo pensione e il foglio delle ore. Estrazione e OCR in locale nello scratchpad, poi rimosso; condensa e rimandi solo nel livello privato. Non aperti per scelta: credenziali, documenti d'identità, firma, fotografie, idoneità medica, casellario, coordinate bancarie. Un file creduto una nota conteneva una password in chiaro: non è stata riportata da nessuna parte e il proprietario è stato avvisato. Gli originali restano dove sono finché il proprietario non decide.
+
+**Template:** nessuna
+
 ## 2026-12-16 - Allineamento al template b50cbe8
 
 Passata di `allinea-dal-template.py` contro la testa del template (letta dal commit, non dall'albero di lavoro del template, dove un'altra sessione ha lavoro aperto): 64 file aggiornati da versioni storiche intatte, 10 nuovi, 3 fusi a tre vie, 1 rimosso perché tolto dal template. Fra i nuovi: il presidio dei segreti nel pre-commit, `presidio-segreti.py`, `riscrittura-storia.py`, il pacchetto documento-stampa e le correzioni di fix-typography che leggono soltanto i file visibili a git. Due conflitti comuni a tutti i progetti risolti e registrati con `--risolto`: `allinea-tutti.ps1` portato alla testa (la copia locale differiva solo per un esempio di prova riscritto dalla sanatura della storia e non leggeva le radici dal file della macchina), e `AGENTS.md` rigenerato con `codex-parita.py`. Due conflitti propri del progetto risolti a mano: le skill `latex-build` e `roadmap` restano specializzate per il CV (compilazione trilingue senza latexmk, PDF versionati, memoria aggiornata a ogni giro per ADR-014); dalla testa del template entrano il rimando alla sezione 13 del sistema di progetto e il paragrafo sul limite delle sonde. Dopo la passata: zero conflitti; resta da fare il gate dei pacchetti, perché il censimento segnala scelte mai registrate.
