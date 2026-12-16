@@ -19,6 +19,8 @@ Le voci sono ordinate per costo crescente. Il livello 0 si chiude in minuti e no
 
 La sezione finale, "chiuse dalla misura", elenca le voci che una sonda ha dichiarato non più aperte. Una sonda è un controllo automatico dichiarato nel file dati: la presenza o l'assenza di una stringa in un file, oppure l'esito di uno dei tre controlli documentali. Serve a impedire che la lista dichiari aperto un difetto già corretto, che è l'errore trovato il 2026-09-22 sulla voce "Hold Me Tight". Una voce chiusa dalla misura va tolta dal file dati quando qualcuno conferma che il lavoro è davvero finito, non prima.
 
+Il limite da conoscere prima di fidarsi troppo delle sonde: coprono il solo lavoro che ha una traccia testuale. Una traduzione mancante, una decisione sospesa o una pagina da riscrivere non lasciano una stringa che sparisce, quindi restano aperte finché una persona non le chiude a mano.
+
 ## Come si usa
 
 Per la sola lista a schermo basta questa skill. Per gli altri usi si invoca lo strumento direttamente.

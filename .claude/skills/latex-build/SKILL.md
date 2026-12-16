@@ -11,7 +11,7 @@ disable-model-invocation: true
 
 ## Premessa
 
-Questa skill non duplica logica: si appoggia ai file versionati del progetto. La fonte di verità dell'ambiente è il manifesto `tex-packages.txt`; la distribuzione TeX (TinyTeX) è invece esterna al repository, installata user-local e condivisa fra i progetti, quindi non versionata. Gli script invocano i binari dell'ambiente per percorso, senza attivazione interattiva, così il comportamento è identico in locale e in CI.
+Questa skill non duplica logica: si appoggia ai file versionati del progetto. La fonte di verità dell'ambiente è il manifesto `tex-packages.txt` (sezione 13 di `.claude/PROJECT-SYSTEM.md`); la distribuzione TeX (TinyTeX) è invece esterna al repository, installata user-local e condivisa fra i progetti, quindi non versionata. Gli script invocano i binari dell'ambiente per percorso, senza attivazione interattiva, così il comportamento è identico in locale e in CI.
 
 Gli script non eseguono operazioni git: preparano e compilano soltanto. Commit e push restano manuali dell'utente.
 
