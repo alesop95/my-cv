@@ -4,6 +4,14 @@
 
 ---
 
+## 2026-12-16 - Allineamento al template b50cbe8
+
+Passata di `allinea-dal-template.py` contro la testa del template (letta dal commit, non dall'albero di lavoro del template, dove un'altra sessione ha lavoro aperto): 64 file aggiornati da versioni storiche intatte, 10 nuovi, 3 fusi a tre vie, 1 rimosso perché tolto dal template. Fra i nuovi: il presidio dei segreti nel pre-commit, `presidio-segreti.py`, `riscrittura-storia.py`, il pacchetto documento-stampa e le correzioni di fix-typography che leggono soltanto i file visibili a git. Due conflitti comuni a tutti i progetti risolti e registrati con `--risolto`: `allinea-tutti.ps1` portato alla testa (la copia locale differiva solo per un esempio di prova riscritto dalla sanatura della storia e non leggeva le radici dal file della macchina), e `AGENTS.md` rigenerato con `codex-parita.py`. Due conflitti propri del progetto risolti a mano: le skill `latex-build` e `roadmap` restano specializzate per il CV (compilazione trilingue senza latexmk, PDF versionati, memoria aggiornata a ogni giro per ADR-014); dalla testa del template entrano il rimando alla sezione 13 del sistema di progetto e il paragrafo sul limite delle sonde. Dopo la passata: zero conflitti; resta da fare il gate dei pacchetti, perché il censimento segnala scelte mai registrate.
+
+La chiusura si è fermata sul marcatore dell'allineamento in sospeso, che chiudi-allineamento non sa chiudere per una corsa fatta progetto per progetto: marcatore tolto di proposito (lezione L-022).
+
+**Template:** L-022
+
 ## 2026-12-16 - Commit dei repository, pulizia del livello privato
 
 Il proprietario ha committato my-cv (27a591d), legal-consultant (e75c42b), fiscal-toolkit (d12739d) e projects (9ee6621). Il commit del template non è entrato: il controllo misura-istruzioni lo ha fermato perché una regola sempre attiva, modificata da un'altra sessione che sta portando al template la capacità di collaborazione persistente, supera il tetto di 15.000 caratteri; il push ha pubblicato soltanto un commit precedente di quella sessione. Nel blocco incollato una riga git add si è spezzata e il messaggio di commit è andato a capo: lezione L-021 nel registro per il template, righe sotto i 70 caratteri, add per cartella, git status prima del commit.
