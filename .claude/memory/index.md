@@ -6,8 +6,8 @@
 
 ```
 Branch attivo:         main
-Commit di riferimento: 27399a2 (2026-12-14, "CV: risposte alle dodici domande, ISO, Scenia, assistente AI interno")
-Data snapshot:         2026-12-14
+Commit di riferimento: 6a4e0fc (2026-12-15, "Mercato del lavoro: work-log, lezione L-020, competenza finanza")
+Data snapshot:         2026-12-15
 ```
 
 Dal bootstrap (3485498) sono arrivati cinquantasette commit, contati il 2026-09-22. Il CV è completo, trilingue e sta su una pagina sola in tutte e tre le lingue. La passata di sincronizzazione del 2026-09-09, che era rimasta senza commit, è entrata in `60826c1` insieme al riancoraggio delle nove schede. Va registrato uno scarto fra messaggio e contenuto di quel commit, perché altrimenti chi legge la storia si aspetta di trovarci il lavoro sbagliato: il messaggio annuncia la chiusura del microstep 1, ma il commit è stato dato mentre quella chiusura era ancora in corso e la memoria che la descrive non era scritta, quindi ne contiene soltanto la passata del giorno prima. Il lavoro di memoria del 2026-09-10 è poi entrato in `a0e666c`, `4ef0d58` e `99482d3`, e resta fuori dal commit soltanto la registrazione del microstep 1C con ADR-012. Commit e push restano manuali, come da vincoli di team.
@@ -37,6 +37,8 @@ Dal 2026-12-02 tutte e nove sono ancorate a `7bf003a` dopo una passata di `sync-
 Meta-stato, sotto `.claude/memory/`, fuori dalla tabella perché non porta frontmatter di riconciliazione: questo file aggiornato al 2026-09-10, `progress.md` con in testa la voce che chiude il microstep 1 della Fase 7, `decisions.md` con ADR-011 e con l'emendamento del 2026-09-08 ad ADR-010.
 
 ## Punto di ripresa
+
+Stato del 2026-12-15, da leggere per primo. Il filone del mercato del lavoro è chiuso nel livello privato (`_notes/mercato-lavoro/`, indice nel suo README): valore contrattuale, bozza della richiesta, annunci, sintesi di r/techcompenso, verifiche normative su legal-consultant. La finanza è una competenza della mappa (`fin`, in projects e skills, pubblicati); otto attestati nuovi sono censiti solo nel livello privato. Il CV non è stato toccato in questo giro: titolo «Head of IT & Information Security» e attestati nuovi non sono in `main.tex`, e i PDF sono quelli del 2026-12-14. Fuori da qui restano la roadmap ISO in una sessione su `D:/network-design` e il debito tipografico di legal-consultant. Le schede di contesto restano ancorate a `7bf003a`.
 
 Terza tornata del 2026-12-03, da leggere per prima. Il proprietario ha risposto alle domande rimaste (ADR-019): la GPU è il servizio Ollama di rete, con qwen3:14b e bge-m3 scelti per lettore-doc; la privacy dei repository pubblici si chiude ritirando discoteca-api e paypal-transaction-data e sanando la storia di home-lab-cybersec-networking e spanish-learning; il lavoro fuori da questo repository sta nelle voci 29-37 della roadmap, da eseguire un repository per volta con il proprio commit. Nel CV restano tutte le certificazioni nella pagina dei corsi. Al 4958cf4 sono chiuse le voci 29, 30, 31, 33 e 35; la 37 è chiusa dopo il commit di projects 97b9380 e la correzione del corso di dizione, con le pagine aziendali passate alla voce 27, e la voce 39, la deriva del generatore delle pagine personali, è chiusa. In serata chiuse anche le voci 25 e 27, con sei pagine aziendali anonime in projects. Poi la 36, la configurazione Obsidian di cartella-lavoro-1. Poi la 17: la variante ATS a colonna singola dallo stesso sorgente, sei PDF per build (ADR-020).
 
