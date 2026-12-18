@@ -6,8 +6,8 @@
 
 ```
 Branch attivo:         main
-Commit di riferimento: 27a591d (2026-12-16, "CV: ruolo Head of IT & InfoSec, ascolto dei progetti, memoria")
-Data snapshot:         2026-12-16
+Commit di riferimento: 0f7e8e3 (2026-12-17, "Memoria: audit di riservatezza, tolti percorsi e dettagli privati")
+Data snapshot:         2026-12-17
 ```
 
 Dal bootstrap (3485498) sono arrivati cinquantasette commit, contati il 2026-09-22. Il CV è completo, trilingue e sta su una pagina sola in tutte e tre le lingue. La passata di sincronizzazione del 2026-09-09, che era rimasta senza commit, è entrata in `60826c1` insieme al riancoraggio delle nove schede. Va registrato uno scarto fra messaggio e contenuto di quel commit, perché altrimenti chi legge la storia si aspetta di trovarci il lavoro sbagliato: il messaggio annuncia la chiusura del microstep 1, ma il commit è stato dato mentre quella chiusura era ancora in corso e la memoria che la descrive non era scritta, quindi ne contiene soltanto la passata del giorno prima. Il lavoro di memoria del 2026-09-10 è poi entrato in `a0e666c`, `4ef0d58` e `99482d3`, e resta fuori dal commit soltanto la registrazione del microstep 1C con ADR-012. Commit e push restano manuali, come da vincoli di team.
