@@ -91,3 +91,23 @@ Il 2026-12-16 un blocco PowerShell con righe sotto gli 80 caratteri, ma rientrat
 ## L-022 - 2026-12-16 - Allineamento progetto per progetto: chiudi-allineamento non vede la corsa e chiudi resta bloccato
 
 Il 2026-12-16 l'allineamento di sei progetti è stato fatto con allinea-dal-template.py lanciato su ciascuno, non con allinea-tutti.ps1. Ogni corsa ha lasciato .git/allineamento-in-sospeso.json, quindi chiudi si è fermato sui file consegnati e ha indicato chiudi-allineamento.ps1 -Applica; ma chiudi-allineamento legge il rapporto dell'ultima corsa registrata da allinea-tutti (del 2026-12-04, 292 ore prima) e avrebbe committato 5 file vecchi per progetto lasciandone fuori 34-83. L'unica via è stata cancellare il marcatore a mano. Correzione proposta: allinea-dal-template.py --applica registra la propria corsa nello stesso formato letto da chiudi-allineamento, oppure chiudi riconosce che il marcatore è più recente della corsa registrata e propone il commit di quei file.
+
+## L-023 - 2026-12-17 - Un commit fatto a mano fuori da chiudi salta il controllo di anonimizzazione
+
+L'hook pre-commit globale della macchina esegue solo il controllo dell'identità git; Test-Anonymization e le guardie di pubblicazione girano soltanto dentro chiudi. Un commit dato a mano in un repository pubblico, o da un altro client, pubblica quindi senza il controllo che la regola anonymization dichiara obbligatorio. Osservato nell'audit di riservatezza del 2026-12-16. Proposta: l'hook di progetto .githooks/pre-commit esegue Test-Anonymization in modo bloccante quando il repository dichiara la regola, così il controllo vale qualunque sia la via del commit.
+
+## L-024 - 2026-12-17 - Una cartella sostituita da una giunzione verso un volume cifrato si protegge solo se il backup non segue le giunzioni
+
+Spostare dati sensibili in un contenitore cifrato e lasciare al loro posto una giunzione rende i percorsi invariati per gli strumenti, ma un backup che segue le giunzioni copia in chiaro i documenti mentre il volume è montato. Prima di spostare si verifica lo strumento di backup (robocopy con /XJ, che anche la seconda passata erediti le opzioni) e si dichiara che il volume va smontato prima del backup, perché da montato il file del contenitore è aperto e può risultare non copiato. Osservato il 2026-12-17 preparando il contenitore.
+
+## L-025 - 2026-12-17 - La visibilità si censisce su tutti i repository dell'account, non solo su quelli istanziati dal template
+
+check-visibilita confronta dichiarato e osservato nei progetti che lo istanziano; un repository di utilità personale, non istanziato, che contiene script di backup e configurazione della macchina era pubblico senza che nessun controllo lo notasse, ed è stato reso privato il 2026-12-17 su richiesta del proprietario. Proposta: uno strumento di macchina che elenca con gh i repository di ciascun account con la loro visibilità e segnala quelli pubblici non dichiarati tali.
+
+## L-026 - 2026-12-17 - Un report per il proprietario fuori dal repository si consegna come PDF col design system, in copia unica
+
+Il 2026-12-17 un report consegnato sul Desktop come Markdown è stato rifiutato: il proprietario vuole il documento finale, stampato in PDF con il design system del progetto, e una sola copia fuori dal repository, senza il sorgente accanto. La fonte di verità resta la nota nel livello privato; il PDF si rigenera da lì nello scratchpad, si verifica a video pagina per pagina e i file intermedi si tolgono. Le bozze destinate a essere incollate altrove, come una mail, restano testo semplice.
+
+## L-027 - 2026-12-17 - Riquadri a colonne nei PDF: leggere per coordinate
+
+Un riquadro tabellare di un PDF generato (righe etichettate, colonne di valori progressivi) estratto con pdftotext -layout può allineare i valori all'etichetta sbagliata, perché la riga dei valori sta qualche punto sopra la propria etichetta e il testo impaginato la attacca alla riga seguente; una lettura così è passata come corretta per un giorno, con i saldi che tornavano lo stesso. Si legge per coordinate (pdfplumber, parole con x e top), si attribuisce ogni riga dall'intestazione delle colonne in giù, e si convalida con un controllo indipendente dalla posizione: le unità (giorni contro ore), un rateo mensile noto e una voce di dettaglio che deve coincidere con un valore del riquadro. La somma di riga che torna non basta, perché torna anche su una riga sfalsata.
