@@ -25,8 +25,8 @@
     "locale_sha256_lf": "31f3141a4b0566dea9c6dcec94d21307e0ad8efc579d761026d9b7debb24e06b"
   },
   "tools/lint-memoria.py": {
-    "testa": "01128d88d66bc3b2b55cff7ed282238d1d6d89ff",
-    "il": "2026-11-04",
+    "testa": "6b988c06e1b944c033cbc7dd24b9d1ff15a12f12",
+    "il": "2026-12-22",
     "locale_sha256_lf": "62552eb0a603747041a7432402f4ca73967b1d821390af5c58774415659731f3"
   }
 }
