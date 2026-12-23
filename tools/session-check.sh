@@ -36,6 +36,7 @@ CHECKS=(
   "topic del blog linkati dal CV|python tools/check-blog-topics.py"
   "crescita dei progetti dal censimento|python tools/check-crescita-progetti.py"
   "novità dei progetti in ascolto|python tools/ascolto-progetti.py"
+  "fonti e normativa delle analisi private|python tools/fonti-registro.py"
   "competenze del sito skills (ADR-023)|python ../skills/scripts/genera_competenze.py --check"
   "grafo di architettura|python tools/extract-ecosystem.py --check|python tools/extract-ecosystem.py --write"
 )
@@ -93,6 +94,10 @@ if [ -f _notes/domande-ricorrenti.md ]; then
 $(cat _notes/domande-ricorrenti.md)
 ISTRUZIONE PER L'AGENTE: nella prima risposta della sessione chiedi al proprietario se ci sono aggiornamenti sui temi qui sopra, in una riga per tema, e scrivi le risposte nei file che il file privato indica."
 fi
+
+# Punti fermi: dal 2026-12-21 li inietta l'aggancio di progetto a memoria-sessione.py, in
+# .claude/settings.json, a ogni apertura e dopo ogni compattazione, per Claude Code e per Codex.
+# Qui non si ripetono, perché lo stesso testo entrerebbe due volte.
 
 fixed_note=""
 if [ "${#fixed_names[@]}" -gt 0 ]; then

@@ -111,3 +111,35 @@ Il 2026-12-17 un report consegnato sul Desktop come Markdown è stato rifiutato:
 ## L-027 - 2026-12-17 - Riquadri a colonne nei PDF: leggere per coordinate
 
 Un riquadro tabellare di un PDF generato (righe etichettate, colonne di valori progressivi) estratto con pdftotext -layout può allineare i valori all'etichetta sbagliata, perché la riga dei valori sta qualche punto sopra la propria etichetta e il testo impaginato la attacca alla riga seguente; una lettura così è passata come corretta per un giorno, con i saldi che tornavano lo stesso. Si legge per coordinate (pdfplumber, parole con x e top), si attribuisce ogni riga dall'intestazione delle colonne in giù, e si convalida con un controllo indipendente dalla posizione: le unità (giorni contro ore), un rateo mensile noto e una voce di dettaglio che deve coincidere con un valore del riquadro. La somma di riga che torna non basta, perché torna anche su una riga sfalsata.
+
+## L-028 - 2026-12-18 - Le decisioni private durature non sopravvivono alla compattazione se stanno solo nella cronologia del file di ripresa
+
+Il file di ripresa si inietta solo nella testa, fino alla prima linea; le decisioni del proprietario che non possono andare nel registro pubblico delle decisioni finivano nella cronologia sotto la linea, e dopo una compattazione la sessione le ha contraddette (ruolo e livello decisi tre giorni prima, riproposti al ribasso). Proposta: un registro privato dei punti fermi, una riga per decisione con il file di dettaglio, che l'hook di apertura inietta per intero all'avvio e dopo /clear e compattazione, come le domande ricorrenti; e l'istruzione di rileggere la voce prima di scrivere su quel tema. Attuato in my-cv in _notes/punti-fermi.md e tools/session-check.sh.
+
+## L-029 - 2026-12-22 - Una copia con redirezione svuota la destinazione se l'origine non esiste
+
+Il 2026-12-22, durante la risoluzione dei conflitti di allineamento, due file di progetto sono stati copiati da un percorso del template sbagliato con una redirezione di shell: la shell crea la destinazione prima di leggere l'origine, quindi l'origine mancante ha lasciato due file vuoti, senza errore bloccante. Ripristinati subito da git. Regola: ogni copia scritta da script verifica prima che l'origine esista e non sia vuota, e dopo la scrittura confronta il diff con le righe attese; meglio una funzione di copia che fallisce rumorosamente che una redirezione.
+
+## L-030 - 2026-12-22 - La passata in blocco limitata a pochi progetti perde il consenso e inventa conflitti
+
+allinea-tutti.ps1 riconosce come righe comuni quelle presenti in almeno tre progetti (Consenso=3). Il 2026-12-22, rilanciata con -Solo su tre progetti, non ha potuto formare il consenso e ha dichiarato cinque conflitti per progetto che la corsa completa classificava SUPERATO. Rimedio usato: rilanciare su tutti i progetti locali, che non cambia quelli già allineati. Proposta per il template: con -Solo il consenso si calcola comunque su tutti i progetti del registro, oppure lo strumento avvisa che i conflitti di testa possono essere falsi.
+
+## L-031 - 2026-12-22 - I conflitti risolti a mano restano fuori dal commit dell'allineamento
+
+chiudi-allineamento.ps1 committa i soli file che i rapporti delle corse dichiarano scritti. Un conflitto risolto a mano prima di rilanciare la passata risulta poi UGUALE, non compare in nessun rapporto e resta fuori dal commit, lasciando il progetto con il marcatore di allineamento committato e la risoluzione no. Il 2026-12-22 su undici progetti si è rimediato registrando una corsa a mano con i file risolti ed esito RISOLTO. Lo strumento ha già la guardia giusta per i file registrati con --risolto: se il loro contenuto fuso non sta in un rapporto come RISOLTO, il commit si ferma invece di prenderli da sé (provata dal suo autotest, che una prima correzione del 2026-12-22 aveva rotto ed è stata annullata). Il buco resta per i file riportati a mano alla versione del template, che non sono registrati: la procedura è dichiararli come RISOLTO in un rapporto di corsa. Proposta per il template: un comando che faccia questo passo, invece della corsa scritta a mano.
+
+## L-032 - 2026-12-22 - Il presidio dei segreti fermava il commit sui propri esempi
+
+presidio-segreti.py contiene gli esempi del proprio autotest, e l'allineamento lo porta in ogni progetto: dove le eccezioni private mancavano, il primo commit che lo riceveva si fermava con cinque riscontri (2026-12-22, due progetti). Corretto nel template: le cinque impronte degli esempi sono accettate solo dentro quel file, e l'autotest controlla che coincidano con gli esempi presenti, così un esempio nuovo non passa inosservato.
+
+## L-033 - 2026-12-22 - La guardia dello sporco legge una cartella nuova come lavoro altrui
+
+git status --porcelain senza -uall riporta una cartella non tracciata come «cartella/». La guardia di allinea-tutti la confrontava per prefisso con i file che la passata stava per scrivere: un file nuovo del template, dentro una cartella lasciata non committata dalla passata precedente, risultava lavoro di un'altra sessione e il progetto veniva fermato come albero-sporco. Il 2026-12-22 due progetti sono rimasti fuori dal commit per un solo test nuovo. Correzione: lo sporco si legge con -uall, file per file, con un caso nell'autotest. In generale: un confronto per prefisso su una forma abbreviata dello stato produce collisioni con file che non esistono ancora.
+
+## L-034 - 2026-12-22 - Dichiarare nel progetto non basta se l'installazione resta dell'account
+
+I plugin erano dichiarati nel progetto per Claude e Codex, ma installarli restava un gesto da fare su ogni account: un progetto aperto su un'altra macchina o con un altro abbonamento sapeva che cosa gli serviva e non lo aveva. Una capacità ereditata dal template è del progetto solo quando il progetto stesso la rende operativa all'apertura, in modo idempotente e per entrambi i client; altrimenti la dichiarazione resta un promemoria. Correzione: installa-plugin.py come hook SessionStart di progetto.
+
+## L-035 - 2026-12-23 - Registrare una revisione dopo aver corretto certifica anche la correzione mai rivista
+
+revisione-registro.py registra l'impronta del file com'è al momento della registrazione. Il 2026-12-23, nella sessione notturna sul template, una /code-review ha trovato rilievi; li ho corretti e poi ho registrato, e il registro ha certificato come revisionate anche le correzioni appena scritte, e in un caso un file che la revisione non aveva mai visto perché ne avevo toccato solo un commento. Due volte nella stessa notte. Proposta: registra accetta l'elenco dei file e il commit o l'impronta che la revisione ha visto, e avvisa quando il contenuto attuale differisce da quello rivisto; nella regola revisione-del-codice.md, dopo aver corretto i rilievi si rivede la correzione prima di registrare.

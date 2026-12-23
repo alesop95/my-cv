@@ -4,6 +4,69 @@
 
 ---
 
+
+## 2026-12-23 - Stato del filone trattativa a fine giornata
+
+Oggi il lavoro è andato al template, che il proprietario ha voluto chiuso prima di tornare qui: sei commit a code (01, 01b, 02, 03, gruppo A, gruppo B), con la correzione del passo di wipe di `chiudi` che non partiva. Il filone di my-cv resta dov'era il 2026-12-22, e la ripresa riparte da quattro punti in quest'ordine. Il primo è la milestone dei fringe benefit in fiscal-toolkit, pronta e verificata, che aspetta il chiudi del proprietario. Il secondo è il profilo ricavato dai documenti canonici dei progetti. Il terzo è la sezione Competenze del CV. Il quarto è la lettera di richiesta, con la decisione aperta del proprietario fra una forma a pacchetto e una tutta in RAL, e poi LinkedIn dal browser. Valori e bozza restano nel layer privato del filone mercato; il dettaglio è in testa al file di ripresa privato.
+
+**File:** `.claude/memory/progress.md`.
+
+**Template:** nessuna.
+
+## 2026-12-23 - Lezione per il template dalla notte di lavoro: la registrazione della revisione
+
+Lavoro di questa sessione sul template, nel mandato notturno. Registrata la lezione L-035: `revisione-registro.py` certifica il file com'è quando lo si registra. Se si registra dopo aver corretto i rilievi, il registro certifica anche correzioni che nessuno ha rivisto. È successo due volte nella notte, ed entrambe le volte è stato rimediato rilanciando `/code-review` sui file in questione. Nessun file del CV toccato.
+
+**File:** `.claude/memory/lezioni-template.md`, `.claude/memory/progress.md`.
+
+**Template:** L-035.
+
+## 2026-12-22 - Ascolto dei progetti e fonti del filone mercato riconciliati
+
+L'apertura segnalava due progetti in ascolto con commit nuovi e due fonti da leggere. Il primo progetto ha rinviato a gennaio la decisione sulla fornitura da cui dipendono due dei tre livelli della richiesta. Quei due livelli restano quindi condizioni senza data, e il primo riceve prove nuove: l'analisi privata le riporta come metadati, senza contenuto aziendale. Gli ultimi commit di fiscal-toolkit non spostano gli scenari netti. La sostitutiva del 5% riguarda gli aumenti da rinnovo del CCNL, non un aumento individuale, e l'addizionale comunale 2026 è confermata uguale al 2025 dalla delibera pubblicata sul sito del Dipartimento delle Finanze. Nel registro privato delle fonti la voce sull'addizionale è chiusa. Quella sulle aliquote contributive del datore resta aperta: la ricerca sul web restituisce soltanto le gestioni dei lavoratori autonomi, e la fonte resta il consulente del lavoro. Stato registrato con `ascolto-progetti.py --segna`.
+
+File toccati: livello privato del filone mercato (analisi del valore contrattuale, registro delle fonti), stato di `tools/ascolto-progetti.py`.
+
+## 2026-12-22 - Normativa del filone mercato riletta sul corpus locale, fonte di mercato nuova
+
+Il registro privato delle fonti segnalava da leggere tre atti del 2026: il nuovo testo unico delle imposte sui redditi, la conversione di un decreto-legge che cita la disciplina dei fondi pensione, e il decreto di recepimento della direttiva europea sulla trasparenza retributiva. Letti sul corpus normativo locale di legal-consultant, non su fonti secondarie. Il testo unico si applica dal 1° gennaio 2027 e cambia numero agli articoli del reddito di lavoro dipendente, quindi le citazioni del 2026 restano valide e quelle dal 2027 vanno aggiornate. La legge di conversione non tocca tetto né deducibilità del fondo. È emerso un quarto atto, un decreto-legge di aprile che dal 1° luglio 2026 riduce la quota in capitale della prestazione dal 60 al 50 per cento: non cambia i conti dei versamenti, cambia il valore del fondo come forma della retribuzione. Il decreto sulla trasparenza dà il diritto a conoscere i livelli retributivi medi per il lavoro di pari valore, con criteri e deroghe per le aziende sotto i cinquanta dipendenti che ne limitano l'uso. Letta anche la fonte di mercato indicata dal proprietario: un catalogo di consulenze senza prezzi, utile come elenco delle attività che un'azienda compra fuori. Valori e uso nella trattativa restano nel layer privato; resta aperta la verifica delle aliquote contributive a carico del datore, che una ricerca web non ha trovato e che viene dal consulente del lavoro.
+
+**File:** nessun file tracciato oltre a questa voce; nel layer privato il registro delle fonti, i riferimenti normativi del filone e la scheda della fonte di mercato.
+
+**Template:** nessuna.
+
+## 2026-12-22 - Hook di apertura indipendente dalla cartella, snapshot riancorato
+
+L'hook SessionStart di `.claude/settings.json` lanciava `bash tools/session-check.sh` con un percorso relativo, quindi una sessione aperta da una sottocartella non lo trovava; ora è `bash "$CLAUDE_PROJECT_DIR/tools/session-check.sh"`, provato lanciandolo da `tools/` con uscita completa. Il ponte di Codex passa la stessa variabile. `.claude/memory/index.md` dichiarava 0f7e8e3, e `verifica-ripresa.py` lo segnalava come snapshot più vecchio del codice: fra quel commit e HEAD ci sono solo memoria e strumenti del template, nessun file del CV, quindi l'ancora passa a 9f33445 con la ragione scritta nel file; la divergenza non compare più.
+
+La procedura di ripresa di `CLAUDE.md` nomina ora la skill `riprendi` come primo passo e i punti fermi privati iniettati dall'hook; istruzioni di progetto a 89.853 caratteri su 100.000.
+
+File toccati: `.claude/settings.json`, `.claude/memory/index.md`, `CLAUDE.md`.
+
+## 2026-12-22 - Decisioni rimaste solo nella cronologia della ripresa, riconciliate
+
+Il nuovo `memoria-sessione.py fuori-testa --check` del template trovava 13 frasi in forma di decisione nella cronologia del file di ripresa e nelle sue versioni, che nessuna apertura inietta. Lette una per una: dodici erano già scritte altrove (ADR-022 per la pulizia della storia, roadmap per le copie di backup, work-log per il resto) o descrivevano lavoro concluso, e sono state chiuse con `--chiudi`; una era una decisione del proprietario mai scritta in memoria, sulla fixture con importi reali di un progetto pubblico collegato, ed è entrata nei punti fermi privati. Il conteggio ora è zero. La fixture è stata resa sintetica nel progetto che la ospita, senza commit.
+
+File toccati: `_notes/punti-fermi.md` (privato), `_notes/recupero-ripresa/chiuse.txt` (privato).
+
+## 2026-12-18 - Controllo delle fonti all'apertura, motore fiscale demandato a fiscal-toolkit
+
+Lavoro sul livello privato del filone sul mercato del lavoro, di cui qui restano solo i fatti di progetto. Cartella del filone riordinata in sottocartelle senza cancellare niente, con indice e rimandi aggiornati. Foglio di calcolo privato che confronta, a parità di spesa dell'azienda, aumento in RAL e canali alternativi, verificato contro la CLI di fiscal-toolkit. Ricerca sul ruolo e sulle competenze negli annunci, parziale: i siti di annunci hanno limitato le richieste automatiche, e la seconda tornata si farà dal browser del proprietario su esempi che manderà. Ricognizione dei calcolatori della community per il motore fiscale, con l'archivio Arctic Shift per Reddit.
+
+Nuovo `tools/fonti-registro.py`, aggiunto ai controlli di `tools/session-check.sh` (ADR-024): provato su una data di controllo anticipata, trova gli atti nuovi dell'indice normativo che citano le norme sorvegliate, ed esce in silenzio senza registro privato. Consegna depositata nel registro di fiscal-toolkit per le estensioni del motore.
+
+Correzione di metodo: al proprietario sono state chieste piattaforme cloud e prodotti di virtualizzazione e backup che i dossier dei progetti nel livello privato contenevano già. È la violazione di `recupero-dei-fatti.md`, non una lezione nuova: un fatto sul profilo si cerca nei dossier, nel censimento e nei repository prima di chiederlo.
+
+Censimento dei progetti rifatto nel livello privato: una prima ricognizione per gruppi aveva letto solo i file di ingresso, e la seconda ha letto per intero, progetto per progetto, i documenti che l'impianto del template indica come descrizione (CLAUDE.md, README, indice della memoria, STACK, current-work e titoli delle decisioni), 59 progetti in nove lotti, circa 3,5 MB. Cache, archivi e corpora esclusi di proposito: misurati, erano 6,6 GB di testo contro 124 MB di documentazione scritta. Il controllo di crescita dei progetti torna verde sul censimento nuovo.
+
+Difetto di continuità trovato e corretto: una decisione privata del proprietario presa tre giorni prima stava solo nella cronologia del file di ripresa, che dopo una compattazione non si inietta, ed è stata contraddetta. Nuovo registro privato dei punti fermi, iniettato per intero da `tools/session-check.sh` all'apertura e dopo ogni compattazione; verificato che l'iniezione avviene.
+
+**Template:** L-028
+
+Seguito nello stesso giorno, su richiesta del proprietario di sistemare e propagare: la misura su tutti i progetti ha trovato che l'iniezione della ripresa dopo una compattazione esisteva in 5 progetti su 49 e in nessun account, che la testa si tagliava a seimila caratteri senza dire che cosa restava fuori e che nessuna versione passata del file di ripresa si conservava. Il rimedio è nel template, `memoria-sessione.py`, registrato come hook di account per Claude Code e per Codex: punti fermi e testa iniettati a ogni apertura, senza tagli silenziosi, storico di ogni versione, recupero delle decisioni rimaste solo nella cronologia e dei giorni con commit senza voce nel work-log. Le misure e lo stato stanno nel work-log del template quando si committa; qui resta il rimando.
+
+---
+
 ## 2026-12-17 - Contenitore cifrato preparato, backup verificato, analisi fiscale nel livello privato
 
 Le correzioni dell'audit sono entrate in `0f7e8e3`. Per i documenti sensibili del livello privato si è scelto un contenitore cifrato aperto solo al bisogno, invece della cifratura dell'intero disco dati: quel disco resta sbloccato per tutto il tempo di lavoro, quindi la cifratura completa protegge solo a macchina spenta, e quella del sistema operativo lascia la chiave al gestore remoto della macchina. Il programma è installato; la procedura e lo script di spostamento, con verifica per impronta di ogni file e collegamenti al posto delle cartelle, stanno nel livello privato e sono provati a vuoto: si eseguono quando il proprietario ha creato e montato il contenitore, operazione che richiede privilegi di amministratore. Lo strumento di backup del disco dati usa robocopy con esclusione delle giunzioni anche nella seconda passata, quindi copierà il solo file cifrato; il contenitore va smontato prima del backup. Il repository di quello strumento era pubblico ed è stato reso privato su richiesta del proprietario, con verifica.

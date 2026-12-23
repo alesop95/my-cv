@@ -10,7 +10,7 @@
 
 ## Procedura di ripresa in una sessione nuova
 
-Leggere per primo `.claude/memory/index.md` (branch, commit di riferimento, stato di verifica delle schede, punto di ripresa). Leggere poi `.claude/context/current-work.md` se c'è una sezione del CV in lavorazione. Invocare la skill `sync-context` per verificare il drift tra schede e sorgente LaTeX. Leggere solo le schede pertinenti al task, mai tutte insieme. Il work-log `.claude/memory/progress.md` e il registro `.claude/memory/decisions.md` (in particolare ADR-001 sull'engine e ADR-002 sulla classe CV) forniscono la storia e le decisioni quando servono.
+Riprendere con la skill `riprendi`, che prima verifica con `tools/verifica-ripresa.py` che il file di ripresa descriva il presente. Le decisioni durature e private del proprietario stanno in `_notes/punti-fermi.md`, che l'hook di progetto inietta a ogni apertura e dopo ogni compattazione: prima di scrivere su uno di quei temi si rilegge la voce. Poi si legge `.claude/memory/index.md` (branch, commit di riferimento, stato di verifica delle schede, punto di ripresa). Leggere poi `.claude/context/current-work.md` se c'è una sezione del CV in lavorazione. Invocare la skill `sync-context` per verificare il drift tra schede e sorgente LaTeX. Leggere solo le schede pertinenti al task, mai tutte insieme. Il work-log `.claude/memory/progress.md` e il registro `.claude/memory/decisions.md` (in particolare ADR-001 sull'engine e ADR-002 sulla classe CV) forniscono la storia e le decisioni quando servono.
 
 Per sapere che cosa resta da fare: invocare `/roadmap`, che misura lo stato invece di ricordarlo e sostituisce la lettura incrociata di mappa dello stato, difetti noti e punto di ripresa. Per riprendere da zero: invocare `/onboard`. Per compilare il PDF: `/latex-build`.
 
@@ -66,6 +66,7 @@ tools/session-check.sh        i controlli di coerenza, invocati dall hook Sessio
 tools/check-blog-topics.py    il CV linka solo i topic del blog con articoli
 tools/check-crescita-progetti.py  avvisa quando i progetti sono cresciuti dall ultimo censimento
 tools/ascolto-progetti.py     dice a ogni apertura che cosa è cambiato nei progetti in ascolto (elenco privato)
+tools/fonti-registro.py       dice a ogni apertura quali fonti sono invecchiate e quali atti nuovi toccano la normativa (registro privato)
 tools/md-unwrap.py            applica e verifica la convenzione Markdown a riga sorgente unica
 tools/lint-md-commands.py     linter dei comandi di shell nei blocchi Markdown
 tools/fix-accents.py          converte gli accenti scritti con l'apostrofo in accenti veri

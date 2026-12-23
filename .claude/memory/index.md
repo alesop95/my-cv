@@ -6,8 +6,8 @@
 
 ```
 Branch attivo:         main
-Commit di riferimento: 0f7e8e3 (2026-12-17, "Memoria: audit di riservatezza, tolti percorsi e dettagli privati")
-Data snapshot:         2026-12-17
+Commit di riferimento: 9f33445 (2026-12-22, "Strumenti di progetto aggiornati")
+Data snapshot:         2026-12-22
 ```
 
 Dal bootstrap (3485498) sono arrivati cinquantasette commit, contati il 2026-09-22. Il CV è completo, trilingue e sta su una pagina sola in tutte e tre le lingue. La passata di sincronizzazione del 2026-09-09, che era rimasta senza commit, è entrata in `60826c1` insieme al riancoraggio delle nove schede. Va registrato uno scarto fra messaggio e contenuto di quel commit, perché altrimenti chi legge la storia si aspetta di trovarci il lavoro sbagliato: il messaggio annuncia la chiusura del microstep 1, ma il commit è stato dato mentre quella chiusura era ancora in corso e la memoria che la descrive non era scritta, quindi ne contiene soltanto la passata del giorno prima. Il lavoro di memoria del 2026-09-10 è poi entrato in `a0e666c`, `4ef0d58` e `99482d3`, e resta fuori dal commit soltanto la registrazione del microstep 1C con ADR-012. Commit e push restano manuali, come da vincoli di team.
@@ -17,6 +17,8 @@ Nota di ripresa dopo un incidente, che vale conservare perché è la ragione per
 Seconda chiusura anomala, il 2026-09-09, e la stessa lezione confermata con un dettaglio nuovo. La sessione si è fermata subito dopo la verifica locale del microstep 1 della Fase 7, lasciando senza risposta la verifica del caricamento in cloud, la voce di work-log e due decisioni. Anche qui nessun lavoro perso e working tree pulito; la differenza è che l'operazione è proseguita dopo la fine della sessione e per mano dell'utente, quindi la trascrizione non bastava a ricostruirne lo stato ed è servito leggere i log del client Proton e gli attributi dei file su disco. La regola che ne esce, in `progress.md` per esteso: lo stato di un'operazione che vive fuori dal repository si ricostruisce dai log del sistema che l'ha eseguita, e la trascrizione dice soltanto fin dove l'agente ha guardato.
 
 Terza chiusura anomala, il 2026-09-10, per un riavvio di sistema alle 03:03 dovuto a un aggiornamento pianificato di Windows, e stavolta la chiusura ha lavorato in favore del progetto invece che contro: riavviando la macchina ha riavviato anche il client Proton, che era esattamente il primo dei tre punti pendenti del microstep 1. La lezione completa le due precedenti: un riavvio di sistema può chiudere un passo pendente senza che nessuno lo abbia deciso, quindi lo stato di un filone si legge sempre dallo stato osservato e mai dalla cronaca, che non registra ciò che accade mentre nessuno guarda.
+
+Riancoraggio del 2026-12-22: da 0f7e8e3 a 9f33445 sono arrivati tre commit, uno di memoria (35baef1) e due di allineamento al template (8ccd557, 9f33445), che toccano soltanto `.claude/` e `tools/`, cioè nessun file del CV; `git diff --name-only 0f7e8e3..HEAD` filtrato su quelle cartelle non lascia niente. Lo stato descritto sopra vale quindi anche per 9f33445.
 
 ## Stato di verifica delle schede
 
