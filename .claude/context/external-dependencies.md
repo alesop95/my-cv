@@ -1,5 +1,5 @@
 ---
-generated-from-commit: 57bb9901af078131a0ec42ff1f6d2031a0e8e5f8
+generated-from-commit: a749375cdec66ca15587675e9f27acce42dc3778
 generated-from-branch: main
 generated-date: 2026-09-03
 covers-paths:
@@ -7,7 +7,7 @@ covers-paths:
   - "tools/extract-cv-links.py"
   - "scripts/check-links.ps1"
   - "scripts/check-links.sh"
-last-verified-commit: 256e0da
+last-verified-commit: cd2dc34
 ---
 
 # Dipendenze esterne e flussi di sincronizzazione

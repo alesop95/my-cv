@@ -1,10 +1,10 @@
 ---
-generated-from-commit: 7fdbe68
+generated-from-commit: 5d3c207
 generated-from-branch: main
 generated-date: 2026-07-06
 covers-paths:
   - "main.tex"
-last-verified-commit: 256e0da
+last-verified-commit: cd2dc34
 ---
 
 # Feature attiva

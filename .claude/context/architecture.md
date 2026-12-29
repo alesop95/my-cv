@@ -1,11 +1,11 @@
 ---
-generated-from-commit: 7c1f2fb
+generated-from-commit: a75cb18
 generated-from-branch: main
 generated-date: 2026-09-04
 covers-paths:
   - "tools/extract-ecosystem.py"
   - "tools/extract-cv-links.py"
-last-verified-commit: 256e0da
+last-verified-commit: cd2dc34
 ---
 
 # Architettura dell'ecosistema personale

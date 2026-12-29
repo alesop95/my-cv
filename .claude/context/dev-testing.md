@@ -1,11 +1,11 @@
 ---
-generated-from-commit: 7fdbe68
+generated-from-commit: 5d3c207
 generated-from-branch: main
 generated-date: 2026-06-23
 covers-paths:
   - "main.tex"
   - "tools/**"
-last-verified-commit: 256e0da
+last-verified-commit: cd2dc34
 ---
 
 # Revisione e verifica del documento
