@@ -5,6 +5,12 @@
 ---
 
 
+## 2026-12-29 - Allineamento al template 67de5f7
+
+Il template ha tolto i valori dei design system dai file che distribuisce. Allineati my-cv, da `6918c66`, e fiscal-toolkit, da `524d5a8`: zero conflitti e seconda misura senza differenze in entrambi. Tolte anche le due copie dello stile privato in `.claude/templates/craft-apps/stili/`, che il template non porta più e che l'allineamento classifica come locali: nessun file le usava. Confrontati i colori del magazzino di macchina con i file pubblicabili dei due progetti: resta soltanto `main.tex`, che è la sorgente della palette. In fiscal-toolkit 141 prove su 141 su una copia dell'albero allineato.
+
+**Template:** nessuna
+
 ## 2026-12-29 - Repository ricreati, gate dei pacchetti chiuso
 
 my-cv e fiscal-toolkit sono stati cancellati e ricreati su GitHub dal proprietario con lo stesso nome, dopo la riscrittura della storia: riscriverla non bastava, perché GitHub continuava a servire i commit vecchi per SHA. Verificato chiedendo a GitHub ogni commit riscritto: 157 di my-cv e 84 di fiscal-toolkit, nessuno più raggiungibile. Le citazioni dei commit di fiscal-toolkit in questo work-log sono state aggiornate alla storia nuova.

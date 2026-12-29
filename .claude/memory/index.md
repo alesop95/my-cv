@@ -6,7 +6,7 @@
 
 ```
 Branch attivo:         main
-Commit di riferimento: e709daf ("Memoria: ancore delle schede e citazioni dei commit rimappate")
+Commit di riferimento: 8010a19 ("Gate dei pacchetti chiuso, micro-passi, schede e link aggiornati")
 Data snapshot:         2026-12-29
 ```
 

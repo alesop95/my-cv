@@ -1,6 +1,6 @@
 {
-    "template_commit": "6918c6666d1ab66b883df85f64b6e9bf6f069219",
-    "template_albero_claude": "431321086b21993236ae3328e373753e70168d11",
+    "template_commit": "67de5f7c099f786933126f2f381e14911a654f38",
+    "template_albero_claude": "c2a23d1cf3fd353ac993bcc910a15706ddd732ba",
     "data_commit_template": "2026-12-29",
     "allineato_il": "2026-12-29",
     "strumento": "allinea-dal-template.py"
