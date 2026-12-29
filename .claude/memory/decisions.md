@@ -331,3 +331,11 @@ Conseguenza: ogni domanda rivolta all'utente e rimasta senza risposta va ripresa
 - Contesto: quando il proprietario esegue comandi mentre l'agente guida, più passi consegnati insieme si eseguono anche quando l'esito del primo dovrebbe cambiare i successivi.
 - Decisione: durante una sequenza operativa si consegna un micro-passo per volta con l'output atteso; ogni passo porta quanto basta a deciderlo, e se è una scelta porta le alternative con il rischio di ciascuna e una raccomandazione; il dettaglio va nei documenti versionati nello stesso giro.
 - Conseguenze: fuori dalle sequenze operative vale `interaction-style.md`. Nessun file da installare.
+
+## ADR-026 - Le tecnologie per nome nel CV, con una sezione dedicata nella sola variante ATS
+
+- Data: 2026-12-29
+- Stato: accettata dal proprietario, che ha chiesto di procedere in autonomia; i testi sono proposti dall'agente e li rilegge lui prima del commit
+- Contesto: il CV descriveva le aree di lavoro senza nominare gli strumenti. Python, PowerShell, Proxmox, Microsoft 365, Docker e GDPR non comparivano in nessuna delle sei versioni, mentre i sistemi di selezione le cercano per nome. La versione a due colonne è su una pagina piena; la variante ATS aveva mezza pagina libera.
+- Decisione: nella versione a due colonne i nomi sostituiscono parole generiche, a parità di righe. Nella variante ATS entra la sezione «Competenze tecniche», otto voci, dietro `\CVats`. Entra soltanto ciò che ha una prova nelle pagine pubbliche di `projects` o nella mappa delle competenze: Veeam Agent, TrueNAS e ZFS sono dichiarati come progetti personali, la NIS2 come studio e mappatura sui controlli ISO/IEC 27001. Restano fuori Intune, ITIL, AWS, Azure, valutazione del rischio e certificazioni, che non hanno una prova.
+- Conseguenze: una tecnologia nuova si aggiunge prima alla pagina del progetto e poi al CV. La sezione «Skills» delle competenze trasversali resta com'era. Le due varianti non hanno più lo stesso contenuto: una modifica alle tecnologie si guarda in entrambe.

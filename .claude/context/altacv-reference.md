@@ -119,6 +119,10 @@ Le icone associate a `\cvLocationMarker` e `\cvDateMarker` dentro `\cvevent` son
 
 Una traduzione completa del documento richiede tre passaggi distinti: tradurre manualmente tutto il contenuto (titoli, descrizioni, esperienza), ridefinire le etichette automatiche della classe come sopra, e caricare `babel` con l'opzione `italian`. Questo è rilevante per la Fase 5 della roadmap (multilingua): se si introduce un layer di contenuto parametrizzato per lingua, le etichette di classe vanno parametrizzate allo stesso modo del contenuto, non lasciate fisse in inglese.
 
+## Sillabazione: gli schemi della lingua senza babel
+
+Dal 2026-12-29 `main.tex` sceglie gli schemi di sillabazione secondo `\CVlanguage`, con `\language=\csname l@italian\endcsname` o `l@spanish` dentro `\AtBeginDocument`. Prima valevano per tutte le lingue quelli inglesi. Gli schemi vengono da `hyphen-italian` e `hyphen-spanish`; babel non serve, e quello spagnolo ridefinisce anche scorciatoie e nomi di sezione. Se il pacchetto manca la compilazione si ferma con «Missing number». Le parole che non si spezzano, cioè i nomi di prodotto, stanno in `\hyphenation` subito dopo la scelta della lingua, perché le eccezioni valgono per la lingua attiva in quel punto.
+
 ## Layer testuale del PDF: icone senza testo spurio, campi con etichetta vera
 
 Le etichette rinominabili della sezione precedente risolvono solo metà del problema. L'altra metà è che ogni icona FontAwesome, quando il PDF viene copiato o dato in pasto a un parser, contribuisce comunque un carattere al testo estratto: un glifo del font senza mappatura Unicode sensata. Verificato concretamente il 2026-07-15 estraendo il testo del PDF, dove al posto delle icone della sezione "Di cosa sono fiero" comparivano `Z`, `\'B9` e `\DH`.

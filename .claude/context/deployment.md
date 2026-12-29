@@ -6,7 +6,7 @@ covers-paths:
   - "main.tex"
   - "scripts/**"
   - "tex-packages.txt"
-last-verified-commit: cd2dc34
+last-verified-commit: bbffda7
 ---
 
 # Build e distribuzione
@@ -33,15 +33,17 @@ Dal 2026-12-02 i quattro script di build, prima di compilare, cercano in `main.t
 
 Dal 2026-12-29 i sei PDF arrivano in radice solo quando tutte le varianti sono state compilate: se una lingua fallisce, in radice restano tutti quelli di prima. I derivati di compilazione non finiscono in radice: dal 2026-09-04 gli script passano a pdflatex un `-output-directory` che punta a `build/`, quindi i tredici file ausiliari delle tre lingue stanno là dentro, e i tre PDF vengono copiati in radice a compilazione finita. Un errore di compilazione si legge di conseguenza in `build/cv-sopranzi-alessio-<lingua>.log` e non in radice.
 
+Da Git Bash su Windows `scripts/build.sh` cerca TinyTeX in `~/.TinyTeX` e nel PATH, non in `%APPDATA%`: prima di lanciarlo si esegue `export PATH="$(cygpath "$APPDATA/TinyTeX/bin/windows"):$PATH"`. Provato il 2026-12-29, sei PDF in 28 secondi.
+
 ## Pulire i file ausiliari
 
 ```
 powershell -ExecutionPolicy Bypass -File scripts\build.ps1 -Clean
 ```
 
-Rimuove dalla radice i tre PDF stabili. Non esiste più un flag `-CleanAll` separato (rimosso insieme al vecchio flusso a lingua singola basato su latexmk).
+Rimuove dalla radice i sei PDF stabili, ATS comprese. Non esiste più un flag `-CleanAll` separato (rimosso insieme al vecchio flusso a lingua singola basato su latexmk).
 
-Avvertenza verificata il 2026-09-08, e non ancora corretta nel codice: dal riordino della radice del 2026-09-04 questo flag non rimuove più gli ausiliari, perché entrambi gli script spazzano la sola cartella di `main.tex` mentre `.aux`, `.log`, `.out` e `.synctex.gz` vivono ormai in `build/`. Il nome del flag e il suo messaggio finale, che continua ad annunciare la rimozione degli ausiliari, promettono quindi più di quanto facciano. Per svuotare davvero i derivati si cancella `build/`, che essendo ignorata da git non porta con sé nulla di versionato.
+Dal 2026-09-22 il flag toglie anche gli ausiliari in `build/`, compreso `pdfa.xmpi`; fra il 2026-09-04 e quella data spazzava la sola radice.
 
 ## Istantanee datate multilingua (archivio storico, separato)
 

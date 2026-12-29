@@ -7,7 +7,7 @@ covers-paths:
   - "tools/extract-cv-links.py"
   - "scripts/check-links.ps1"
   - "scripts/check-links.sh"
-last-verified-commit: cd2dc34
+last-verified-commit: bbffda7
 ---
 
 # Dipendenze esterne e flussi di sincronizzazione
@@ -135,4 +135,4 @@ Rimandata esplicitamente il 2026-07-06 come "non un'esigenza attiva", ora l'uten
 
 **Raccomandazione pragmatica di breve periodo (quella indicata come sufficiente se non c'è una candidatura attiva tramite portale con parsing automatico)**: restare su altaCV, ma (1) verificare che la colonna sinistra (principale) contenga tutte le informazioni critiche per il matching in ordine cronologico lineare - già vero oggi: Esperienza lavorativa, Progetti, Corsi ed eventi sono tutti in colonna sinistra; Istruzione è però in colonna destra, di norma un dato rilevante per l'ATS, da valutare se spostare; (2) verificare col copia-incolla che il testo estratto segua un ordine leggibile, non caotico; (3) rivedere il linguaggio delle descrizioni verso terminologia standardizzata riconosciuta nel settore invece di formulazioni narrative.
 
-**Non ancora deciso**: quale livello di intervento l'utente vuole ora - la sola verifica pragmatica (bassa complessità, non tocca la struttura) o l'investimento nella pipeline multi-output (alta complessità, richiede una fonte di contenuto separata da LaTeX). Da concordare esplicitamente prima di agire, come per ogni altra decisione strutturale di questa sessione.
+**Deciso il 2026-12-03 (ADR-020)**: variante a colonna singola dallo stesso `main.tex`, con `\CVats` a 1, che dal 2026-12-29 elenca anche le tecnologie per nome (ADR-026). La fonte separata da LaTeX non serve. Il resto della sezione è la storia della scelta.

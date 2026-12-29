@@ -5,7 +5,7 @@ generated-date: 2026-06-23
 covers-paths:
   - "main.tex"
   - "tools/**"
-last-verified-commit: cd2dc34
+last-verified-commit: bbffda7
 ---
 
 # Revisione e verifica del documento
@@ -34,6 +34,7 @@ Prima di inviare il PDF a un recruiter o di pubblicarlo:
 - Verificare che i dati di contatto siano presenti e corretti.
 - Verificare che non ci siano overfull hbox visibili (righe che escono dal margine).
 - Verificare che la spaziatura tra sezioni sia uniforme.
+- Per le varianti ATS, due pagine e nessun titolo di sezione solo in fondo alla prima.
 - Verificare che il documento stia ancora su una pagina sola in tutte e tre le lingue, non solo in inglese: è il formato raggiunto con i commit `07921cc`, `aef38eb` e `aa8284d`, e lo spagnolo, naturalmente più lungo, è la lingua che sconfina per prima.
 
 ## Controlli documentali prima di un commit
@@ -65,4 +66,4 @@ Dal 2026-12-03 l'hook di apertura esegue un quinto controllo, `python tools/chec
 
 Dal 2026-12-03 c'è anche un sesto controllo, `python tools/check-crescita-progetti.py` (ADR-019, voce 35): confronta la data del censimento privato in `_notes/` con i commit successivi dei repository di primo livello di E: e X:, esclusi quelli di allineamento del template, e avvisa quando un repository supera 30 commit, quando compare un progetto nuovo o quando il censimento supera 45 giorni. Dei progetti di X: stampa solo i numeri. Gira in circa due secondi e mezzo, misurati il 2026-12-03, ed esce 0 senza censimento, che su un'altra macchina può mancare.
 
-Una nota che vale come avvertenza operativa: gli strumenti di normalizzazione tipografica sotto `tools/` riscrivono i file su cui passano, e almeno una volta hanno convertito le fini riga di `main.tex` da LF a CRLF, gonfiando il suo diff da 41 righe reali a 1462. Dopo una passata di normalizzazione conviene controllare con `git diff --stat HEAD` che il numero di righe cambiate sia plausibile, e confrontarlo con `git diff --stat --ignore-cr-at-eol HEAD`: se i due numeri divergono, il file ha cambiato fine riga e va riportato a LF prima del commit.
+Gli strumenti conservano il fine riga dal 2026-12-29, provati su file LF e CRLF. Resta utile il controllo nato quando non lo facevano: gli strumenti di normalizzazione tipografica sotto `tools/` riscrivono i file su cui passano, e almeno una volta hanno convertito le fini riga di `main.tex` da LF a CRLF, gonfiando il suo diff da 41 righe reali a 1462. Dopo una passata di normalizzazione conviene controllare con `git diff --stat HEAD` che il numero di righe cambiate sia plausibile, e confrontarlo con `git diff --stat --ignore-cr-at-eol HEAD`: se i due numeri divergono, il file ha cambiato fine riga e va riportato a LF prima del commit.

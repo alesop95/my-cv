@@ -4,6 +4,38 @@
 
 ---
 
+## 2026-12-29 - Pagina del corso frontend nel sito projects, competenze rigenerate
+
+Scritta nel repository `projects` la pagina `frontend-evolution-drum-machine` nelle tre lingue, dai testi in `data/personal_overrides/` e dalla voce in `data/personal_meta.json`, con due competenze in `data/competenze.json`: sviluppo full-stack e test, CI/CD e rilascio. Rigenerate le pagine di `skills`: quindici file, `genera_competenze.py --check` allineato. I due siti si costruiscono con `mkdocs build --strict` senza errori. I numeri sono ricontati nel repository del corso e nel registro della sua ultima esecuzione su GitHub: 27 moduli, 26 laboratori, sette lavori riusciti.
+
+Aggiunta, su indicazione del proprietario, l'origine del progetto: il corso Advanced Coding Tools and Methodologies del Politecnico di Milano, anno accademico 2018/19, lo stesso di `gesture_glove_harmonizer`, prima degli assistenti AI per il codice. Il nome viene dal documento originale del corso. L'affermazione vale per la prima drum machine e per il guanto, che ha commit pubblici del 2019; le tappe con React 18 e Next.js 14 usano versioni successive, e la pagina lo dice.
+
+Tolto da entrambi i siti, per decisione del proprietario, un progetto personale di backup diventato privato: pagina, righe degli indici, competenze, testo di apertura della competenza sui backup e voce `robocopy` fra gli strumenti, che non aveva altre prove. Il generatore salta da sé i privati non dichiarati. Il CV non lo citava.
+
+**File:** nei repository `projects` e `skills`, non committati; qui solo questa voce.
+
+**Template:** nessuna
+
+## 2026-12-29 - CV: tecnologie per nome, sillabazione corretta, ambiente LaTeX sulla postazione di casa
+
+TinyTeX installato con `scripts/setup-tex.ps1`. La prima installazione da zero ha mostrato che il manifesto era incompleto: mancava `changepage`, richiesto da `altacv.cls`, presente sulle altre postazioni per storia e non per manifesto. Aggiunto. La versione italiana a due colonne ricompilata senza modifiche aveva le stesse 751 parole, nello stesso ordine, di quella pubblicata.
+
+In `main.tex`, nelle tre lingue: Proxmox, Microsoft 365, Python, TypeScript, PowerShell, Docker e GDPR nell'esperienza attuale; il corso sull'evoluzione del frontend fra le web app; nella variante ATS la sezione «Competenze tecniche» (ADR-026). Per restare su una pagina sono state tolte ripetizioni e parole di riempimento, nessuna voce.
+
+Corretto un difetto già pubblicato: italiano e spagnolo andavano a capo con le regole inglesi, per esempio «ammin-istrazione», perché la lingua non era mai stata impostata. Ora si caricano gli schemi di `hyphen-italian` e `hyphen-spanish`, e i nomi di prodotto non si spezzano. Corretti anche due punti dello spagnolo, un «Odoo ERP development» rimasto in inglese e «socio del ERP», e nella variante ATS i titoli di sezione, che chiedono ora lo spazio per la prima voce invece di restare soli in fondo alla pagina.
+
+Misure sulle sei versioni finali: una pagina le tre a due colonne, due pagine le tre ATS, zero overfull nei sei registri; prima lo spagnolo ne aveva uno per variante. Guardate a video: le tre a due colonne e le ATS in italiano, inglese e spagnolo. `build.ps1`, che la voce precedente dava come non provato, e `build.sh` hanno compilato entrambi le sei versioni.
+
+Chiuso il difetto noto sul fine riga degli strumenti tipografici: provati `fix-accents.py`, `fix-missing-accents.py` e `fix-dashes.py` su quattro file, due LF e due CRLF, il fine riga resta quello di partenza.
+
+Non fatto: la revisione dello spagnolo da parte di un madrelingua; «Ongoing studies», che aspetta la voce 18 della roadmap.
+
+Rilette sei schede e tolte tre affermazioni superate: `-Clean` che non puliva `build/`, la variante ATS «non ancora decisa», il fine riga alterato dagli strumenti. Non rilette per intero `altacv-reference.md` e `roadmap.md`; `architecture.md` non è misurabile su questa postazione.
+
+**File:** `main.tex`, i sei PDF, `tex-packages.txt`, `.claude/memory/`, `.claude/context/`.
+
+**Template:** L-037
+
 ## 2026-12-29 - Revisione retroattiva del codice proprio, grafo di architettura ripristinato
 
 Il difetto principale era già uscito in pubblico. Gli strumenti cercavano i progetti in `E:`; su questa postazione stanno in un'altra cartella, e l'aggancio di apertura, che ripara il grafo da solo, ha riscritto `architecture.md` con i conteggi a zero, pubblicati con `eb2f8d4`. Ripristinata la regione generata dall'ultima misura buona, quella del 2026-12-23 in `ef46272`: non è una misura di oggi, perché qui manca l'unità di lavoro. Ora i progetti fratelli si cercano accanto a questo repository, e se una fonte manca i due generatori non scrivono e dichiarano di non aver misurato.

@@ -39,6 +39,15 @@
   #3\fi\fi
 }
 
+% Sillabazione della lingua del CV (2026-12-29): senza, italiano e spagnolo andavano a capo con le
+% regole inglesi («ammin-istrazione»). Bastano gli schemi di hyphen-italian e hyphen-spanish: babel
+% porterebbe anche scorciatoie e ridefinizioni che qui non servono. «Missing number» su queste righe
+% vuol dire che manca il pacchetto degli schemi: rilanciare scripts/setup-tex.
+\AtBeginDocument{%
+  \cvtext{\language=\csname l@italian\endcsname}{\language=\csname l@spanish\endcsname}{}%
+  \cvtext{\lefthyphenmin=2 \righthyphenmin=2 }{\lefthyphenmin=2 \righthyphenmin=2 }{}%
+  \hyphenation{REST TypeScript JavaScript PowerShell Microsoft TrueNAS Docker Playwright}}
+
 % Slug spagnolo di ogni topic page del blog, indicizzato dallo slug italiano. Dal 2026-12-09 il
 % blog ha le pagine dei temi anche in spagnolo, sotto /es/temas/<slug>, con slug propri (ADR-022
 % del blog, tabella in src/config/topics.ts, di cui questa è la copia). Un tag senza riga qui
@@ -356,6 +365,9 @@
   \def\switchcolumn{\par}
   \let\cvatsevent\cvevent
   \renewcommand\cvevent{\cvatsneedspace{5\baselineskip}\cvatsevent}
+  % Anche un titolo di sezione vuole sotto di sé la prima voce, non il fondo della pagina.
+  \let\cvatssection\cvsection
+  \renewcommand\cvsection{\cvatsneedspace{10\baselineskip}\cvatssection}
 \fi
 \begin{paracol}{2}
 
@@ -381,11 +393,11 @@
 % Link aggiornati con il prefisso /technical/ il 2026-07-14: skills-repo ha spostato le
 % Capability tecniche sotto docs/technical/ per lasciare spazio a una sezione /soft/ dedicata
 % (vedi Soft skills più in basso), URL vecchi senza /technical/ non esistono più.
-\textbf{\href{https://alesop95.github.io/skills/technical/management/project-planning-scheduling/}{\cvtext{Pianificazione dei progetti e documentazione tecnica}{Planificación de proyectos y documentación técnica}{Project planning and technical documentation}}}: \cvtext{documentazione tecnica e procedure operative, pianificazione e controllo progetti, amministrazione IT e fatturazione.}{documentación técnica y procedimientos operativos, planificación y control de proyectos, administración de TI y facturación.}{technical documentation and operating procedures, project scheduling and control, IT administration and billing.}
-\textbf{\href{https://alesop95.github.io/skills/technical/infrastructure/infrastructure-virtualization/}{\cvtext{Infrastruttura, cloud e networking}{Infraestructura, cloud y redes}{Infrastructure, cloud and networking}}}: \cvtext{virtualizzazione, piattaforme cloud, reti e sicurezza, backup e disaster recovery, amministrazione di sistema e helpdesk.}{virtualización, plataformas cloud, redes y seguridad, backup y recuperación, administración de sistemas y soporte técnico.}{virtualization, cloud platforms, networking and security, backup and disaster recovery, system administration and helpdesk.}
-\textbf{\href{https://alesop95.github.io/skills/technical/management/leadership-management/}{\cvtext{Leadership IT e gestione dei fornitori}{Liderazgo de TI y gestión de proveedores}{IT leadership and vendor management}}}: \cvtext{referente tecnico del team, fornitori IT e partner del gestionale.}{referente técnico del equipo, proveedores de TI y socio del ERP.}{technical lead for the team, IT vendors and ERP partner.}
-\textbf{\href{https://alesop95.github.io/skills/technical/software-engineering/fullstack-development-devops/}{\cvtext{Sviluppo full-stack, DevOps e AI generativa}{Desarrollo full-stack, DevOps e IA generativa}{Full-stack development, DevOps and generative AI}}}: \cvtext{piattaforme SaaS, LLM e progetti AI su misura, ERP e applicazioni aziendali, progetti sperimentali.}{plataformas SaaS, LLMs y proyectos de IA a medida, ERP y aplicaciones empresariales, proyectos experimentales.}{SaaS platforms, LLMs and custom AI projects, ERP and business applications, experimental projects.}
-\textbf{\href{https://alesop95.github.io/skills/technical/security/cybersecurity-it-governance/}{\cvtext{Cybersecurity, governance IT e protezione dei dati}{Ciberseguridad, gobierno de TI y protección de datos}{Cybersecurity, IT governance and data protection}}}: \cvtext{conduco la certificazione ISO/IEC 27001 (in corso), protezione dati (DPIA, integrità documenti).}{dirijo la certificación ISO/IEC 27001 (en curso), protección de datos (EIPD, integridad documental).}{leading ISO/IEC 27001 certification (in progress), data protection (DPIA, document integrity).}
+\textbf{\href{https://alesop95.github.io/skills/technical/management/project-planning-scheduling/}{\cvtext{Pianificazione dei progetti e documentazione tecnica}{Planificación de proyectos y documentación técnica}{Project planning and technical documentation}}}: \cvtext{procedure operative, pianificazione e controllo progetti, amministrazione IT e fatturazione.}{procedimientos operativos, planificación y control de proyectos, administración de TI y facturación.}{operating procedures, project scheduling and control, IT administration and billing.}
+\textbf{\href{https://alesop95.github.io/skills/technical/infrastructure/infrastructure-virtualization/}{\cvtext{Infrastruttura, cloud e networking}{Infraestructura, cloud y redes}{Infrastructure, cloud and networking}}}: \cvtext{virtualizzazione (Proxmox), piattaforme cloud, reti e sicurezza, backup e disaster recovery, Microsoft 365, amministrazione di sistema e helpdesk.}{virtualización (Proxmox), plataformas cloud, redes y seguridad, backup y recuperación, Microsoft 365, administración de sistemas y soporte técnico.}{virtualization (Proxmox), cloud platforms, networking and security, backup and disaster recovery, Microsoft 365, system administration and helpdesk.}
+\textbf{\href{https://alesop95.github.io/skills/technical/management/leadership-management/}{\cvtext{Leadership IT e gestione dei fornitori}{Liderazgo de TI y gestión de proveedores}{IT leadership and vendor management}}}: \cvtext{referente tecnico del team, fornitori IT e partner del gestionale.}{referente técnico del equipo, proveedores de TI y partner del ERP.}{technical lead for the team, IT vendors and ERP partner.}
+\textbf{\href{https://alesop95.github.io/skills/technical/software-engineering/fullstack-development-devops/}{\cvtext{Sviluppo full-stack, DevOps e AI generativa}{Desarrollo full-stack, DevOps e IA generativa}{Full-stack development, DevOps and generative AI}}}: \cvtext{piattaforme SaaS, LLM e progetti AI su misura, ERP e applicazioni aziendali (Python, TypeScript, PowerShell, Docker).}{plataformas SaaS, LLMs y proyectos de IA a medida, ERP y aplicaciones empresariales (Python, TypeScript, PowerShell, Docker).}{SaaS platforms, LLMs and custom AI projects, ERP and business applications (Python, TypeScript, PowerShell, Docker).}
+\textbf{\href{https://alesop95.github.io/skills/technical/security/cybersecurity-it-governance/}{\cvtext{Cybersecurity, governance IT e protezione dei dati}{Ciberseguridad, gobierno de TI y protección de datos}{Cybersecurity, IT governance and data protection}}}: \cvtext{conduco la certificazione ISO/IEC 27001 (in corso), protezione dati (GDPR, DPIA, integrità documenti).}{dirijo la certificación ISO/IEC 27001 (en curso), protección de datos (RGPD, EIPD, integridad documental).}{leading ISO/IEC 27001 certification (in progress), data protection (GDPR, DPIA, document integrity).}
 \ \cvtext{Dettagli completi}{Detalles completos}{Full details} \href{https://alesop95.github.io/skills/}{\faFolderOpen}
 \par
 }
@@ -405,8 +417,8 @@
     \footnotesize
 % Da itemize (2 bullet) a paragrafo discorsivo il 2026-07-14, stesso trattamento di Intrawelt.
 \noindent
-\cvtext{Definizione nuovi prodotti (mercato, competitor, roadmap); sviluppo di esperienze di gioco innovative (UX, approccio pedagogico), monitorate via PLM.}{Definición de nuevos productos (mercado, competencia, roadmap); desarrollo de experiencias de juego innovadoras (UX, enfoque pedagógico), con seguimiento PLM.}{Definition of new products (market, competitors, roadmap); development of innovative gaming experiences (UX, pedagogical approach), monitored via PLM.}
-\cvtext{Gestione fornitori esteri e collaborazione trasversale (Operations, Marketing, Vendite); report a stakeholder/CEO, analisi costi.}{Gestión de proveedores extranjeros, colaboración transversal (Operaciones, Marketing, Ventas); informes a stakeholders, análisis de costes.}{Foreign supplier management and cross-functional collaboration (Operations, Marketing, Sales); stakeholder/CEO reporting, cost analysis.}
+\cvtext{Definizione nuovi prodotti (mercato, competitor, roadmap); sviluppo di esperienze di gioco innovative (UX, approccio pedagogico), monitorate via PLM.}{Definición de productos (mercado, competencia, roadmap); desarrollo de experiencias de juego innovadoras (UX, enfoque pedagógico), seguimiento PLM.}{Definition of new products (market, competitors, roadmap); innovative gaming experiences (UX, pedagogical approach), monitored via PLM.}
+\cvtext{Gestione fornitori esteri e collaborazione trasversale (Operations, Marketing, Vendite); report a stakeholder/CEO, analisi costi.}{Gestión de proveedores extranjeros, colaboración transversal (Operaciones, Marketing, Ventas); informes a stakeholders, costes.}{Foreign supplier management and cross-functional collaboration (Operations, Marketing, Sales); stakeholder/CEO reporting, cost analysis.}
 \par
 }
 
@@ -426,7 +438,7 @@
     \footnotesize
 % Da itemize (2 bullet) a paragrafo discorsivo il 2026-07-14, stesso trattamento di Intrawelt.
 \noindent
-\cvtext{Progettazione e sviluppo diffusori per clienti internazionali (intero ciclo di sviluppo), traducendo requisiti tecnici in opzioni progettuali.}{Diseño y desarrollo de altavoces para clientes internacionales (ciclo completo de desarrollo), traduciendo requisitos técnicos en opciones de diseño.}{Engineering and development of loudspeakers for international clients (full development cycle), translating technical requirements into design options.}
+\cvtext{Progettazione e sviluppo diffusori per clienti internazionali (intero ciclo di sviluppo), traducendo requisiti tecnici in opzioni progettuali.}{Diseño y desarrollo de altavoces para clientes internacionales (ciclo completo de desarrollo), traduciendo requisitos técnicos en opciones de diseño.}{Loudspeaker engineering for international clients (full development cycle), translating technical requirements into design options.}
 \cvtext{Messa a punto elettrica/acustica (automotive, nautico, PA), valutazione qualità sistemi complessi, gestione flussi con team di produzione esteri.}{Ajuste eléctrico/acústico (automoción, náutico, PA), evaluación de calidad de sistemas complejos, gestión de equipos de producción extranjeros.}{Electrical/acoustic tuning (automotive, marine, PA), quality assessment of complex systems, project workflow management with overseas production teams.}
 \par
 }
@@ -453,14 +465,34 @@
 {
     \scriptsize
 \begin{itemize}
-\item \textbf{\cvtext{Addetto produzione eventi}{Personal de producción de eventos}{Event production staff}}, \href{https://www.labilia.it/}{Labilia} \itemdate{(08/2018 -- 10/2019)}: \cvtext{logistica eventi, allestimento, gestione imprevisti.}{logística de eventos, montaje, gestión de imprevistos.}{event logistics, setup, troubleshooting.}
-\item \textbf{\cvtext{Barista, Cameriere}{Camarero de barra y mesa}{Bar attendant, Waiter}}, \href{https://tinyurl.com/cerolini}{Caffè del teatro Cerolini} \itemdate{(06/2013 -- 08/2017)}: \cvtext{servizio bar e sala, gelato artigianale.}{servicio de barra y mesa, helado artesanal.}{bar and table service, artisan ice cream.}
+\item \textbf{\cvtext{Addetto produzione eventi}{Personal de producción de eventos}{Event production staff}}, \href{https://www.labilia.it/}{Labilia} \itemdate{(08/2018 -- 10/2019)}: \cvtext{logistica eventi, allestimento, gestione imprevisti.}{logística, montaje, imprevistos.}{event logistics, setup, troubleshooting.}
+\item \textbf{\cvtext{Barista, Cameriere}{Camarero de barra y mesa}{Bar attendant, Waiter}}, \href{https://tinyurl.com/cerolini}{Caffè del teatro Cerolini} \itemdate{(06/2013 -- 08/2017)}: \cvtext{servizio bar e sala, gelato artigianale.}{barra y mesa, helado artesanal.}{bar and table service, ice cream.}
 \end{itemize}
 }
 
 \end{cveventblock}
 
     
+% Competenze tecniche, solo nella variante ATS (2026-12-29, ADR-026): i sistemi di selezione
+% cercano i nomi delle tecnologie, che la versione a due colonne non ha posto di elencare. Ogni voce
+% ha una prova nelle pagine pubbliche di projects o di skills. Fuori ciò che non ne ha: Intune, ITIL,
+% AWS, Azure e certificazioni. La NIS2 è dichiarata come studio, che è quanto risulta.
+\ifnum\CVats=1
+\cvsection{\cvtext{Competenze tecniche}{Competencias técnicas}{Technical skills}}
+{\footnotesize
+\begin{itemize}
+\item \textbf{\cvtext{Sistemi e virtualizzazione}{Sistemas y virtualización}{Systems and virtualization}}: \cvtext{Proxmox VE, migrazione da VMware vSphere, Windows Server, Linux (Ubuntu, Debian), Docker, Nginx, Caddy, Oracle Cloud.}{Proxmox VE, migración desde VMware vSphere, Windows Server, Linux (Ubuntu, Debian), Docker, Nginx, Caddy, Oracle Cloud.}{Proxmox VE, migration from VMware vSphere, Windows Server, Linux (Ubuntu, Debian), Docker, Nginx, Caddy, Oracle Cloud.}
+\item \textbf{\cvtext{Reti e sicurezza}{Redes y seguridad}{Networking and security}}: \cvtext{VLAN, firewall, VPN IPsec, Wi-Fi, EDR, RMM, gestione delle vulnerabilità e degli incidenti, hardening, raccolta dei log, monitoraggio.}{VLAN, firewall, VPN IPsec, Wi-Fi, EDR, RMM, gestión de vulnerabilidades e incidentes, hardening, recopilación de registros, monitorización.}{VLANs, firewall, IPsec VPN, Wi-Fi, EDR, RMM, vulnerability and incident management, hardening, log collection, monitoring.}
+\item \textbf{\cvtext{Microsoft 365}{Microsoft 365}{Microsoft 365}}: \cvtext{Entra ID, Exchange Online, Microsoft Graph, SPF, DKIM, DMARC, automazione in PowerShell.}{Entra ID, Exchange Online, Microsoft Graph, SPF, DKIM, DMARC, automatización en PowerShell.}{Entra ID, Exchange Online, Microsoft Graph, SPF, DKIM, DMARC, PowerShell automation.}
+\item \textbf{\cvtext{Backup e continuità operativa}{Backup y continuidad}{Backup and continuity}}: \cvtext{backup e disaster recovery con ripristini provati; TrueNAS, ZFS e Veeam Agent in progetti personali.}{backup y recuperación ante desastres con restauraciones probadas; TrueNAS, ZFS y Veeam Agent en proyectos personales.}{backup and disaster recovery with tested restores; TrueNAS, ZFS and Veeam Agent in personal projects.}
+\item \textbf{\cvtext{Governance e conformità}{Gobierno y cumplimiento}{Governance and compliance}}: \cvtext{ISO/IEC 27001 (certificazione in corso), GDPR, DPIA, violazioni di dati personali, questionari di sicurezza dei clienti; studio della NIS2 e mappatura sui controlli ISO/IEC 27001.}{ISO/IEC 27001 (certificación en curso), RGPD, EIPD, violaciones de datos personales, cuestionarios de seguridad de clientes; estudio de la NIS2 y correspondencia con los controles ISO/IEC 27001.}{ISO/IEC 27001 (certification in progress), GDPR, DPIA, personal data breaches, customer security questionnaires; study of NIS2 and mapping onto ISO/IEC 27001 controls.}
+\item \textbf{\cvtext{Sviluppo e DevOps}{Desarrollo y DevOps}{Development and DevOps}}: \cvtext{Python, TypeScript, JavaScript, C\#, SQL, React, Next.js, Node.js, FastAPI, PostgreSQL, MariaDB, API REST, Git, GitHub Actions (CI/CD), pytest, Playwright.}{Python, TypeScript, JavaScript, C\#, SQL, React, Next.js, Node.js, FastAPI, PostgreSQL, MariaDB, API REST, Git, GitHub Actions (CI/CD), pytest, Playwright.}{Python, TypeScript, JavaScript, C\#, SQL, React, Next.js, Node.js, FastAPI, PostgreSQL, MariaDB, REST APIs, Git, GitHub Actions (CI/CD), pytest, Playwright.}
+\item \textbf{\cvtext{Intelligenza artificiale}{Inteligencia artificial}{Artificial intelligence}}: \cvtext{LLM, RAG, Ollama, Qdrant, n8n, server MCP, agenti AI (Claude Code, Codex).}{LLM, RAG, Ollama, Qdrant, n8n, servidores MCP, agentes de IA (Claude Code, Codex).}{LLMs, RAG, Ollama, Qdrant, n8n, MCP servers, AI agents (Claude Code, Codex).}
+\item \textbf{\cvtext{ERP, dati e gestione}{ERP, datos y gestión}{ERP, data and management}}: \cvtext{Odoo (integrazioni e sviluppo), DuckDB, gestione dei fornitori, degli asset e delle licenze, OpenProject.}{Odoo (integraciones y desarrollo), DuckDB, gestión de proveedores, activos y licencias, OpenProject.}{Odoo (integrations and development), DuckDB, vendor, asset and licence management, OpenProject.}
+\end{itemize}
+}
+\fi
+
 \cvsection{\cvtext{Progetti principali}{Proyectos principales}{Main projects}}
 
 
@@ -475,7 +507,7 @@
     % Due voci aggiunte il 2026-12-02 dal censimento dei progetti aziendali: AI applicata e
     % sicurezza/conformità erano assenti dal CV. Descrizioni anonime, come nel navigatore projects.
     \item \small \textbf{\cvtext{AI e integrazioni}{IA e integraciones}{AI \& integrations}}: \footnotesize \cvtext{QA traduzioni con LLM locale dove un banco di prova lo ammette, altrove API autorizzata (Entra ID); contributo al backend REST.}{QA de traducciones con LLM local si un banco de pruebas lo admite, si no API autorizada (Entra ID); backend REST.}{LLM translation QA: local model where a test bench admits it, else an approved API (Entra ID); REST backend work.}
-    \item \small \textbf{\cvtext{Sicurezza e conformità}{Seguridad y cumplimiento}{Security \& compliance}}: \footnotesize \cvtext{rete come codice e registro ISO/IEC 27001 a prova datata; log degli amministratori; monitoraggio M365 e avvisi RMM.}{red como código y registro ISO/IEC 27001 con prueba fechada; registros de administradores; monitorización M365 y alertas RMM.}{network as code and an evidence-dated ISO/IEC 27001 register; admin access logs; M365 and RMM alert monitoring.}
+    \item \small \textbf{\cvtext{Sicurezza e conformità}{Seguridad y cumplimiento}{Security \& compliance}}: \footnotesize \cvtext{rete come codice e registro ISO/IEC 27001 a prova datata; log degli amministratori; monitoraggio M365 e avvisi RMM.}{red como código, registro ISO/IEC 27001 con pruebas fechadas; registros de administradores; monitorización M365 y alertas RMM.}{network as code and an evidence-dated ISO/IEC 27001 register; admin access logs; M365 and RMM alert monitoring.}
 
 \end{itemize}
 
@@ -483,14 +515,14 @@
 
 \cvevent{\normalsize \textbf{\cvtext{Progetti/applicazioni personali}{Proyectos/aplicaciones personales}{Private projects/applications}}\ \footnotesize - \cvtext{Dettagli}{Detalles}{Details} \href{https://alesop95.github.io/projects/personal/}{\faFolderOpen}}{}{07/2025 - \cvtext{in corso}{en curso}{ongoing}}{}
 \begin{itemize}
-    \item \small \textbf{\textsc{\cvtext{Infrastruttura e self-hosting}{Infraestructura y autoalojamiento}{Infrastructure \& self-hosting}}}: \footnotesize \cvtext{Vaultwarden, Caddy/TLS, DNS dinamico, Oracle Cloud; snapshot/ripristino stato Windows; NAS home-lab TrueNAS/ZFS.}{Vaultwarden, Caddy/TLS, DNS dinámico, Oracle Cloud; snapshot/restauración estado Windows; NAS home-lab TrueNAS/ZFS.}{Vaultwarden, Caddy/TLS, dynamic DNS, Oracle Cloud; Windows state snapshot/restore; TrueNAS/ZFS home-lab NAS.}
+    \item \small \textbf{\textsc{\cvtext{Infrastruttura e self-hosting}{Infraestructura y autoalojamiento}{Infrastructure \& self-hosting}}}: \footnotesize \cvtext{Vaultwarden, Caddy/TLS, DNS dinamico, Oracle Cloud; snapshot/ripristino stato Windows; NAS TrueNAS/ZFS.}{Vaultwarden, Caddy/TLS, DNS dinámico, Oracle Cloud; snapshot/restauración estado Windows; NAS home-lab TrueNAS/ZFS.}{Vaultwarden, Caddy/TLS, dynamic DNS, Oracle Cloud; Windows state snapshot/restore; TrueNAS/ZFS home-lab NAS.}
     % "Strumenti di AI e automazione" e "Strumenti per dati personali" accorpati il 2026-07-14
     % (richiesta esplicita per risparmiare una riga intera di itemize): stesso contenuto, un
     % solo titolo con due gruppi di sotto-voci separati da punto e virgola.
     \item \small \textbf{\textsc{\cvtext{Strumenti di AI e automazione}{Herramientas de IA y automatización}{AI \& automation tools}}}: \footnotesize \cvtext{sistema di progetto per agenti (Claude Code, Codex) in 40 repository, 110 pacchetti; server MCP legale locale; trascrizione locale con RAG.}{sistema de proyecto para agentes (Claude Code, Codex) en 40 repos, 110 paquetes; servidor MCP legal local; transcripción local con RAG.}{project system for AI agents (Claude Code, Codex) in 40 repositories, 110 packages; local legal MCP server; local transcription with RAG.}
     % Accorciata il 2026-07-14: l'elenco completo dei progetti passa alla pagina di dettaglio
     % (categorizzata e ampliata su alesop95.github.io/projects/personal/), qui basta il rimando.
-    \item \small \textbf{\textsc{\cvtext{Web app e strumenti}{Apps web y herramientas}{Web apps \& tools}}}: \footnotesize \cvtext{toolkit fiscale e previdenziale, wedding planner React/Firebase, piattaforma civica Next.js, cruciverba a vincoli, blog.}{bodas (React/Firebase), web cívica (Next.js), fiscalidad, blog.}{tax \& pension toolkit, React/Firebase wedding planner, Next.js civic platform, constraint-solver crosswords, blog.}
+    \item \small \textbf{\textsc{\cvtext{Web app e strumenti}{Apps web y herramientas}{Web apps \& tools}}}: \footnotesize \cvtext{toolkit fiscale e previdenziale, wedding planner React/Firebase, piattaforma civica Next.js, cruciverba a vincoli, corso sull'evoluzione del frontend, blog.}{bodas (React/Firebase), web cívica (Next.js), fiscalidad, curso de frontend, blog.}{tax \& pension toolkit, React/Firebase wedding planner, Next.js civic platform, constraint-solver crosswords, frontend evolution course, blog.}
     \item \small \textbf{\textsc{\cvtext{Audio e hardware}{Audio y hardware}{Audio \& hardware}}}: \footnotesize \cvtext{reverse engineering ampli/DAC USB; digitalizzazione VHS; monitor da studio DIY; runbook LineageOS per Android.}{ingeniería inversa ampli/DAC USB; digitalización VHS; monitores DIY; runbooks LineageOS para Android.}{headphone-amp/USB-DAC reverse engineering; VHS digitisation; DIY studio monitors; LineageOS runbooks for Android.}
 
 \end{itemize}
@@ -575,7 +607,7 @@
 % poco prima), trasferito su E:\projects\docs\courses\, stesso trattamento di Progetti
 % aziendali/personali/accademici.
 \cvsection{\cvtext{Corsi ed eventi}{Cursos y eventos}{Courses and Events}\ \footnotesize - \cvtext{Dettagli}{Detalles}{Details} \href{https://alesop95.github.io/projects/courses/}{\faFolderOpen}}
-{\small \cvtext{Sviluppo ERP Odoo, seminari audio (Klippel, K-ACADEMY...), public speaking, teatro, workshop EFT.}{Odoo ERP development, seminarios de audio (Klippel, K-ACADEMY...), oratoria, teatro, workshop EFT.}{Odoo ERP development, audio seminars (Klippel, K-ACADEMY...), public speaking, theatre, EFT workshop.}\par}
+{\small \cvtext{Sviluppo ERP Odoo, seminari audio (Klippel, K-ACADEMY...), public speaking, teatro, workshop EFT.}{Desarrollo en Odoo ERP, seminarios de audio (Klippel, K-ACADEMY...), oratoria, teatro, workshop EFT.}{Odoo ERP development, audio seminars (Klippel, K-ACADEMY...), public speaking, theatre, EFT workshop.}\par}
 
 
 % "Competenze trasversali/Soft skills" spostata in fondo alla colonna destra il 2026-07-09

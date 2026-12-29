@@ -6,7 +6,7 @@ covers-paths:
   - "main.tex"
   - "altacv.cls"
   - "tex-packages.txt"
-last-verified-commit: cd2dc34
+last-verified-commit: bbffda7
 ---
 
 # Stack applicativo
@@ -33,7 +33,7 @@ Overleaf: editor cloud comodo per la collaborazione, ma introduce una dipendenza
 main.tex                     documento unico: preambolo, macro multilingua, tutto il contenuto (nessun include)
 altacv.cls                   classe altaCV vendorizzata e patchata in locale (ADR-002)
 attachments/                 materiali privati, ignorati da git (ADR-003): contiene la foto della testata
-tex-packages.txt             manifesto dei pacchetti tlmgr
+tex-packages.txt             manifesto dei pacchetti tlmgr, provato da zero il 2026-12-29
 scripts/build.ps1 / .sh      compila insieme i PDF stabili EN/IT/ES e le varianti ATS (ADR-006, ADR-020)
 scripts/build-multilang.*    archivio datato in dated-builds/, non versionato (ADR-005)
 scripts/check-links.*        verifica HTTP di tutti i link del CV, per categoria

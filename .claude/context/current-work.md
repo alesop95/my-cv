@@ -4,14 +4,14 @@ generated-from-branch: main
 generated-date: 2026-07-06
 covers-paths:
   - "main.tex"
-last-verified-commit: cd2dc34
+last-verified-commit: bbffda7
 ---
 
 # Feature attiva
 
 ## Stato al 2026-12-29
 
-Nessuna sezione del CV è in lavorazione. Il titolo in testata è «Head of IT & Information Security, Applied AI Engineer» dal 2026-12-15, non tradotto nelle tre lingue; le sezioni che seguono citano titoli precedenti e valgono come cronologia. La sezione Competenze resta com'è.
+Aggiornate le tecnologie nelle tre lingue e nelle due varianti, con la sezione «Competenze tecniche» nella sola ATS (ADR-026); il proprietario deve rileggere i testi. Restano aperti «Ongoing studies», che dipende dalla voce 18 della roadmap, e la revisione madrelingua dello spagnolo. Il titolo in testata è «Head of IT & Information Security, Applied AI Engineer» dal 2026-12-15, non tradotto nelle tre lingue; le sezioni che seguono citano titoli precedenti e valgono come cronologia. La sezione Skills, cioè le competenze trasversali, resta com'è.
 
 ## Stato al 2026-12-02
 

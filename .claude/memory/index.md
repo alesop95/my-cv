@@ -6,7 +6,7 @@
 
 ```
 Branch attivo:         main
-Commit di riferimento: 3b192d9 ("Strumenti di progetto aggiornati, stile privato tolto")
+Commit di riferimento: bbffda7 ("Strumenti revisionati, grafo ripristinato, avvisi di apertura visibili")
 Data snapshot:         2026-12-29
 ```
 
@@ -22,18 +22,18 @@ Riancoraggio del 2026-12-22: da 084f5ae a ed6f11b sono arrivati tre commit, uno 
 
 ## Stato di verifica delle schede
 
-Dal 2026-12-02 tutte e nove sono ancorate a `cd2dc34` dopo una passata di `sync-context` con edit di delta su cinque schede, a zero difetti di `verifica-schede.py`; il dettaglio sta in `progress.md`. Cronologia: tutte e nove le schede di `.claude/context/` erano state passate da `sync-context` il 2026-09-14 e bumpate a `8f0f6f8`: nessuna copriva un percorso toccato dal 2026-09-08 (`abb3ef4`) in poi, quindi il bump è un checkpoint di frontmatter, non una riverifica di merito nuova. La verifica di merito più recente resta quella indicata nella colonna di stato, per scheda. `roadmap.md` ed `external-dependencies.md` hanno comunque cambiato molto contenuto in questo periodo, ma per mano, dentro le sessioni stesse che lo hanno prodotto: `sync-context` conferma qui che nessun file sotto `main.tex`/`tools/`/`scripts/` è rimasto scoperto da quel lavoro.
+Il 2026-12-29 sei schede sono state rilette e ancorate a `bbffda7`. Restano a `cd2dc34` `altacv-reference.md` e `roadmap.md`, aggiornate ma non rilette per intero, e `architecture.md`, che si misura solo dove c'è l'unità `D:`. Dal 2026-12-02 tutte e nove erano ancorate a `cd2dc34` dopo una passata di `sync-context` con edit di delta su cinque schede, a zero difetti di `verifica-schede.py`; il dettaglio sta in `progress.md`. Cronologia: tutte e nove le schede di `.claude/context/` erano state passate da `sync-context` il 2026-09-14 e bumpate a `8f0f6f8`: nessuna copriva un percorso toccato dal 2026-09-08 (`abb3ef4`) in poi, quindi il bump è un checkpoint di frontmatter, non una riverifica di merito nuova. La verifica di merito più recente resta quella indicata nella colonna di stato, per scheda. `roadmap.md` ed `external-dependencies.md` hanno comunque cambiato molto contenuto in questo periodo, ma per mano, dentro le sessioni stesse che lo hanno prodotto: `sync-context` conferma qui che nessun file sotto `main.tex`/`tools/`/`scripts/` è rimasto scoperto da quel lavoro.
 
 | Scheda | last-verified | Stato |
 |---|---|---|
-| STACK.md | cd2dc34 | i derivati in `build/` e la riga dedicata nel `.gitignore` |
+| STACK.md | bbffda7 | manifesto provato da zero, `changepage` e `hyphen-spanish` aggiunti |
 | altacv-reference.md | cd2dc34 | verificata, nessuna modifica necessaria |
 | architecture.md | cd2dc34 | regione generata rigenerata il 2026-09-22, `D:` scesa a ventidue cartelle, `extract-ecosystem.py --check` pulito |
-| current-work.md | cd2dc34 | stato al 2026-12-02: titolo nuovo, voci aziendali AI e sicurezza, progetti personali accorpati |
-| deployment.md | cd2dc34 | controllo delle immagini prima della build, verifica Proton con `check-proton-links.mjs`; prima: derivati in `build/`, e l'avvertenza sul flag `-Clean` che non li rimuove più |
-| dev-testing.md | cd2dc34 | `chiudi -SoloControlli` e `tools/controlli-progetto.txt` con la guardia; prima: il log di compilazione si legge in `build/` |
-| external-dependencies.md | cd2dc34 | folder-sync-watcher ripuntato su Proton, lettore-doc censito come dipendenza nuova |
-| external-links.md | cd2dc34 | dodici link Proton riverificati il 2026-12-02 con lo strumento |
+| current-work.md | bbffda7 | stato al 2026-12-29: tecnologie per nome, sezione tecnica nella variante ATS |
+| deployment.md | bbffda7 | tolta l'avvertenza superata su `-Clean`; PATH per `build.sh` da Git Bash |
+| dev-testing.md | bbffda7 | fine riga conservato dagli strumenti; controllo delle due pagine ATS |
+| external-dependencies.md | bbffda7 | sezione ATS chiusa con ADR-020 e ADR-026 |
+| external-links.md | bbffda7 | inventario rigenerato, nessun link cambiato |
 | roadmap.md | cd2dc34 | Fase 7 chiusa per intero, mappa dello stato in cima al file |
 
 Meta-stato, sotto `.claude/memory/`, fuori dalla tabella perché non porta frontmatter di riconciliazione: questo file aggiornato al 2026-09-10, `progress.md` con in testa la voce che chiude il microstep 1 della Fase 7, `decisions.md` con ADR-011 e con l'emendamento del 2026-09-08 ad ADR-010.
@@ -93,18 +93,18 @@ Fasi della roadmap, con il dettaglio completo in `roadmap.md`.
 - Fase 3 (gestione documentale degli allegati): completata il 2026-09-07 e verificata il 2026-09-08. I cinque documenti che `main.tex` linka stanno su Proton, i sette delle pagine di `projects` pure, due asset non sono stati migrati ma rimossi con motivazione, e tutti e dodici i link risultanti sono verificati end-to-end. La struttura di Proton è fissata in quattro cartelle e non va riorganizzata, perché un link Proton è legato alla copia specifica del file e spostarla lo rompe: è già successo una volta, il 2026-09-07, invalidando dodici link in un colpo.
 - Fase 4 (allineamento skill a skills-repo): in gran parte completata il 2026-07-06. La verifica automatica dei link, nata come `check-skill-links` sui soli cinque link di `skills-repo`, è stata generalizzata il 2026-09-03 in `scripts/check-links.ps1` e `.sh` su tutte le categorie, con seguito dei redirect.
 - Fase 5 (multilingua): completata. Traduzione integrale il 2026-07-07, bug di `\ifdefstring` non edef-safe diagnosticato e corretto con `\ifx`, verificata con build reali nelle tre lingue. Deliberatamente non fatta la revisione madrelingua dello spagnolo: resta un rischio da sciogliere prima di un uso professionale reale di quella versione.
-- Fase 6 (ATS-safety del layout): rimandata a data da destinarsi per quel che riguarda l'ordine di lettura delle colonne. Il problema distinto del layer testuale del PDF è invece risolto e versionato con `7ea1955`, con `\decoicon` e le etichette esplicite di `\printinfo`: motivazione in ADR-007, dettagli tecnici in `context/altacv-reference.md`.
+- Fase 6 (ATS-safety del layout): chiusa per l'ordine di lettura con la variante a colonna singola del 2026-12-03 (ADR-020), che dal 2026-12-29 elenca anche le tecnologie (ADR-026). Il problema distinto del layer testuale del PDF è invece risolto e versionato con `7ea1955`, con `\decoicon` e le etichette esplicite di `\printinfo`: motivazione in ADR-007, dettagli tecnici in `context/altacv-reference.md`.
 - Fase 7 (riordino dell'archivio documentale, e la sua narrazione): aperta il 2026-09-04, ed è il punto di ripresa vero. Il chiarimento del 2026-09-08 ne separa i due obiettivi, che hanno percorsi diversi e non si ostacolano. Il primo è avere un archivio solo, e riguarda tutte e quattro le cartelle candidate, cioè `Ongoing studies` (1939,7 MB), `IT-RELATED` (308,5 MB), `Progetti (consulenza)` (4,7 MB) e `Progetti (idee)` (2,4 MB), per circa 2,26 GB misurati il 2026-09-09 contro i 3,24 GB liberi: `Ongoing studies` è dentro, non fuori, perché l'anonimizzazione di ADR-011 ha rimosso la sola cosa che la escludeva. Le tre cartelle senza mirror aziendale sono state copiate su Proton il 2026-09-09, caricate in cloud e portate a solo online il 2026-09-10, il che chiude il microstep 1; `Ongoing studies` è stata spostata a sua volta il 2026-09-14, con il riorientamento di `C:\Scripts\folder-sync-watcher` secondo la topologia decisa, fino al primo avvio reale e alla rimozione della sorgente da `J:`, entrambi eseguiti dall'utente: l'obiettivo A è quindi chiuso per intero. Il secondo obiettivo è dare valore a competenze reali che oggi non compaiono da nessuna parte, e non passa dallo spostamento dei file ma dalla pipeline di `lettore-doc` verso `skills-repo`, che il CV già linka. Per il materiale che non è di studio ma di portfolio, il primo passo resta classificare cartella per cartella se il contenuto va pubblicato come allegato, raccontato in una pagina o lasciato dove è.
 
 Repository correlati, tutti sotto `E:` e distinti da questo, citati dal CV: `skills-repo` (tassonomia delle competenze, pubblicata su `alesop95.github.io/skills/`), `projects` (navigator dei progetti personali e aziendali), il blog personale, e `fiscal-toolkit` insieme a `legal-consultant` per il materiale fiscale e normativo. Le dipendenze verso questi siti, e cosa fare quando cambiano, stanno in `context/external-dependencies.md`; l'architettura complessiva in quattro bande, con il grafo generato, sta in `context/architecture.md`.
 
 ## Difetti noti e non ancora corretti
 
-Uno solo resta aperto dei tre elencati fin qui. Gli altri due sono chiusi il 2026-09-22, e restano scritti con l'esito perché la loro storia spiega perché esiste il presidio che li ha trovati.
+Nessuno dei tre elencati fin qui resta aperto: due sono chiusi il 2026-09-22 e il terzo il 2026-12-29. Restano scritti con l'esito perché la loro storia spiega perché esiste il presidio che li ha trovati.
 
 Corretto il 2026-09-22 e non più un difetto: il flag `-Clean` di `scripts/build.ps1` e `--clean` di `scripts/build.sh` spazzavano la sola cartella di `main.tex` mentre dal riordino del 2026-09-04 gli ausiliari vivono in `build/`, e il messaggio finale annunciava comunque una rimozione che non avveniva. Ora entrambi spazzano anche `build/`, compreso `pdfa.xmpi` che non porta il nome del jobname, e il messaggio dice ciò che accade. Provato su una copia finta con file estranei, che restano intatti.
 
-Gli strumenti di normalizzazione tipografica sotto `tools/` non preservano la fine riga dei file su cui passano, e hanno convertito `main.tex` da LF a CRLF il 2026-08-27 gonfiandone il diff da 41 righe reali a 1462. Il file è stato riportato a LF, gli strumenti non sono stati corretti.
+Gli strumenti di normalizzazione tipografica sotto `tools/` non preservano la fine riga dei file su cui passano, e hanno convertito `main.tex` da LF a CRLF il 2026-08-27 gonfiandone il diff da 41 righe reali a 1462. Il file è stato riportato a LF. Riprovati il 2026-12-29 su quattro file, LF e CRLF, gli strumenti conservano il fine riga: difetto chiuso.
 
 Non più applicabile, verificato il 2026-09-22: la virgoletta di chiusura dritta della voce "Hold Me Tight" era elencata qui da luglio, ma quella voce non sta più in `main.tex` dal 2026-07-15, quando la sezione dei corsi è stata ridotta a una riga, e nelle due occorrenze migrate in `projects/docs/courses/` le virgolette sono dritte sia in apertura sia in chiusura, quindi simmetriche. Il difetto non è stato corretto: è decaduto insieme al testo che lo conteneva, e nessuno se ne era accorto per due mesi e mezzo. È il caso che ha motivato le sonde di `tools/roadmap.py`.
 

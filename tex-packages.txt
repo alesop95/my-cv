@@ -16,6 +16,7 @@ cm-super
 # Encoding e lingua
 babel-italian
 hyphen-italian
+hyphen-spanish
 
 # Layout e liste
 enumitem
@@ -60,6 +61,10 @@ ragged2e
 
 # Richiesto dalla libreria "skins" di tcolorbox (usata da altacv.cls)
 tikzfill
+
+# Richiesto da altacv.cls riga 133. Mancava dal manifesto e si è visto solo il 2026-12-29, alla
+# prima installazione da zero: sugli altri PC il pacchetto era già presente.
+changepage
 
 # Richiesto da dashrule
 ifmtarg
