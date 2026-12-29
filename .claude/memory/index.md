@@ -5,8 +5,8 @@
 ## Stato
 
 ```
-Branch attivo:         chore/allineamento-template-pending
-Commit di riferimento: eb2f8d4 ("Allineamento al template 6918c66 e gate dei pacchetti")
+Branch attivo:         main
+Commit di riferimento: e709daf ("Memoria: ancore delle schede e citazioni dei commit rimappate")
 Data snapshot:         2026-12-29
 ```
 

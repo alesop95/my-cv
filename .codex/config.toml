@@ -24,3 +24,10 @@ enabled = true
 [plugins."andrej-karpathy-skills@karpathy-skills"]
 enabled = true
 # <<< plugin-progetto
+
+[marketplaces.obsidian-skills]
+source_type = "git"
+source = "https://github.com/obsidianmd/obsidian-skills.git"
+
+[plugins."obsidian@obsidian-skills"]
+enabled = true

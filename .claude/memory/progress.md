@@ -5,6 +5,14 @@
 ---
 
 
+## 2026-12-29 - Repository ricreati, gate dei pacchetti chiuso
+
+my-cv e fiscal-toolkit sono stati cancellati e ricreati su GitHub dal proprietario con lo stesso nome, dopo la riscrittura della storia: riscriverla non bastava, perché GitHub continuava a servire i commit vecchi per SHA. Verificato chiedendo a GitHub ogni commit riscritto: 157 di my-cv e 84 di fiscal-toolkit, nessuno più raggiungibile. Le citazioni dei commit di fiscal-toolkit in questo work-log sono state aggiornate alla storia nuova.
+
+Gate chiuso: il proprietario adotta `gancio-globale`, già attivo sulla macchina, `micro-passi` (ADR-025) e `obsidian-skills`, dichiarato in `.claude/settings.json` e `.codex/config.toml`. Il plugin non è ancora stato installato né provato.
+
+**Template:** nessuna
+
 ## 2026-12-29 - Allineamento al template 6918c66, gate dei pacchetti, consegna della revisione presa in carico
 
 Lavoro sul ramo `chore/allineamento-template-pending`. Il progetto è allineato al commit `6918c66` del template: seconda misura con zero conflitti, `tools/lint-memoria.py` fuso a mano e registrato. Il CV non è stato toccato: dopo l'ultima compilazione in `main.tex` è cambiata solo una riga di commento, quindi i sei PDF sono aggiornati e non serviva ricompilare.
@@ -127,7 +135,7 @@ La chiusura si è fermata sul marcatore dell'allineamento in sospeso, che chiudi
 
 ## 2026-12-16 - Commit dei repository, pulizia del livello privato
 
-Il proprietario ha committato my-cv (9d54124), legal-consultant (e75c42b), fiscal-toolkit (d12739d) e projects (9ee6621). Il commit del template non è entrato: il controllo misura-istruzioni lo ha fermato perché una regola sempre attiva, modificata da un'altra sessione che sta portando al template la capacità di collaborazione persistente, supera il tetto di 15.000 caratteri; il push ha pubblicato soltanto un commit precedente di quella sessione. Nel blocco incollato una riga git add si è spezzata e il messaggio di commit è andato a capo: lezione L-021 nel registro per il template, righe sotto i 70 caratteri, add per cartella, git status prima del commit.
+Il proprietario ha committato my-cv (9d54124), legal-consultant (e75c42b), fiscal-toolkit (c7b1012) e projects (9ee6621). Il commit del template non è entrato: il controllo misura-istruzioni lo ha fermato perché una regola sempre attiva, modificata da un'altra sessione che sta portando al template la capacità di collaborazione persistente, supera il tetto di 15.000 caratteri; il push ha pubblicato soltanto un commit precedente di quella sessione. Nel blocco incollato una riga git add si è spezzata e il messaggio di commit è andato a capo: lezione L-021 nel registro per il template, righe sotto i 70 caratteri, add per cartella, git status prima del commit.
 
 Pulizia del livello privato su direttiva del proprietario (cancellare ciò che è già assorbito): i testi estratti dai documenti di carriera sono condensati in un solo file privato, verificato con il confronto di tutti i link, e la cartella delle sorgenti è stata tolta; tolti anche i thread grezzi dell'archivio della comunità, assorbiti nella sintesi, mentre resta l'archivio completo come base del prossimo aggiornamento. In fiscal-toolkit, nel suo livello privato, tolti testi estratti già assorbiti in una tabella che resta. Ascolto dei progetti: nessun effetto sull'analisi privata, stato registrato.
 
@@ -605,7 +613,7 @@ Il template toglie dal registro le cartelle sparite (Pota-Registro in allinea-tu
 
 ## 2026-12-03 - Voce 31 chiusa: repository paypal-transaction-data eliminato
 
-fiscal-toolkit committato e pubblicato (a7fec73); verificati su GitHub i 13 file di moduli/paypal, poi eliminato il repository paypal-transaction-data con l'account personale di gh, verificato con gh repo view che risponde repository inesistente, e ritorno all'account aziendale. Voce 31 tolta dalla roadmap. Restano il commit di CLAUDE.md di fiscal-toolkit e la rimozione della cartella locale.
+fiscal-toolkit committato e pubblicato (0560c3e); verificati su GitHub i 13 file di moduli/paypal, poi eliminato il repository paypal-transaction-data con l'account personale di gh, verificato con gh repo view che risponde repository inesistente, e ritorno all'account aziendale. Voce 31 tolta dalla roadmap. Restano il commit di CLAUDE.md di fiscal-toolkit e la rimozione della cartella locale.
 
 **Template:** nessuna
 

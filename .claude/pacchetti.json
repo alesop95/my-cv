@@ -363,6 +363,25 @@
       "stato": "rifiutato",
       "data": "2026-12-29",
       "motivo": "presuppone academic-researcher, non adottato"
+    },
+    "gancio-globale": {
+      "stato": "adottato",
+      "data": "2026-12-29",
+      "motivo": "decisione del proprietario del 2026-12-29: gancio pre-commit già attivo sulla macchina"
+    },
+    "micro-passi": {
+      "stato": "adottato",
+      "data": "2026-12-29",
+      "motivo": "decisione del proprietario del 2026-12-29: registrato come ADR-025",
+      "riscontro_normativo": {
+        "percorso": ".claude/memory/decisions.md",
+        "titolo": "ADR-025"
+      }
+    },
+    "obsidian-skills": {
+      "stato": "adottato",
+      "data": "2026-12-29",
+      "motivo": "decisione del proprietario del 2026-12-29: plugin dichiarato per Claude Code e Codex, accanto a vault-di-progetto"
     }
   },
   "tornate": [
