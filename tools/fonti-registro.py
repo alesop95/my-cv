@@ -23,7 +23,10 @@ La freschezza dell'indice normativo, dalla data dell'ultimo aggiornamento automa
 registro. E gli atti entrati nell'indice dopo l'ultimo controllo segnato che contengono una delle
 frasi sorvegliate, esclusi quelli già nel registro: sono i candidati a modificare una norma usata.
 L'ultimo controllo si scrive in `_notes/fonti-registro-stato.json` solo con `--segna`, dopo che gli
-atti nuovi sono stati letti e riportati nell'analisi, come fa `ascolto-progetti.py`.
+atti nuovi sono stati letti e riportati nell'analisi, come fa `ascolto-progetti.py`. La data di un
+atto è quella della firma e non quella in cui entra nell'indice, spesso settimane dopo: si guarda
+quindi anche indietro di MARGINE giorni, tolti gli atti già visti.
+`legal_consultant` può essere relativo alla radice di questo repository.
 
 Se il registro manca, cioè in un clone pubblico, esce 0 senza dire niente. Non apre la rete:
 legge l'indice SQLite in sola lettura.
@@ -43,6 +46,7 @@ from pathlib import Path
 RADICE = Path(__file__).resolve().parent.parent
 REGISTRO = RADICE / "_notes" / "fonti-registro.json"
 STATO = RADICE / "_notes" / "fonti-registro-stato.json"
+MARGINE = dt.timedelta(days=90)
 
 
 def data(s):
@@ -96,14 +100,31 @@ def main():
         return 0
     reg = json.loads(REGISTRO.read_text(encoding="utf-8"))
     oggi = dt.date.today()
-    if a.segna:
-        STATO.write_text(json.dumps({"ultimo_controllo_normativa": oggi.isoformat()}, indent=2) + "\n", encoding="utf-8")
-        print(f"fonti-registro: controllo della normativa segnato al {oggi.isoformat()}")
-        return 0
-
     stato = json.loads(STATO.read_text(encoding="utf-8")) if STATO.exists() else {}
     fonti = reg.get("fonti", [])
     problemi = []
+
+    lc = reg.get("legal_consultant")
+    if lc:
+        radice = (RADICE / lc).resolve()
+        dopo = data(stato.get("ultimo_controllo_normativa", reg.get("controllo_iniziale", "2026-01-01"))) - MARGINE
+        frasi = sorted({fr for f in fonti for fr in f.get("sorveglia", [])})
+        visti = set(stato.get("atti_visti", []))
+        noti = {f["rif"] for f in fonti if str(f.get("rif", "")).startswith("urn:")} | visti
+        nuovi = atti_nuovi(radice, frasi, dopo, noti)
+    if a.segna:
+        if lc:
+            if nuovi is None:
+                print("fonti-registro: indice normativo non trovato, controllo non segnato: nessun atto è stato guardato")
+                return 1
+            # Il riepilogo ne mostra dodici: qui si elencano tutti, perché da ora non ricompaiono.
+            for urn, (d, titolo, _) in sorted(nuovi.items(), key=lambda x: x[1][0], reverse=True):
+                print(f"   segnato come visto: {d} {titolo[:110]} <{urn}>")
+            stato["atti_visti"] = sorted(visti | set(nuovi))
+        stato["ultimo_controllo_normativa"] = oggi.isoformat()
+        STATO.write_text(json.dumps(stato, indent=2) + "\n", encoding="utf-8")
+        print(f"fonti-registro: controllo della normativa segnato al {oggi.isoformat()}")
+        return 0
 
     for f in fonti:
         if f.get("da_leggere"):
@@ -113,9 +134,7 @@ def main():
         if giorni and f.get("verificata_il") and (oggi - data(f["verificata_il"])).days > giorni:
             problemi.append(f"da riverificare: {f['titolo']} [{f['id']}], verificata il {f['verificata_il']}, ogni {giorni} giorni")
 
-    lc = reg.get("legal_consultant")
     if lc:
-        radice = Path(lc)
         quando, avvisi = ultimo_aggiornamento_corpus(radice)
         massimo = reg.get("max_giorni_corpus", 3)
         if quando is None:
@@ -124,15 +143,11 @@ def main():
             problemi.append(f"indice normativo fermo dal {quando.isoformat()}: aggiornarlo prima di fidarsi del controllo")
         for av in avvisi:
             problemi.append(f"indice normativo, ultimo aggiornamento: {av}")
-        dopo = data(stato.get("ultimo_controllo_normativa", reg.get("controllo_iniziale", "2026-01-01")))
-        frasi = sorted({fr for f in fonti for fr in f.get("sorveglia", [])})
-        noti = {f["rif"] for f in fonti if str(f.get("rif", "")).startswith("urn:")}
-        nuovi = atti_nuovi(radice, frasi, dopo, noti) if frasi else {}
         if nuovi is None:
             problemi.append("indice normativo non trovato: controllo degli atti nuovi saltato")
         else:
             for urn, (d, titolo, quali) in sorted(nuovi.items(), key=lambda x: x[1][0], reverse=True)[:12]:
-                problemi.append(f"atto nuovo dopo il {dopo.isoformat()}: {d} {titolo[:110]} <{urn}> per {', '.join(sorted(quali))}")
+                problemi.append(f"atto non ancora visto, firmato dopo il {dopo.isoformat()}: {d} {titolo[:110]} <{urn}> per {', '.join(sorted(quali))}")
             if len(nuovi) > 12:
                 problemi.append(f"... e altri {len(nuovi) - 12} atti nuovi")
 

@@ -1,0 +1,10 @@
+{
+  "schema": "project-handoff-1",
+  "tipo": "ricevuta",
+  "id": "fd12aa6636034d8a9e7c8c81ac18abf6",
+  "creato_utc": "2026-12-29T15:50:01.419580+00:00",
+  "consegna_id": "8c7ea38801444d0dbdc7dbd2becff600",
+  "consegna_sha256": "82cd5e5a8a36bfdc4b192f0baf6e4563bda46f24b5756257e6691bcb07dedcf7",
+  "nota": ".claude/memory/progress.md",
+  "nota_sha256": "5d58bf16da6f45b376b240ebe362efb4740d02709da17fb847288f4cb3d34be5"
+}

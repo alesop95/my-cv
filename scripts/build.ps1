@@ -119,8 +119,13 @@ try {
         }
         $builtPdf = Join-Path $buildDir "$jobname.pdf"
         if (-not (Test-Path $builtPdf)) { throw "[build] PDF non prodotto per la lingua ${lang}: $builtPdf" }
+    }
+    # In radice si copia solo quando tutte le varianti sono riuscite: un errore a metà lascerebbe
+    # nel commit successivo lingue di versioni diverse.
+    foreach ($v in $varianti) {
+        $jobname = if ($v.Ats) { "cv-sopranzi-alessio-$($v.Lang)-ats" } else { "cv-sopranzi-alessio-$($v.Lang)" }
         $producedPdf = Join-Path $mainDir "$jobname.pdf"
-        Copy-Item -LiteralPath $builtPdf -Destination $producedPdf -Force
+        Copy-Item -LiteralPath (Join-Path $buildDir "$jobname.pdf") -Destination $producedPdf -Force
         Write-Host "[build] Fatto: $producedPdf"
     }
 }

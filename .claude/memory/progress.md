@@ -4,6 +4,27 @@
 
 ---
 
+## 2026-12-29 - Revisione retroattiva del codice proprio, grafo di architettura ripristinato
+
+Il difetto principale era già uscito in pubblico. Gli strumenti cercavano i progetti in `E:`; su questa postazione stanno in un'altra cartella, e l'aggancio di apertura, che ripara il grafo da solo, ha riscritto `architecture.md` con i conteggi a zero, pubblicati con `eb2f8d4`. Ripristinata la regione generata dall'ultima misura buona, quella del 2026-12-23 in `ef46272`: non è una misura di oggi, perché qui manca l'unità di lavoro. Ora i progetti fratelli si cercano accanto a questo repository, e se una fonte manca i due generatori non scrivono e dichiarano di non aver misurato.
+
+Sulla stessa postazione mancava `jq`, con cui `session-check.sh` componeva l'uscita: ogni avviso di apertura si perdeva in silenzio. L'uscita la scrive ora Python; i controlli partono insieme e il tempo è sceso da 61 a 7 secondi, misurati qui, anche perché la convenzione Markdown si guarda all'apertura sui soli testi del progetto.
+
+Altre correzioni. `ascolto-progetti.py --segna` dimenticava i progetti non raggiungibili e contava zero commit dopo una storia riscritta. `fonti-registro.py --segna` segnava il controllo anche senza indice, e un atto firmato prima del controllo ma indicizzato dopo non sarebbe mai comparso. `check-crescita-progetti.py` contava zero quando git falliva. `build.sh` e `build.ps1` copiano i PDF in radice solo quando tutte le varianti sono riuscite. `check-links.*`, `check-skill-links.*`, `check-blog-topics.py`, `build-multilang.*` e `check-proton-links.mjs` letti senza trovare niente da correggere.
+
+Prove: casi costruiti per atti in ritardo, progetto irraggiungibile, storia riscritta e compilazione che cade a metà con un compilatore finto; 74 link HTTP su 74 e 5 link Proton su 5, con un link Proton inventato che viene respinto. Non provato: `build.ps1`, e il lettore dell'indice normativo su un indice vero.
+
+Schede aggiornate: `dev-testing.md`, `STACK.md`, `deployment.md`. Le regioni generate delle altre due sono allineate al sorgente, misurato con `extract-cv-links.py --check`.
+
+external-links.md: verificata, nessun cambio
+
+external-dependencies.md: verificata, nessun cambio
+
+Voci della roadmap chiuse: la 34, perché il template porta ora le consegne fra repository, e la 45, il sito delle competenze rifatto con ADR-023. La 41 non cita più credenziali da ruotare: il proprietario le ha ruotate.
+
+**File:** `tools/`, `scripts/build.sh`, `scripts/build.ps1`, `.claude/context/`, `.claude/memory/`.
+
+**Template:** L-036
 
 ## 2026-12-29 - Allineamento al template 67de5f7
 

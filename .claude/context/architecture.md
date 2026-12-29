@@ -32,8 +32,9 @@ python tools/extract-ecosystem.py --check
 ```mermaid
 flowchart TB
     subgraph FONTI["1. Fonti: dove il lavoro reale succede"]
+    D_ROOT["Unità di lavoro: progetti aziendali<br/>28 cartelle, solo contate"]
     VM["VM aziendali su Proxmox<br/>dettaglio nel repo projects"]
-    E_ROOT["E:\ repository personali<br/>0 con remote GitHub<br/>più 0 di infrastruttura"]
+    E_ROOT["E:\ repository personali<br/>31 con remote GitHub<br/>più 6 di infrastruttura"]
     DOCS["Corpus documentali<br/>OneDrive aziendale e sorgenti personali"]
     end
 
@@ -45,6 +46,9 @@ flowchart TB
     end
 
     subgraph SITI["3. Siti pubblicati su GitHub Pages"]
+    S_PROJ["projects<br/>academic 3, company 22, courses 2, javascripts 0, personal 34"]
+    S_BLOG["blog<br/>13 post, 16 topic di cui 2 con post"]
+    S_SKILLS["skills<br/>114 pagine generate"]
     end
 
     subgraph CONSUMO["4. Consumo: il CV"]
@@ -53,6 +57,7 @@ flowchart TB
     end
 
     E_ROOT --> UPD
+    D_ROOT --> CHK
     VM -.->|"monitoraggio SSH da scrivere"| CHK
     DOCS --> LETT
     S_PROJ -->|"competenze.json"| GEN

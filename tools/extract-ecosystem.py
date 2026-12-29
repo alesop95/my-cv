@@ -47,7 +47,9 @@ ROOT = os.path.dirname(HERE)
 CARD = os.path.join(ROOT, '.claude', 'context', 'architecture.md')
 REGION = 'ecosistema'
 
-DEFAULT_E = 'E:' + os.sep
+# I repository personali sono cartelle sorelle di questo, su qualunque postazione. Una radice fissa
+# su E: ha prodotto il 2026-12-29 un grafo con tutti i conteggi a zero dove i progetti stanno altrove.
+DEFAULT_E = os.path.dirname(ROOT)
 # La radice dei progetti di lavoro non sta nel codice: si legge dalla variabile MYCV_RADICE_LAVORO
 # oppure dal file privato _notes/radice-lavoro.txt, ignorato da git. Nell'uscita compare solo
 # l'etichetta neutra, mai il percorso.
@@ -377,6 +379,13 @@ def main(argv=None):
     args = ap.parse_args(argv)
 
     m = measure(args.e_root, args.d_root if args.d_root is not None else default_d())
+
+    # Una fonte assente non è una fonte vuota: riscrivere la scheda pubblicherebbe conteggi a zero.
+    assenti = [k for k in ('e', 'd', 'blog', 'projects', 'skills', 'cv') if not m[k]['available']]
+    if (args.check or args.write) and assenti:
+        print('[extract-ecosystem] non misurato: fonti assenti su questa postazione (%s); '
+              'architecture.md resta com\'è.' % ', '.join(assenti))
+        return 1 if args.write else 0
 
     if args.check or args.write:
         if not os.path.exists(CARD):

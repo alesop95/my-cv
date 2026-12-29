@@ -104,8 +104,15 @@ for variante in en:0 en:1 it:0 it:1 es:0 es:1; do
     fi
   done
   [ -f "$BUILD_DIR/$JOBNAME.pdf" ] || { echo "[build] PDF non prodotto per la lingua $lang: build/$JOBNAME.pdf" >&2; exit 1; }
-  cp -f "$BUILD_DIR/$JOBNAME.pdf" "$MAIN_DIR/$JOBNAME.pdf"
-  echo "[build] Fatto: $MAIN_DIR/$JOBNAME.pdf"
+done
+
+# In radice si copia solo quando tutte le varianti sono riuscite: un errore a metà lascerebbe
+# nel commit successivo lingue di versioni diverse.
+for lang in en it es; do
+  for JOBNAME in "cv-sopranzi-alessio-$lang" "cv-sopranzi-alessio-$lang-ats"; do
+    cp -f "$BUILD_DIR/$JOBNAME.pdf" "$MAIN_DIR/$JOBNAME.pdf"
+    echo "[build] Fatto: $MAIN_DIR/$JOBNAME.pdf"
+  done
 done
 
 echo ""

@@ -31,7 +31,7 @@ Produce (sovrascrivendoli) `cv-sopranzi-alessio-en.pdf`, `cv-sopranzi-alessio-it
 
 Dal 2026-12-02 i quattro script di build, prima di compilare, cercano in `main.tex` le immagini incluse con `\photo`, `\photoL`, `\photoR` e `\includegraphics`, escludendo le righe commentate, e si fermano con l'elenco di quelle assenti: la foto vive in `attachments/`, ignorata da git per ADR-003, quindi un clone nuovo non la ha, e prima del controllo l'errore arrivava a metà compilazione come messaggio di pdflatex poco leggibile.
 
-I derivati di compilazione non finiscono in radice: dal 2026-09-04 gli script passano a pdflatex un `-output-directory` che punta a `build/`, quindi i tredici file ausiliari delle tre lingue stanno là dentro, e i tre PDF vengono copiati in radice a compilazione finita. Un errore di compilazione si legge di conseguenza in `build/cv-sopranzi-alessio-<lingua>.log` e non in radice.
+Dal 2026-12-29 i sei PDF arrivano in radice solo quando tutte le varianti sono state compilate: se una lingua fallisce, in radice restano tutti quelli di prima. I derivati di compilazione non finiscono in radice: dal 2026-09-04 gli script passano a pdflatex un `-output-directory` che punta a `build/`, quindi i tredici file ausiliari delle tre lingue stanno là dentro, e i tre PDF vengono copiati in radice a compilazione finita. Un errore di compilazione si legge di conseguenza in `build/cv-sopranzi-alessio-<lingua>.log` e non in radice.
 
 ## Pulire i file ausiliari
 

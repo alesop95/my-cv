@@ -55,7 +55,10 @@ def main():
 
     t = subprocess.run(["git", "-C", str(RADICE), "ls-files", "--"] + sorted(ammessi),
                        capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=60)
-    tracciati = set(t.stdout.split())
+    if t.returncode != 0:
+        print("guardia-cv: git non ha risposto: %s" % t.stderr.strip())
+        return 2
+    tracciati = set(t.stdout.splitlines())
     # Un ammesso non ancora tracciato ma presente su disco e' un candidato al prossimo commit, come
     # i tre PDF ATS al loro primo commit (voce 17): fermarlo bloccherebbe proprio il commit che lo
     # aggiunge. Invecchiata e' l'eccezione il cui file non e' ne' tracciato ne' presente.

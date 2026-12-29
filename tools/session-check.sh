@@ -7,19 +7,20 @@
 # regola e un meccanismo è esattamente ciò che ha prodotto la deriva dell'inventario dei link e le
 # quattro affermazioni false del diagramma di architettura di luglio.
 #
-# Tre dei quattro controlli sono di sola lettura e segnalano soltanto. Il quarto, il grafo di
-# architettura, si ripara da solo: dal 2026-09-24, per decisione dell'utente, una sua deriva viene
+# I controlli sono di sola lettura e segnalano soltanto, tranne l'ultimo: il grafo di
+# architettura si ripara da solo: dal 2026-09-24, per decisione dell'utente, una sua deriva viene
 # rigenerata con `--write` e poi riverificata. La ragione della differenza è che quel grafo misura i
 # dischi della macchina e non il repository, quindi deriva ogni volta che nasce o sparisce una
-# cartella su X: o E:, senza che sia in gioco alcuna scelta di contenuto; la rigenerazione tocca
+# cartella fra i progetti, senza che sia in gioco alcuna scelta di contenuto; la rigenerazione tocca
 # solo la regione generata di `architecture.md`, e il file modificato resta da committare a mano.
-# Gli altri tre restano in sola lettura perché una loro deriva nasce da una modifica al sorgente, e
-# chi l'ha fatta deve vederla. Girano in circa due secondi e mezzo in totale, misurati, quindi non
-# pesano sull'apertura.
+# Gli altri restano in sola lettura perché una loro deriva nasce da una modifica al sorgente, e
+# chi l'ha fatta deve vederla. Dove una fonte manca il generatore non scrive e lo dice: la voce
+# finisce nel messaggio come non misurata, perché un controllo che non ha misurato non è un verde.
 #
 # Il risultato torna a Claude Code come JSON: `systemMessage` per l'utente, e `additionalContext`
 # con l'output reale dei controlli falliti, così l'agente vede la deriva prima di iniziare a
-# lavorare invece di scoprirla a metà.
+# lavorare invece di scoprirla a metà. Il JSON lo scrive Python e non jq: su una postazione senza
+# jq l'uscita era vuota e ogni avviso si perdeva in silenzio (2026-12-29).
 #
 # Fuori da questo insieme, deliberatamente: `scripts/check-links.ps1` e `.sh`, che fanno richieste
 # HTTP verso una sessantina di URL. Non si eseguono all'apertura di ogni sessione, sia per il tempo
@@ -28,9 +29,25 @@
 set -uo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit 0
+export PYTHONUTF8=1
 
+# emetti <messaggio>, contesto su stdin: l'uscita JSON dell'hook.
+emetti() {
+  python -c '
+import json, sys
+ctx = sys.stdin.read().strip()
+out = {"systemMessage": sys.argv[1]}
+if ctx:
+    out["hookSpecificOutput"] = {"hookEventName": "SessionStart", "additionalContext": ctx}
+else:
+    out["suppressOutput"] = True
+print(json.dumps(out))' "$1"
+}
+
+# La convenzione Markdown si guarda qui sui soli testi del progetto: i 400 file che arrivano dal
+# template costano mezzo minuto, e li controlla comunque chiudi.
 CHECKS=(
-  "convenzione Markdown|python tools/md-unwrap.py --check --only-tracked ."
+  "convenzione Markdown|python tools/md-unwrap.py --check --only-tracked CLAUDE.md .claude/memory .claude/context .claude/rules docs"
   "comandi nei blocchi|python tools/lint-md-commands.py ."
   "inventario dei link|python tools/extract-cv-links.py --check"
   "topic del blog linkati dal CV|python tools/check-blog-topics.py"
@@ -45,16 +62,29 @@ CHECKS=(
 # si ripete il controllo, e solo se fallisce ancora la voce conta come deriva.
 failed_names=()
 fixed_names=()
+unmeasured=""
 details=""
 
-for entry in "${CHECKS[@]}"; do
+# I controlli partono insieme: in fila sono arrivati a 61 secondi (2026-12-29) sui 60 che l'hook
+# concede, e un hook interrotto non dice niente.
+uscite="$(mktemp -d)" || exit 0
+trap 'rm -r "$uscite"' EXIT
+for i in "${!CHECKS[@]}"; do
+  rest="${CHECKS[$i]#*|}"
+  ( eval "${rest%%|*}" > "$uscite/$i" 2>&1; echo $? > "$uscite/$i.rc" ) &
+done
+wait
+
+for i in "${!CHECKS[@]}"; do
+  entry="${CHECKS[$i]}"
   name="${entry%%|*}"
   rest="${entry#*|}"
   cmd="${rest%%|*}"
   fix=""
   [ "$rest" != "$cmd" ] && fix="${rest#*|}"
-  out="$(eval "$cmd" 2>&1)"
-  rc=$?
+  out="$(cat "$uscite/$i")"
+  rc="$(cat "$uscite/$i.rc" 2>/dev/null)"
+  rc="${rc:-1}"  # nessun codice scritto: il controllo è morto, non è passato
   if [ "$rc" -ne 0 ] && [ -n "$fix" ]; then
     eval "$fix" >/dev/null 2>&1
     out="$(eval "$cmd" 2>&1)"
@@ -64,6 +94,8 @@ for entry in "${CHECKS[@]}"; do
   if [ "$rc" -ne 0 ]; then
     failed_names+=("$name")
     details="${details}--- ${name} (exit ${rc}) ---"$'\n'"${out}"$'\n\n'
+  else
+    case "$out" in *"non misurat"*) unmeasured="${unmeasured}, ${name}" ;; esac
   fi
 done
 
@@ -105,27 +137,19 @@ if [ "${#fixed_names[@]}" -gt 0 ]; then
   fixed_note=" Rigenerato in automatico: ${fixed_joined%, }, da committare."
 fi
 
+[ -n "$unmeasured" ] && fixed_note="${fixed_note} Non misurati per intero su questa postazione: ${unmeasured#, }."
+
 if [ "${#failed_names[@]}" -eq 0 ]; then
-  if [ -n "$gate_ctx" ]; then
-    jq -n --arg m "Stato del progetto coerente: i quattro controlli di apertura passano.${fixed_note}${gate_note}" \
-      --arg ctx "$gate_ctx" \
-      '{systemMessage: $m, hookSpecificOutput: {hookEventName: "SessionStart", additionalContext: $ctx}}'
-  else
-    jq -n --arg m "Stato del progetto coerente: i quattro controlli di apertura passano.${fixed_note}" \
-      '{systemMessage: $m, suppressOutput: true}'
-  fi
+  printf '%s' "$gate_ctx" | emetti "Stato del progetto coerente: nessuno dei ${#CHECKS[@]} controlli di apertura segnala derive.${fixed_note}${gate_note}"
   exit 0
 fi
 
 joined=$(printf '%s, ' "${failed_names[@]}")
 joined="${joined%, }"
 
-jq -n \
-  --arg m "Deriva rilevata all'apertura: ${joined}. Il dettaglio è nel contesto della sessione.${fixed_note}${gate_note}" \
-  --arg ctx "${gate_ctx}
+printf '%s' "${gate_ctx}
 
 Controlli di apertura falliti. Rigenerare gli artefatti derivati prima di lavorare: python tools/extract-cv-links.py --write per l'inventario dei link, python tools/extract-ecosystem.py --write per il grafo di architettura, python tools/md-unwrap.py <file> per la convenzione Markdown.
 
-${details}" \
-  '{systemMessage: $m, hookSpecificOutput: {hookEventName: "SessionStart", additionalContext: $ctx}}'
+${details}" | emetti "Deriva rilevata all'apertura: ${joined}. Il dettaglio è nel contesto della sessione.${fixed_note}${gate_note}"
 exit 0

@@ -10,7 +10,7 @@ quello visto all'ultima lettura e stampa le sole differenze.
 
 Che cosa legge. `_notes/ascolto-progetti.json`, privato, con una voce per progetto:
 
-  {"progetti": [{"nome": "etichetta", "percorso": "radice del repository",
+  {"progetti": [{"nome": "etichetta", "percorso": "radice del repository, anche relativa a questo",
                   "voci_json": {"file": "data/x.json", "ids": ["ID-1", "ID-2"]},
                   "file": ["percorso/relativo/da/seguire.md"],
                   "analisi": "file privato da aggiornare quando cambia qualcosa"}]}
@@ -67,7 +67,7 @@ def file_seguiti(percorso: Path, elenco: list) -> dict:
 
 
 def stato_attuale(p: dict) -> dict:
-    percorso = Path(p["percorso"])
+    percorso = RADICE / p["percorso"]
     return {
         "head": git(percorso, "rev-parse", "HEAD"),
         "voci": voci_json(percorso, p["voci_json"]) if p.get("voci_json") else {},
@@ -86,12 +86,15 @@ def main() -> int:
         return 0
     cfg = json.loads(CONFIG.read_text(encoding="utf-8"))
     visto = json.loads(STATO.read_text(encoding="utf-8")) if STATO.is_file() else {}
-    nuovo, avvisi = {}, 0
+    nuovo, avvisi, misurati = {}, 0, 0
     for p in cfg.get("progetti", []):
-        nome, percorso = p["nome"], Path(p["percorso"])
+        nome, percorso = p["nome"], RADICE / p["percorso"]
         if not (percorso / ".git").exists():
             print(f"ascolto-progetti: {nome}: repository non raggiungibile, non misurato")
+            if nome in visto:
+                nuovo[nome] = visto[nome]  # --segna non deve dimenticare chi oggi non si raggiunge
             continue
+        misurati += 1
         ora = stato_attuale(p)
         nuovo[nome] = ora
         prima = visto.get(nome)
@@ -105,7 +108,8 @@ def main() -> int:
         if prima["head"] != ora["head"]:
             log = git(percorso, "log", "--format=%h %ad %s", "--date=short", f"{prima['head']}..{ora['head']}")
             commit = [r for r in log.splitlines() if r]
-            righe.append(f"{len(commit)} commit nuovi" + "".join(f"\n      {c}" for c in commit[:8]))
+            righe.append(f"{len(commit)} commit nuovi" + "".join(f"\n      {c}" for c in commit[:8]) if commit
+                         else "HEAD è cambiato ma i commit non si elencano: storia riscritta o tornata indietro")
         cambiate = sorted(k for k in set(prima["voci"]) | set(ora["voci"]) if prima["voci"].get(k) != ora["voci"].get(k))
         if cambiate:
             righe.append("voci cambiate: " + ", ".join(cambiate))
@@ -119,10 +123,10 @@ def main() -> int:
                 print(f"   da riportare in {p['analisi']}, poi: python tools/ascolto-progetti.py --segna")
     if a.segna:
         STATO.write_text(json.dumps(nuovo, indent=2, ensure_ascii=False), encoding="utf-8")
-        print(f"ascolto-progetti: stato registrato per {len(nuovo)} progetti")
+        print(f"ascolto-progetti: stato registrato per {misurati} progetti")
         return 0
-    if not avvisi:
-        print("ascolto-progetti: nessuna novità dall'ultima lettura")
+    if not avvisi and misurati:
+        print(f"ascolto-progetti: nessuna novità dall'ultima lettura ({misurati} progetti misurati)")
     return 1 if avvisi else 0
 
 

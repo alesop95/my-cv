@@ -6,7 +6,7 @@
 
 ```
 Branch attivo:         main
-Commit di riferimento: 8010a19 ("Gate dei pacchetti chiuso, micro-passi, schede e link aggiornati")
+Commit di riferimento: 3b192d9 ("Strumenti di progetto aggiornati, stile privato tolto")
 Data snapshot:         2026-12-29
 ```
 
@@ -40,17 +40,17 @@ Meta-stato, sotto `.claude/memory/`, fuori dalla tabella perché non porta front
 
 ## Punto di ripresa
 
-Stato del 2026-12-29, da leggere per primo. Allineamento al template `6918c66` e gate dei pacchetti fatti sul ramo `chore/allineamento-template-pending`, in attesa del commit del proprietario. Tre pacchetti aspettano una sua risposta: `gancio-globale`, `micro-passi`, `obsidian-skills`. Il CV è fermo e completo. Il prossimo lavoro di codice è la prima area della revisione retroattiva, nell'elenco qui sotto.
+Stato del 2026-12-29, da leggere per primo. Il progetto è allineato al template `67de5f7`, il gate dei pacchetti è chiuso e la revisione retroattiva del codice proprio è finita. Il CV è fermo e completo: sei PDF, ultima modifica al sorgente il 2026-12-16. Restano le voci di `tools/roadmap-items.yml`, quasi tutte in altri repository.
 
 ## Revisione retroattiva del codice, aree in ordine di rischio
 
-Consegna 8c7ea388. Solo codice proprio: gli strumenti che arrivano dal template si revisionano lì. Un'area per giro, con la sua voce di work-log e la revisione registrata; la consegna si chiude con la ricevuta quando le caselle sono tutte piene.
+Consegna 8c7ea388, chiusa il 2026-12-29: le cinque aree sono state lette nello stesso giro perché avevano la stessa causa, il percorso fisso su `E:`. Solo codice proprio: gli strumenti che arrivano dal template si revisionano lì. `scripts/build.ps1` è corretto ma non è stato eseguito.
 
-- [ ] Pubblicazione e dati: `tools/guardia-cv.py`, `tools/check-proton-links.mjs`
-- [ ] Rilascio del CV: `scripts/build-multilang.ps1`, `scripts/build-multilang.sh`
-- [ ] Generatori che riscrivono schede: `tools/extract-cv-links.py`, `tools/extract-ecosystem.py`, `tools/session-check.sh`; caso già visto, i conteggi a zero quando i dischi non sono montati
-- [ ] Controlli dei link in sola lettura: `scripts/check-links.*`, `scripts/check-skill-links.*`, `tools/check-blog-topics.py`
-- [ ] Ascolto e fonti: `tools/ascolto-progetti.py`, `tools/fonti-registro.py`, `tools/check-crescita-progetti.py`
+- [x] Pubblicazione e dati: `tools/guardia-cv.py`, `tools/check-proton-links.mjs`
+- [x] Rilascio del CV: `scripts/build-multilang.ps1`, `scripts/build-multilang.sh`
+- [x] Generatori che riscrivono schede: `tools/extract-cv-links.py`, `tools/extract-ecosystem.py`, `tools/session-check.sh`; caso già visto, i conteggi a zero quando i dischi non sono montati
+- [x] Controlli dei link in sola lettura: `scripts/check-links.*`, `scripts/check-skill-links.*`, `tools/check-blog-topics.py`
+- [x] Ascolto e fonti: `tools/ascolto-progetti.py`, `tools/fonti-registro.py`, `tools/check-crescita-progetti.py`
 
 Stato del 2026-12-15. La finanza è una competenza della mappa (`fin`, in projects e skills, pubblicati); otto attestati nuovi sono censiti solo nel livello privato. Dal 2026-12-15 il CV porta il titolo «Head of IT & Information Security, Applied AI Engineer» e la pagina dei corsi i sei attestati nuovi; il debito tipografico di legal-consultant è chiuso e i sei progetti personali sono allineati al template (2026-12-16). Le schede di contesto restano ancorate a `cd2dc34`.
 

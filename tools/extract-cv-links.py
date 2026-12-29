@@ -47,7 +47,7 @@ ROOT = os.path.dirname(HERE)
 
 DEFAULT_TEX = os.path.join(ROOT, 'main.tex')
 DEFAULT_CLS = os.path.join(ROOT, 'altacv.cls')
-DEFAULT_PROJECTS_ROOT = os.path.join('E:' + os.sep, 'projects')
+DEFAULT_PROJECTS_ROOT = os.path.join(os.path.dirname(ROOT), 'projects')
 
 LINKS_CARD = os.path.join(ROOT, '.claude', 'context', 'external-links.md')
 DEPS_CARD = os.path.join(ROOT, '.claude', 'context', 'external-dependencies.md')
@@ -919,6 +919,12 @@ def main(argv=None):
         'cv': cv,
         'second_hop': hop,
     }
+
+    # Senza il repo projects le regioni perderebbero il secondo salto: non si confrontano né si scrivono.
+    if (args.check or args.write) and not hop['available']:
+        print('[extract-cv-links] non misurato: repo projects assente in %s; le schede restano come sono.'
+              % args.projects_root)
+        return 1 if args.write else 0
 
     if args.check:
         drift = apply_regions(state, write=False)
