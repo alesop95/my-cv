@@ -9,6 +9,10 @@ last-verified-commit: 256e0da
 
 # Feature attiva
 
+## Stato al 2026-12-29
+
+Nessuna sezione del CV è in lavorazione. Il titolo in testata è «Head of IT & Information Security, Applied AI Engineer» dal 2026-12-15, non tradotto nelle tre lingue; le sezioni che seguono citano titoli precedenti e valgono come cronologia. La sezione Competenze resta com'è.
+
 ## Stato al 2026-12-02
 
 Il CV è stato rivisto sul censimento dei progetti personali e aziendali (privato, in `_notes/`). Il titolo in testata è diventato «IT Manager, Systems Architect, Applied AI Engineer», sempre non tradotto; fra i progetti aziendali sono entrate due voci, *AI e integrazioni* e *Sicurezza e conformità*, descritte senza nomi di clienti; fra i progetti personali la voce dell'app per matrimoni è confluita nelle web app e la voce AI è diventata *Strumenti di AI e automazione*, con il framework di agent engineering al posto della sincronizzazione PayPal e del tracker delle carte. Le tre lingue compilano su una pagina con zero overfull. I cinque link Proton di `main.tex` sono stati riverificati con `tools/check-proton-links.mjs`.

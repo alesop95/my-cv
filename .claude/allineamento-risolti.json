@@ -2,17 +2,20 @@
   ".claude/skills/latex-build/SKILL.md": {
     "testa": "b0e224c7889cfc13eef5675f8ddb4150e29bcc32",
     "il": "2026-12-16",
-    "locale_sha256_lf": "ded1dc4d2470060a08953611f6598f583b8284d62c0acb7df68ca1f6dcd266fc"
+    "locale_sha256_lf": "ded1dc4d2470060a08953611f6598f583b8284d62c0acb7df68ca1f6dcd266fc",
+    "senza_blocco_sha256": "ded1dc4d2470060a08953611f6598f583b8284d62c0acb7df68ca1f6dcd266fc"
   },
   ".claude/skills/onboard/SKILL.md": {
     "testa": "7a2276534ffacf3e75d4d1eb9a643caf5f1da0fc",
     "il": "2026-11-04",
-    "locale_sha256_lf": "0d1cd39b1db8f8e54cbc921ea34ecca121c7de08ac9ab17808247f91d6e5fc6c"
+    "locale_sha256_lf": "0d1cd39b1db8f8e54cbc921ea34ecca121c7de08ac9ab17808247f91d6e5fc6c",
+    "senza_blocco_sha256": "0d1cd39b1db8f8e54cbc921ea34ecca121c7de08ac9ab17808247f91d6e5fc6c"
   },
   ".claude/skills/roadmap/SKILL.md": {
     "testa": "599aff6d3d25ace44071b3a46a4f64b44fef5ca4",
     "il": "2026-12-16",
-    "locale_sha256_lf": "4eb99a4118a2a924fd7a225902634c3903cd0b0305d906ff08e83dc7afa3bc3c"
+    "locale_sha256_lf": "4eb99a4118a2a924fd7a225902634c3903cd0b0305d906ff08e83dc7afa3bc3c",
+    "senza_blocco_sha256": "4eb99a4118a2a924fd7a225902634c3903cd0b0305d906ff08e83dc7afa3bc3c"
   },
   ".claude/templates/tools/allinea-tutti.ps1": {
     "testa": "bfc49ca2f40f04b90cf3368e4f76873f961f153a",
@@ -25,8 +28,9 @@
     "locale_sha256_lf": "31f3141a4b0566dea9c6dcec94d21307e0ad8efc579d761026d9b7debb24e06b"
   },
   "tools/lint-memoria.py": {
-    "testa": "6b988c06e1b944c033cbc7dd24b9d1ff15a12f12",
-    "il": "2026-12-22",
-    "locale_sha256_lf": "62552eb0a603747041a7432402f4ca73967b1d821390af5c58774415659731f3"
+    "testa": "1b968657c59d0acc173e8604cfbfc237eb8411da",
+    "il": "2026-12-29",
+    "locale_sha256_lf": "40364b781de6a4935cac2eed697a18417c652c64ecb1be85f836e32a90ef8902",
+    "senza_blocco_sha256": "25d67a4e6b92f00539427dadbdb9d9923e296a59c0a810a309a1622e5088be05"
   }
 }

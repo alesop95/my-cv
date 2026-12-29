@@ -248,6 +248,121 @@
           "destinazione": "tools/vault-progetto.py"
         }
       ]
+    },
+    "operations-log": {
+      "stato": "rifiutato",
+      "data": "2026-12-29",
+      "motivo": "nessun lavoro operativo su macchine o ambienti: progress.md e decisions.md bastano"
+    },
+    "alignment": {
+      "stato": "rifiutato",
+      "data": "2026-12-29",
+      "motivo": "scadenze ed età delle fonti sono già controllate da fonti-registro.py, ascolto-progetti.py e lint-memoria.py"
+    },
+    "automation-starter": {
+      "stato": "rifiutato",
+      "data": "2026-12-29",
+      "motivo": "nessun compito ricorrente fuori sessione: i controlli girano all'apertura con gli hook"
+    },
+    "stack-profiles": {
+      "stato": "rifiutato",
+      "data": "2026-12-29",
+      "motivo": "nessuno degli stack coperti: il progetto è LaTeX con strumenti che arrivano dal template"
+    },
+    "claude-code-handoff": {
+      "stato": "rifiutato",
+      "data": "2026-12-29",
+      "motivo": "duplicherebbe l'agente nativo di guida a Claude Code e richiede una chiave API a consumo nel workflow"
+    },
+    "subagent-template": {
+      "stato": "rifiutato",
+      "data": "2026-12-29",
+      "motivo": "c'è già latex-cv-assistant e la revisione del codice passa dalla skill di sistema analisi-codice"
+    },
+    "diagrams": {
+      "stato": "rifiutato",
+      "data": "2026-12-29",
+      "motivo": "nessun file .mmd nel progetto"
+    },
+    "docx-to-docs": {
+      "stato": "rifiutato",
+      "data": "2026-12-29",
+      "motivo": "nessun file .docx da trasformare in documentazione"
+    },
+    "knowledge-wiki": {
+      "stato": "rifiutato",
+      "data": "2026-12-29",
+      "motivo": "la conoscenza trasversale sta già in vault-di-progetto, adottato"
+    },
+    "community-sources": {
+      "stato": "rifiutato",
+      "data": "2026-12-29",
+      "motivo": "lo strumento che serve si esegue dalla copia in .claude/templates, senza istanziarlo"
+    },
+    "discord-mcp": {
+      "stato": "rifiutato",
+      "data": "2026-12-29",
+      "motivo": "nessun agente residente che legga canali Discord"
+    },
+    "book-to-skill": {
+      "stato": "rifiutato",
+      "data": "2026-12-29",
+      "motivo": "nessun libro o manuale tecnico fra le fonti"
+    },
+    "book-bib-extract": {
+      "stato": "rifiutato",
+      "data": "2026-12-29",
+      "motivo": "nessuna bibliografia da libri"
+    },
+    "academic-researcher": {
+      "stato": "rifiutato",
+      "data": "2026-12-29",
+      "motivo": "nessuna ricerca bibliografica o stato dell'arte nel progetto"
+    },
+    "openalex": {
+      "stato": "rifiutato",
+      "data": "2026-12-29",
+      "motivo": "nessuna letteratura scientifica da cercare"
+    },
+    "paperqa2": {
+      "stato": "rifiutato",
+      "data": "2026-12-29",
+      "motivo": "nessun corpus di paper da interrogare"
+    },
+    "feynman": {
+      "stato": "rifiutato",
+      "data": "2026-12-29",
+      "motivo": "nessuna ricerca tecnica o scientifica autonoma da svolgere"
+    },
+    "arxiv-cli": {
+      "stato": "rifiutato",
+      "data": "2026-12-29",
+      "motivo": "presuppone academic-researcher, non adottato"
+    },
+    "grobid": {
+      "stato": "rifiutato",
+      "data": "2026-12-29",
+      "motivo": "presuppone academic-researcher, non adottato"
+    },
+    "zotero-mcp": {
+      "stato": "rifiutato",
+      "data": "2026-12-29",
+      "motivo": "presuppone academic-researcher, non adottato"
+    },
+    "academix": {
+      "stato": "rifiutato",
+      "data": "2026-12-29",
+      "motivo": "presuppone academic-researcher, non adottato"
+    },
+    "semantic-scholar-mcp": {
+      "stato": "rifiutato",
+      "data": "2026-12-29",
+      "motivo": "presuppone academic-researcher, non adottato"
+    },
+    "refchecker-mcp": {
+      "stato": "rifiutato",
+      "data": "2026-12-29",
+      "motivo": "presuppone academic-researcher, non adottato"
     }
   },
   "tornate": [
@@ -361,6 +476,147 @@
         "wshobson-agents",
         "zotero-mcp"
       ]
+    },
+    {
+      "data": "2026-12-29",
+      "catalogo": [
+        "academic-researcher",
+        "academix",
+        "agent-catalog",
+        "agenti-terminale",
+        "alignment",
+        "anatomy",
+        "andrej-karpathy-skills",
+        "anki-mcp",
+        "anonymization",
+        "anti-slop",
+        "arxiv-cli",
+        "automation-starter",
+        "blender-skills",
+        "book-bib-extract",
+        "book-to-skill",
+        "caveman",
+        "ccusage",
+        "claude-code-handoff",
+        "claude-code-router",
+        "claude-mem",
+        "claude-seo",
+        "code-context",
+        "code-simplifier",
+        "codebase-learning",
+        "codebase-memory-mcp",
+        "comandi-ragionamento",
+        "community-sources",
+        "context-mode",
+        "context7",
+        "craft-apps",
+        "cyber-lab",
+        "deepwiki-mcp",
+        "deepwiki-skill",
+        "dev-skills",
+        "diagram-design",
+        "diagrams",
+        "discord-mcp",
+        "doc-ingest",
+        "documentazione-didattica",
+        "docx-to-docs",
+        "drawio-skill",
+        "feynman",
+        "figma-mcp",
+        "fix-typography",
+        "gancio-globale",
+        "github-mcp",
+        "graphify",
+        "grc-skills",
+        "grobid",
+        "guardia-pubblicazione",
+        "hallmark",
+        "headroom",
+        "hermes-agent",
+        "hooks-starter",
+        "humanizer",
+        "impeccable",
+        "instradamento-modelli",
+        "knowledge-mcp",
+        "knowledge-wiki",
+        "latex",
+        "lavoro-a-lotti",
+        "learning-agent",
+        "linear-mcp",
+        "llm-local",
+        "matt-pocock-skills",
+        "md-unwrap",
+        "memoria-di-progetto",
+        "micro-passi",
+        "mods-claude-code",
+        "multiclaude",
+        "nimbalyst",
+        "notebooklm-bridge",
+        "obsidian-skills",
+        "openalex",
+        "operations-log",
+        "paperqa2",
+        "pipeline-app",
+        "playwright-mcp",
+        "ponytail",
+        "psmux",
+        "rea",
+        "readme-sync",
+        "refchecker-mcp",
+        "repomix",
+        "roadmap",
+        "rtk",
+        "scientific-skills",
+        "security-audit",
+        "semantic-scholar-mcp",
+        "sentry-mcp",
+        "serena",
+        "stack-profiles",
+        "stratega-impresa",
+        "subagent-template",
+        "superpowers",
+        "taste-skill",
+        "timeline-progetto",
+        "tmux-claude-hatch",
+        "vault-di-progetto",
+        "veeam-linux",
+        "vercel-mcp",
+        "verifica-link",
+        "voicestudio",
+        "voicestudio-mcp",
+        "voltagent-subagents",
+        "vps-baseline",
+        "web-design-guidelines",
+        "wshobson-agents",
+        "zotero-mcp"
+      ],
+      "viste": [
+        "gancio-globale",
+        "micro-passi",
+        "obsidian-skills"
+      ]
     }
-  ]
+  ],
+  "settori": {
+    "fondamenta": {
+      "stato": "confermato",
+      "data": "2026-12-29",
+      "motivo": "168 commit nella storia, memoria e strumenti di progetto in uso"
+    },
+    "scrittura": {
+      "stato": "confermato",
+      "data": "2026-12-29",
+      "motivo": "il prodotto è un documento LaTeX e la memoria è prosa tracciata"
+    },
+    "fonti": {
+      "stato": "confermato",
+      "data": "2026-12-29",
+      "motivo": "registro delle fonti in uso e PDF tracciati"
+    },
+    "comprensione": {
+      "stato": "escluso",
+      "data": "2026-12-29",
+      "motivo": "nessun file di codice proprio da comprendere: la parola grafo nella dichiarazione indica il grafo dei link, non una codebase"
+    }
+  }
 }

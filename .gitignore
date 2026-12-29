@@ -59,3 +59,8 @@ desktop.ini
 
 # vista Obsidian del progetto: si ricrea con vault-progetto.py crea
 _vault*/
+
+# Stato personale di Obsidian: mai versionato.
+**/.obsidian/workspace*.json
+# Proposte di fusione dell'allineamento: si leggono e si cancellano, mai versionate.
+*.conflitto

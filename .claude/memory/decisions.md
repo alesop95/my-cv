@@ -320,7 +320,7 @@ Conseguenza: ogni domanda rivolta all'utente e rimasta senza risposta va ripresa
 
 - Data: 2026-12-18
 - Stato: accettata
-- Contesto: per un'analisi privata del livello `_notes/` è stato costruito un foglio di calcolo  che replica il motore di fiscal-toolkit e lo estende. Il proprietario vuole un motore più completo dei calcolatori della community e vuole che all'apertura si controllino non solo i progetti collegati ma anche le fonti e la normativa.
+- Contesto: per un'analisi privata del livello `_notes/` è stato costruito un foglio di calcolo che replica il motore di fiscal-toolkit e lo estende. Il proprietario vuole un motore più completo dei calcolatori della community e vuole che all'apertura si controllino non solo i progetti collegati ma anche le fonti e la normativa.
 - Decisione: ogni estensione del motore di calcolo si sviluppa in fiscal-toolkit, con prove; my-cv la usa richiamandola e non la duplica. La richiesta è registrata come consegna nel registro di fiscal-toolkit. All'apertura della sessione `tools/fonti-registro.py` legge un registro privato delle fonti (`_notes/fonti-registro.json`), segnala quelle da leggere o da riverificare, la freschezza dell'indice normativo di legal-consultant e gli atti entrati nell'indice dopo l'ultimo controllo che contengono le frasi sorvegliate.
 - Conseguenze: il foglio del livello privato resta un prototipo finché il motore non copre le stesse voci; lo strumento è generico ed esce in silenzio dove il registro non c'è, quindi un clone pubblico non vede niente; il registro si aggiorna a mano e l'ultimo controllo si segna con `--segna` dopo aver letto gli atti nuovi.
 

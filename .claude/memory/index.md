@@ -5,9 +5,9 @@
 ## Stato
 
 ```
-Branch attivo:         main
-Commit di riferimento: 9f33445 (2026-12-22, "Strumenti di progetto aggiornati")
-Data snapshot:         2026-12-22
+Branch attivo:         chore/allineamento-template-pending
+Commit di riferimento: a8f8533 ("Memoria: consegne, fonti e normativa all apertura, stato del filone")
+Data snapshot:         2026-12-29
 ```
 
 Dal bootstrap (3485498) sono arrivati cinquantasette commit, contati il 2026-09-22. Il CV è completo, trilingue e sta su una pagina sola in tutte e tre le lingue. La passata di sincronizzazione del 2026-09-09, che era rimasta senza commit, è entrata in `60826c1` insieme al riancoraggio delle nove schede. Va registrato uno scarto fra messaggio e contenuto di quel commit, perché altrimenti chi legge la storia si aspetta di trovarci il lavoro sbagliato: il messaggio annuncia la chiusura del microstep 1, ma il commit è stato dato mentre quella chiusura era ancora in corso e la memoria che la descrive non era scritta, quindi ne contiene soltanto la passata del giorno prima. Il lavoro di memoria del 2026-09-10 è poi entrato in `a0e666c`, `4ef0d58` e `99482d3`, e resta fuori dal commit soltanto la registrazione del microstep 1C con ADR-012. Commit e push restano manuali, come da vincoli di team.
@@ -39,6 +39,18 @@ Dal 2026-12-02 tutte e nove sono ancorate a `7bf003a` dopo una passata di `sync-
 Meta-stato, sotto `.claude/memory/`, fuori dalla tabella perché non porta frontmatter di riconciliazione: questo file aggiornato al 2026-09-10, `progress.md` con in testa la voce che chiude il microstep 1 della Fase 7, `decisions.md` con ADR-011 e con l'emendamento del 2026-09-08 ad ADR-010.
 
 ## Punto di ripresa
+
+Stato del 2026-12-29, da leggere per primo. Allineamento al template `6918c66` e gate dei pacchetti fatti sul ramo `chore/allineamento-template-pending`, in attesa del commit del proprietario. Tre pacchetti aspettano una sua risposta: `gancio-globale`, `micro-passi`, `obsidian-skills`. Il CV è fermo e completo. Il prossimo lavoro di codice è la prima area della revisione retroattiva, nell'elenco qui sotto.
+
+## Revisione retroattiva del codice, aree in ordine di rischio
+
+Consegna 8c7ea388. Solo codice proprio: gli strumenti che arrivano dal template si revisionano lì. Un'area per giro, con la sua voce di work-log e la revisione registrata; la consegna si chiude con la ricevuta quando le caselle sono tutte piene.
+
+- [ ] Pubblicazione e dati: `tools/guardia-cv.py`, `tools/check-proton-links.mjs`
+- [ ] Rilascio del CV: `scripts/build-multilang.ps1`, `scripts/build-multilang.sh`
+- [ ] Generatori che riscrivono schede: `tools/extract-cv-links.py`, `tools/extract-ecosystem.py`, `tools/session-check.sh`; caso già visto, i conteggi a zero quando i dischi non sono montati
+- [ ] Controlli dei link in sola lettura: `scripts/check-links.*`, `scripts/check-skill-links.*`, `tools/check-blog-topics.py`
+- [ ] Ascolto e fonti: `tools/ascolto-progetti.py`, `tools/fonti-registro.py`, `tools/check-crescita-progetti.py`
 
 Stato del 2026-12-15. La finanza è una competenza della mappa (`fin`, in projects e skills, pubblicati); otto attestati nuovi sono censiti solo nel livello privato. Dal 2026-12-15 il CV porta il titolo «Head of IT & Information Security, Applied AI Engineer» e la pagina dei corsi i sei attestati nuovi; il debito tipografico di legal-consultant è chiuso e i sei progetti personali sono allineati al template (2026-12-16). Le schede di contesto restano ancorate a `7bf003a`.
 

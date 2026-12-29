@@ -5,6 +5,22 @@
 ---
 
 
+## 2026-12-29 - Allineamento al template 6918c66, gate dei pacchetti, consegna della revisione presa in carico
+
+Lavoro sul ramo `chore/allineamento-template-pending`. Il progetto è allineato al commit `6918c66` del template: seconda misura con zero conflitti, `tools/lint-memoria.py` fuso a mano e registrato. Il CV non è stato toccato: dopo l'ultima compilazione in `main.tex` è cambiata solo una riga di commento, quindi i sei PDF sono aggiornati e non serviva ricompilare.
+
+Gate dei pacchetti: settori confermati fondamenta, scrittura e fonti; escluso comprensione, perché il progetto non ha una codebase propria da capire. Ventitré voci rifiutate perché le decidono i fatti del progetto, ciascuna con il motivo in `.claude/pacchetti.json`. Restano al proprietario `gancio-globale`, `micro-passi` e `obsidian-skills`.
+
+Consegna 8c7ea388, revisione retroattiva del codice: le aree sono elencate per rischio in `memory/index.md`, con una casella ciascuna. Nessuna area è stata ancora revisionata. L'esito 1 di `guardia-pubblicazione.py` lanciata da sola sui sei PDF è atteso: `chiudi` usa la prova `--autotest` e `guardia-cv.py`, che conosce l'eccezione di ADR-006 e passa.
+
+Il motore di calcolo è cresciuto in fiscal-toolkit, sul ramo `feat/costo-azienda`. Sulla postazione di casa mancano i percorsi `E:\<progetto>` e `D:`: finché non si montano, `session-check.sh` e i generatori con `--write` azzererebbero i conteggi delle schede e non vanno lanciati lì.
+
+Su decisione del proprietario questo registro è stato corretto anche nelle voci passate, in deroga alla regola di sola aggiunta: tolte le descrizioni di note private che non servono al progetto. Gli stessi passaggi sono stati tolti da `memory/index.md`, `memory/lezioni-template.md` e `context/roadmap.md`. Secondo passaggio nello stesso giorno su `memory/decisions.md`, `context/roadmap.md`, `tools/fonti-registro.py` e la norma sulle fonti non recuperabili. Restano nella storia di git: le regole per la pulizia sono pronte nel livello privato e provate con `riscrittura-storia.py` su 2.231 versioni di file, con zero residui; la riscrittura la lancia il proprietario.
+
+**File:** `CLAUDE.md`, `.claude/`, `tools/`, `.claude/pacchetti.json`, `.claude/memory/index.md`, `.claude/memory/lezioni-template.md`, `.claude/context/current-work.md`, `.claude/context/roadmap.md`.
+
+**Template:** nessuna.
+
 ## 2026-12-23 - Stato del progetto a fine giornata
 
 Oggi il lavoro è andato al template, che il proprietario ha voluto chiuso prima di tornare qui: sei commit a code (01, 01b, 02, 03, gruppo A, gruppo B), con la correzione del passo di wipe di `chiudi` che non partiva. Il lavoro di my-cv resta dov'era il 2026-12-22 e riparte da tre punti in quest'ordine: la milestone di fiscal-toolkit, pronta e verificata, che aspetta il chiudi del proprietario; il profilo ricavato dai documenti canonici dei progetti; la sezione Competenze del CV.
@@ -169,7 +185,7 @@ Il proprietario ha risposto alle dodici domande delle proposte del 2026-12-11. I
 
 ## 2026-12-14 - CV allineato alle pagine dei progetti
 
-Il proprietario ha accettato le proposte del 2026-12-11 riservandosi una revisione complessiva. In main.tex sono cambiate 15 righe nelle tre lingue: titoli e contenuti delle cinque competenze Intrawelt allineati ai nomi della mappa (pianificazione e documentazione, leadership IT e fornitori, cybersecurity con governance e protezione dei dati; tolte certificazione qualità, licenze e presenze, management di team e imprenditorialità tecnica, che nessuna fonte registra), periodo aziendale da 09/2024 a 10/2024 e personale da 09/2023 a 07/2025, scenia come prodotto di squadra con decisioni architetturali, sicurezza e rilascio del proprietario, Intralino senza il corpus di 3.000 pagine (nessuna fonte) e con il server MCP in prova al posto del client, QA delle traduzioni con il banco di prova per lingua, password manager tolto dai progetti aziendali (è il progetto personale), monitoraggio caselle e avvisi RMM, sistema di progetto per agenti con 110 pacchetti, VHS e Android ridotti a ciò che c'è, disaster recovery sostituito da backup con prove di ripristino, commento della sezione Skills aggiornato. La prima build usciva su due pagine in inglese e spagnolo; tre giri di accorciamento hanno riportato le tre versioni a due colonne su una pagina, misurato con pdfinfo, e le ATS restano su due come al commit precedente. Controllo a vista della versione spagnola fatto.
+Il proprietario ha accettato le proposte del 2026-12-11 riservandosi una revisione complessiva. In main.tex sono cambiate 15 righe nelle tre lingue: titoli e contenuti delle cinque competenze aziendali allineati ai nomi della mappa (pianificazione e documentazione, leadership IT e fornitori, cybersecurity con governance e protezione dei dati; tolte certificazione qualità, licenze e presenze, management di team e imprenditorialità tecnica, che nessuna fonte registra), periodo aziendale da 09/2024 a 10/2024 e personale da 09/2023 a 07/2025, scenia come prodotto di squadra con decisioni architetturali, sicurezza e rilascio del proprietario, Intralino senza il corpus di 3.000 pagine (nessuna fonte) e con il server MCP in prova al posto del client, QA delle traduzioni con il banco di prova per lingua, password manager tolto dai progetti aziendali (è il progetto personale), monitoraggio caselle e avvisi RMM, sistema di progetto per agenti con 110 pacchetti, VHS e Android ridotti a ciò che c'è, disaster recovery sostituito da backup con prove di ripristino, commento della sezione Skills aggiornato. La prima build usciva su due pagine in inglese e spagnolo; tre giri di accorciamento hanno riportato le tre versioni a due colonne su una pagina, misurato con pdfinfo, e le ATS restano su due come al commit precedente. Controllo a vista della versione spagnola fatto.
 
 Nel sito projects il link al documento sul modello di harmonic-tension-vst3 è tornato nelle tre lingue: l'allarme del 2026-12-11 era sbagliato, perché ogni link pubblico di Proton Drive porta la chiave nella parte dopo il cancelletto, compresi i dodici link Proton del CV, e quel documento descrive un progetto del proprietario. Pagine personali rigenerate, build strict verde, anonimizzazione pulita su projects e my-cv, inventario dei link rigenerato (conta le pagine di projects non ancora committate).
 
