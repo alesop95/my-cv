@@ -117,6 +117,8 @@ Le icone associate a `\cvLocationMarker` e `\cvDateMarker` dentro `\cvevent` son
 \renewcommand{\eventname}{Evento}
 ```
 
+Dal 2026-12-30 `main.tex` ridefinisce `\datename` e `\locationname` con `\cvtext`, e la macro `\cvluogo{azienda}{comune}` scrive il comune al posto del nome dell'azienda nella sola variante ATS.
+
 Una traduzione completa del documento richiede tre passaggi distinti: tradurre manualmente tutto il contenuto (titoli, descrizioni, esperienza), ridefinire le etichette automatiche della classe come sopra, e caricare `babel` con l'opzione `italian`. Questo è rilevante per la Fase 5 della roadmap (multilingua): se si introduce un layer di contenuto parametrizzato per lingua, le etichette di classe vanno parametrizzate allo stesso modo del contenuto, non lasciate fisse in inglese.
 
 ## Sillabazione: gli schemi della lingua senza babel
@@ -146,7 +148,7 @@ La regola pratica che ne esce, valida per ogni icona aggiunta in futuro: se acco
 
 ## Macro locali di collegamento
 
-Oltre alle macro della classe, il preambolo di `main.tex` definisce quattro estensioni locali che gestiscono i collegamenti verso i siti satellite, e che nessuna documentazione di altaCV descrive perché non appartengono alla classe.
+Oltre alle macro della classe, il preambolo di `main.tex` definisce sei estensioni locali che gestiscono i collegamenti verso i siti satellite, e che nessuna documentazione di altaCV descrive perché non appartengono alla classe.
 
 Tre sono campi della riga contatti, creati con `\NewInfoField`, il meccanismo che altaCV espone proprio per aggiungere campi che non ha di suo. Vivono nella stessa famiglia di `\linkedin` e `\github` e si usano allo stesso modo dentro `\personalinfo`: `blog` con l'icona `\faBlog`, `projectsSite` con `\faFolderOpen`, `githubCorp` con `\faGithub` e il prefisso di dominio già incorporato.
 
@@ -169,6 +171,8 @@ La quarta è `\bloglinkwrap`, che collega una voce della sezione Interessi alla 
 ```
 
 Il vincolo tecnico da non perdere di vista sta nella struttura, non nel contenuto: la scelta fra i due URL avviene prima di chiamare `\href`, mai dentro il suo argomento. hyperref applica catcode speciali all'argomento URL, e un `\cvtext` annidato lì dentro rischia di non espandersi, stampando il testo letterale della macro invece del link risolto. È lo stesso genere di trappola del bug di `\ifdefstring` descritto più sotto, e qualsiasi macro di collegamento aggiunta in futuro va costruita con questa forma.
+
+`\progetto{percorso/}{testo}` e `\competenza{percorso}{testo}`, aggiunte il 2026-12-29, collegano una pagina dei siti projects e skills nella lingua del CV. I due siti hanno basi diverse: projects tiene l'italiano alla radice e `es/`, `en/` come prefissi, skills tiene l'inglese alla radice e `it/`, `es/`. Anche qui la lingua si sceglie con `\cvtext` prima di chiamare `\href`. `tools/extract-cv-links.py` legge le due definizioni per ricavare i tre indirizzi.
 
 Esiste anche `\bloglink`, la variante che aggiunge un'icona a cartella separata invece di rendere cliccabile il testo: è ancora definita nel preambolo ma non è più chiamata da nessuna parte dopo il passaggio a `\bloglinkwrap`. Va quindi considerata codice morto lasciato consapevolmente, non una macro disponibile all'uso.
 

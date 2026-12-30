@@ -11,7 +11,7 @@ last-verified-commit: cd2dc34
 
 > Riscritta il 2026-07-06 a partire dal contenuto reale delle quattro note di analisi trovate in `[TBC]_DA SISTEMARE, LATEX, VARIE, PENDING/` (ora archiviate in `_notes/tbc-archive/da-sistemare/`), non dai soli titoli dei file. Le fasi sotto sono ordinate per dipendenza, non per urgenza uniforme: la Fase 1 blocca tutte le altre, le Fasi 3-6 sono indipendenti tra loro e si possono affrontare in qualunque ordine dopo la Fase 2.
 
-## Mappa dello stato (aggiornata il 2026-09-22)
+## Mappa dello stato (aggiornata il 2026-12-29)
 
 Vista d'insieme di ogni voce ancora aperta, dentro questo repository e nelle dipendenze esterne da cui `my-cv` attinge. Il dettaglio narrativo di ciascuna riga sta nella fase corrispondente qui sotto, o nella scheda `external-dependencies.md` per le dipendenze fuori repository.
 
@@ -27,12 +27,12 @@ Dal 2026-09-22 questa tabella non è più l'unico posto dove guardare, ed è ben
 | my-cv, difetti noti | Strumenti tipografici non preservano la fine riga | Non più presente, provato il 2026-12-29 su file LF e CRLF | Nessuna, chiuso |
 | my-cv, difetti noti | Virgoletta dritta in "Hold Me Tight" | Non più applicabile, verificato il 2026-09-22: il testo è uscito da `main.tex` il 2026-07-15 e in `projects` le virgolette sono simmetriche | Nessuna, chiuso |
 | Fase 7, microstep 5 | Pipeline `lettore-doc` → `skills-repo` su `Ongoing studies` | Sorgente dichiarata e riparata il 2026-09-14, zero cicli eseguiti | Passo 0: selezionare i documenti di `Cybersec, BC, IT governance, DevOps, Programming, Networking` (area scelta oggi come prima), poi `prepare_graphify_source.py` e la sessione `/graphify .` in una sessione dedicata su `lettore-doc` |
-| folder-sync-watcher | Nomi di cartella disallineati fra i due lati del mirror (ADR-010) | Rischio noto dal 2026-09-14, non presidiato nel codice; un caso reale già chiuso a mano | Verificare a mano i nomi di primo livello prima di ogni futuro ripuntamento; un preflight automatico è stato valutato e non implementato |
-| skills-repo (via lettore-doc) | 30 pagine di Capability più le competenze trasversali, da tradurre IT/ES | Meccanismo trilingue pronto, contenuto mancante | Lavoro di contenuto per domini, una sessione per blocco; non è lavoro di questo repository |
+| folder-sync-watcher | Progetto da dismettere (decisione del 2026-12-03) | Il repository su GitHub è pubblico e non archiviato | Il proprietario verifica che le copie degli studi su Proton e OneDrive siano complete, poi si archivia |
+| skills-repo | Pagine delle competenze in italiano, inglese e spagnolo | Chiuso con ADR-023: le pagine si generano nelle tre lingue dalla mappa in `projects` | Nessuna, chiuso |
 | skills-repo, projects | Palette allineata a `main.tex` | `skills` allineata il 2026-09-14 (stesso `extra.css` già in uso su `projects`), build verificata | Nessuna, chiuso |
-| skills-repo, projects | Contenuto delle pagine pubblicate ripulito dai segni di scrittura AI (trattini lunghi, frecce decorative, grassetto in eccesso, chiusure a effetto) | Skill `humanizer` installata in entrambi il 2026-09-14, passata di pulizia non ancora eseguita sul contenuto | Passata sistematica su tutte le pagine pubblicate, nelle tre lingue, in una sessione dedicata per repository |
-| blog-alessio | Palette non allineata al CV | Allineata il 2026-09-14: i tre token colore di `globals.css` (`--color-paper`, `--color-ink`, `--color-accent`, chiaro e scuro) ripuntati sulla palette del CV, struttura e font del blog intatti per scelta esplicita dell'utente | Verificare a video con `pnpm dev`, poi commit manuale |
-| projects | Pagina "Progettazione e documentazione della rete" (`docs/company/network-infrastructure-documentation.md`) | Descrive solo lo scope iniziale; il progetto reale su `X:\cartella-lavoro-1` è molto più avanti (segmentazione VLAN, hardening firewall, mappa di rete interattiva) | Da riscrivere insieme all'utente: la scelta di cosa è raccontabile pubblicamente è editoriale e di sicurezza insieme, non delegabile |
+| skills-repo, projects | Segni di scrittura generata nelle pagine pubblicate | Chiuso il 2026-12-29: filtri del pacchetto anti-slop e lettura a mano delle pagine personali e aziendali in italiano | Nessuna, chiuso |
+| blog-alessio | Revisione dei contenuti | Palette e caratteri del CV dal 2026-12-09; lingua del documento, pagina 404 e feed corretti il 2026-12-29 | Il proprietario sceglie quali articoli tenere: il CV rimanda alla pagina del tema songwriting, che esiste solo finché un articolo lo porta |
+| projects | Pagina sulla rete aziendale | Chiusa: riscritta con lo stato reale del progetto, riletta il 2026-12-29 | Nessuna, chiuso |
 
 ## Fase 1 - Bootstrap tecnico (completata il 2026-07-06)
 

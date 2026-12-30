@@ -4,6 +4,56 @@
 
 ---
 
+## 2026-12-30 (mattina) - Pagine dei progetti tutte riscritte, competenze riallineate
+
+Nel repository `projects` sono riscritte dalle fonti le pagine rimaste: ventidue aziendali, ventuno personali e tre accademiche, in tre lingue. Con le tredici del 29 sono tutte le pagine di progetto. Le aziendali poggiano soltanto su fatti già pubblici, perché i sorgenti non sono raggiungibili da questa postazione (voce 47 della roadmap): dove mancava una prova la frase è stata tolta. Rilettura del testo italiano pagina per pagina; inglese e spagnolo hanno passato i controlli automatici e non una rilettura intera.
+
+Correzioni di sostanza: dichiarati prototipi mai entrati in funzione due progetti che le pagine davano per completi; una rete descritta come esistente è ora un progetto; tolta una deduzione sul benchmark non sostenuta dalla misura; corretta la raccomandazione su un protocollo che il produttore ha annunciato di ritirare, verificata sulla sua documentazione. Il titolo «Head of IT» è uguale nel CV, nelle pagine aziendali e nelle competenze. In `data/competenze.json` e `data/personal_meta.json` corrette le voci che dicevano più delle pagine; pagine delle competenze rigenerate, con le introduzioni corrette alla fonte (`contenuti/competenze` di `skills`).
+
+Misure: 192 diagrammi in 168 pagine disegnati nel browser senza errori, undici troppo larghi per la colonna e ridisposti, scala minima ora 0,64; due riguardati a video. Build `--strict` verde per i due siti. Nessun indirizzo privato e nessun trattino lungo nelle pagine pubblicate; quattro segnalazioni di stile rilette.
+
+Schede: STACK.md: verificata, nessun cambio. architecture.md: verificata, nessun cambio. current-work.md: verificata, nessun cambio. deployment.md: verificata, nessun cambio. external-links.md ed external-dependencies.md: rigenerate.
+
+**Template:** nessuna
+
+## 2026-12-30 - CV riletto nelle tre lingue, testo estratto corretto
+
+Rilettura del testo estratto dai sei PDF. Tre correzioni in `main.tex`, tutte nel testo che un lettore automatico riceve e nessuna visibile nella versione a due colonne: il telefono usciva come «phone: tel:+39» spezzato su due righe e ora è una voce leggibile; le etichette nascoste di data e luogo sono nella lingua del CV; nella variante ATS il campo del luogo portava il nome dell'azienda e ora porta il comune, con la macro `\cvluogo`. PDF ricompilati: una pagina a due colonne, due pagine ATS, nessun overfull. Il conteggio «40 repository, 110 pacchetti» resta, per difetto: 13 repository di lavoro e 27 personali contati il 14 dicembre, 113 voci nel catalogo al 29.
+
+Schede: STACK.md: verificata, nessun cambio. altacv-reference.md: aggiornata.
+
+**Template:** nessuna
+
+## 2026-12-29 (sera) - Link del CV per lingua, pagine dei progetti riscritte dalle fonti
+
+In `main.tex` due macro, `\progetto` e `\competenza`, scelgono l'indirizzo nella lingua del CV. Correggono un errore: i CV inglese e spagnolo aprivano le pagine dei progetti in italiano, quello italiano apriva le competenze in inglese. Ora ogni progetto nominato ha il proprio link; 123 indirizzi dei due siti provati, tutti raggiungibili. Sei PDF ricompilati: una pagina a due colonne, due pagine ATS. `tools/extract-cv-links.py` riconosce le due macro e le due schede dei link sono rigenerate.
+
+Nel repository `projects` tredici pagine personali su trentaquattro sono riscritte nelle tre lingue dai documenti e dal codice di ciascun progetto, con architettura, scelte scartate, misure e limiti; diagrammi mermaid attivati in `mkdocs.yml`, build `--strict` verde. La resa a video dei diagrammi non è stata guardata. Restano da riscrivere le altre pagine personali e le ventidue aziendali.
+
+Schede rispetto a queste modifiche: `altacv-reference.md` aggiornata con le due macro. STACK.md: verificata, nessun cambio. architecture.md: verificata, nessun cambio. current-work.md: verificata, nessun cambio. deployment.md: verificata, nessun cambio.
+
+**Template:** nessuna
+
+## 2026-12-29 - Link pubblici verificati, pagine riallineate ai progetti, README, blog corretto
+
+Verifica dei link, tutti raggiungibili. Perimetro: gli 81 indirizzi del CV (`scripts/check-links.sh`), i 496 indirizzi unici delle 405 pagine nelle mappe dei tre siti, i 52 indirizzi web e i rimandi locali nei README dei repository pubblici. I 12 link Proton sono stati aperti e decifrati con `check-proton-links.mjs`; i sette certificati Udemy, che ai controlli automatici rispondono 403, sono stati aperti nel browser. Restano senza riscontro automatico soltanto LinkedIn e pochi siti che rifiutano la connessione o i robot (npm, BCE, oosmetrics).
+
+Pagine di `projects` confrontate con lo stato dei repository e corrette nelle tre lingue: `real-estate` (sei aree dell'applicazione web scritte, 350 prove Python e 526 dell'applicazione, misura della CI del 29/12), `fiscal-toolkit`, `home-lab-cybersec-networking`, `retrogame-mod-pok-dev`, `windows-status`, `template-claude-developing`. Tolti i conteggi che invecchiano da soli, un avviso redazionale interno visibile ai visitatori negli indici aziendali e una frase senza riferimento nella pagina del verificatore di traduzioni; il guanto è indicato come lavoro in collaborazione. Aggiornate le prove in `competenze.json` e rigenerate le pagine di `skills`. Filtri anti-slop sui testi: quattro segnalazioni residue, tutte sugli elenchi di tre elementi di `windows-status`, lasciate perché gli elementi sono quelli.
+
+README: scritti dove mancavano (`my-cv`, `projects`, `pw-manager`, `rodrainaudio-reverse-eng`, `totocalcio`), riscritto quello di `fiscal-toolkit`, che negava l'esistenza del codice, e corretto quello di `telegram-drive-secure`, che non diceva di essere una copia personale di un progetto altrui e aveva sedici immagini e un rimando alla licenza rotti. I comandi di calcolo di `fiscal-toolkit` sono stati provati; quelli di `pw-manager` e la compilazione di `rodrainaudio-reverse-eng` no.
+
+Blog: `<html lang>` segue la lingua della pagina, pagina 404 propria, indirizzo segnaposto tolto dai feed. Controllo dei tipi, 15 prove unitarie, costruzione e 30 prove Playwright verdi.
+
+Roadmap: tolte le voci 19, 20, 41, 43 e 44, già risolte o chiuse in questo giro; per la 41 i due percorsi inesistenti nelle schede di `analog-to-digital-VHS-converter` sono stati tolti e le espressioni rotte di `diy-2way-monitors-home` non si trovano più.
+
+Limite del giro: i progetti aziendali non sono raggiungibili da questa postazione. La loro descrizione resta quella letta il 2026-12-18; nelle pagine aziendali sono cambiati solo due punti di testo, nessun fatto. Aperta la voce 47.
+
+Dati personali: `Test-Anonymization.py`, con i valori di questo progetto, è stato passato sui nove repository toccati. I riscontri bloccanti sono stati guardati uno per uno e sono falsi positivi, cioè soglie di legge, importi sintetici, costi di servizi, nomi di file di icone e numeri dentro un diagramma.
+
+dev-testing.md: verificata, nessun cambio.
+
+**Template:** nessuna
+
 ## 2026-12-29 - Pagina del corso frontend nel sito projects, competenze rigenerate
 
 Scritta nel repository `projects` la pagina `frontend-evolution-drum-machine` nelle tre lingue, dai testi in `data/personal_overrides/` e dalla voce in `data/personal_meta.json`, con due competenze in `data/competenze.json`: sviluppo full-stack e test, CI/CD e rilascio. Rigenerate le pagine di `skills`: quindici file, `genera_competenze.py --check` allineato. I due siti si costruiscono con `mkdocs build --strict` senza errori. I numeri sono ricontati nel repository del corso e nel registro della sua ultima esecuzione su GitHub: 27 moduli, 26 laboratori, sette lavori riusciti.

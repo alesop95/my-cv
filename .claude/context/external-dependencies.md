@@ -24,10 +24,10 @@ Il blocco è generato da `tools/extract-cv-links.py` e non si modifica a mano: s
 
 ```mermaid
 flowchart LR
-    CV["main.tex (EN/IT/ES)<br/>51 bersagli, 81 URL"]
+    CV["main.tex (EN/IT/ES)<br/>79 bersagli, 193 URL"]
 
     CV -->|"6 link<br/>check-links -Category skills"| SKILLS["skills-repo<br/>E:\skills"]
-    CV -->|"8 pagine<br/>check-links -Category projects"| PROJECTS["projects<br/>E:\projects"]
+    CV -->|"36 pagine<br/>check-links -Category projects"| PROJECTS["projects<br/>E:\projects"]
     CV -->|"15 tag x 2 lingue + 1 home<br/>check-links -Category blog"| BLOG["blog<br/>E:\blog-alessio"]
     CV -->|"4 contatti"| ID["Identità<br/>mail, tel, LinkedIn, GitHub x2"]
     CV -->|"5 file migrati"| PROTON["Proton Drive<br/>destinazione"]
@@ -44,7 +44,7 @@ flowchart LR
     P_personalharmonybook["docs/personal/harmony-book<br/>3 file, 3 link"]
     end
     PROJECTS --> HOP
-    HOP -->|"32 repo distinti, generati da<br/>update_personal_projects.py"| GH["github.com<br/>nodo aggregato"]
+    HOP -->|"33 repo distinti, generati da<br/>update_personal_projects.py"| GH["github.com<br/>nodo aggregato"]
     HOP -.->|"0 file"| GDRIVE_HOP["Google Drive<br/>nelle pagine projects"]
     HOP -.->|"2 video"| YT["YouTube"]
 

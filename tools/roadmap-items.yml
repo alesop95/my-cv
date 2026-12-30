@@ -67,32 +67,16 @@ voci:
   - id: 18
     livello: 3
     dove: lettore-doc
-    titolo: Pipeline verso skills-repo, zero cicli eseguiti
-    stato: Il passo zero è chiuso dal 2026-09-14, con 19 documenti di CERTs copiati e sanificati in _intermediate/src/OngoingStudies-Certs-sanitized. Il passo uno non è mai partito, verificato il 2026-09-24 dall'assenza di graphify-out in quella cartella. È il collo di bottiglia della voce 12 e dell'aggiornamento della tassonomia.
+    titolo: Lettura dei documenti di Ongoing studies, zero cicli eseguiti
+    stato: Il passo zero è chiuso dal 2026-09-14, con 19 documenti di CERTs copiati e sanificati in _intermediate/src/OngoingStudies-Certs-sanitized. Il passo uno non è mai partito, verificato il 2026-09-24 dall'assenza di graphify-out in quella cartella. È il collo di bottiglia della voce 12. Le pagine delle competenze non dipendono più da questo ciclo, dal 2026-12-11 nascono dalla mappa in projects (ADR-023).
     passo: "Decisione del 2026-12-03: completarla da una sessione in lettore-doc. Vincoli: modelli locali con Ollama su GPU, senza lasciare tracce sulla macchina in rete (modelli, cache e log in una cartella dichiarata e rimossa a fine ciclo); da progetto-lavoro-9 si prende solo l'impianto, mai il brand privato né materiale aziendale. La GPU è quella del servizio Ollama di rete (ADR-019), indirizzo solo nella configurazione privata della macchina: qwen3:14b per estrazione e sintesi, con max-tokens alto perché ragiona prima di rispondere, e bge-m3 per gli embedding multilingue; prima del lotto vero un banco piccolo con bench-correttezza.py. Da progetto-lavoro-9 servono la separazione fra codice e dati sotto una radice esterna dichiarata in configurazione, la tassonomia degli argomenti e le dipendenze minime per Excel, Word e PDF."
     fonte: "E:\\lettore-doc"
-
-  - id: 19
-    livello: 3
-    dove: skills-repo
-    titolo: Trenta pagine di Capability da tradurre
-    stato: Il meccanismo trilingue è pronto, manca il contenuto italiano e spagnolo.
-    passo: "Decisione del 2026-12-03: si fa, per domini, con un commit dedicato in skills."
-    fonte: "skills-repo"
-
-  - id: 20
-    livello: 3
-    dove: skills-repo, projects
-    titolo: Passata di pulizia dei segni di scrittura AI
-    stato: La skill humanizer è installata in entrambi dal 2026-09-14, la passata non è mai stata eseguita.
-    passo: "Decisione del 2026-12-03: si fa, in skills e in projects, con un commit dedicato per repository."
-    fonte: "skills-repo, projects"
 
   - id: 21
     livello: 3
     dove: blog-alessio
-    titolo: Palette allineata ma mai guardata
-    stato: "La palette è stata ripuntata il 2026-09-14 e mai guardata; il proprietario giudica da scartare tutti i contenuti tranne Pathosfera."
+    titolo: Revisione completa del blog, contenuti da scegliere
+    stato: "Palette e caratteri del CV dal 2026-12-09. Il 2026-12-29 corretti lingua del documento, pagina 404 e indirizzo segnaposto nei feed, con 30 prove di navigazione e accessibilità verdi. Resta la scelta dei contenuti: il proprietario giudica da scartare tutto tranne Pathosfera. Il CV rimanda al tema songwriting, che sparisce se si tolgono gli articoli che lo portano."
     passo: "Decisione del 2026-12-03: oltre alla verifica a video, revisione completa del blog: contenuti da tenere (il proprietario salva Pathosfera), irrobustimento di sicurezza, pulizia dei segni di scrittura generata, stack Next.js curato e ultimo allineamento al template. Da fare in una sessione in blog-alessio."
     fonte: "E:\\blog-alessio, globals.css"
 
@@ -128,29 +112,13 @@ voci:
     passo: "Dal 2027-01-08 il proprietario copia la commit-map di ogni repository nel suo _notes/ (privato), poi lancia riscrittura-storia.py rimuovi --backup sulla cartella delle copie, prima senza --applica per vedere l elenco, poi con --applica; toglie solo le copie la cui pubblicazione è verificata, comprese le cartelle rinominate delle preparazioni scartate."
     fonte: "ADR-021, ADR-022"
 
-  - id: 41
-    livello: 1
-    dove: "tutti i repository personali, storia compresa"
-    titolo: "Sanatura completa dei riferimenti al contesto lavorativo (ADR-022)"
-    stato: "Inventario completo del 2026-12-04 nel livello privato: riscontri in 34 repository su 37, in gran parte arrivati dal template; le credenziali trovate in un repository pubblico sono state ruotate dal proprietario e tolte."
-    passo: "Sanatura conclusa il 2026-12-09: 30 repository riscritti e verificati sul remoto. Il 2026-12-09 trovate e riparate 83 righe di codice rotte dalla regola su D: (L-018): i commit di riparazione si lanciano con lo script ripara-righe-d nella cartella delle copie; in diy-2way-monitors-home due script restano alla sessione di quel progetto. Restano le ancore anteriori alla sanatura di windows-status, analog-to-digital-VHS-converter e holiday-template, da sistemare con sync-context in quei progetti."
-    fonte: "ADR-022"
-
-  - id: 43
+  - id: 47
     livello: 2
-    dove: "projects"
-    titolo: "Preferiti con stellina e progetti oscurati, scelti dalla pagina del sito"
-    stato: "Decisione del 2026-12-10: la selezione è pubblica e vale per tutti i visitatori; una modalità di modifica nella pagina produce il file dati aggiornato, che il proprietario mette nel repository e committa a mano (nessun token nel browser); un progetto oscurato non viene generato affatto, quindi sparisce anche dall indirizzo diretto e dalla ricerca. I preferiti stanno in cima agli indici con la stellina."
-    passo: "Progettare il campo nei dati (personal_meta.json e pagine aziendali), il generatore che lo legge e la modalità di modifica in JavaScript; prova sul sito in locale prima del commit."
-    fonte: "richiesta del proprietario del 2026-12-10"
-
-  - id: 44
-    livello: 2
-    dove: "projects"
-    titolo: "Pagina di Scenia: contributo reale e stato attuale, non solo l integrazione con il gestionale"
-    stato: "Il proprietario segnala il 2026-12-10 che la pagina riduce il suo contributo all integrazione con il gestionale e la presenta come in corso. Ricostruzione dai suoi commit nel repository aziendale, nel livello privato, da far rileggere prima di pubblicare."
-    passo: "Bozza nelle tre lingue di ruolo, contributo e stato, approvata dal proprietario; poi riga dell indice aziendale e pagina."
-    fonte: "richiesta del proprietario del 2026-12-10"
+    dove: "my-cv, projects"
+    titolo: "Progetti aziendali fermi alla lettura del 2026-12-18"
+    stato: "Il 2026-12-29 il giro è stato fatto dalla postazione personale, dove i progetti aziendali non sono raggiungibili: pagine, competenze e CV descrivono quei progetti come erano il 2026-12-18."
+    passo: "Dalla postazione di lavoro: aggiornare my-cv e projects, lanciare check-crescita-progetti.py e check_company_changes.py di projects, leggere i progetti cambiati dopo il 2026-12-18, correggere le pagine aziendali e, se serve, il CV."
+    fonte: "work-log del 2026-12-29"
 
   - id: 46
     livello: 2

@@ -40,106 +40,134 @@ Le due colonne del riepilogo non misurano la stessa cosa, e confonderle è ciò 
 | Categoria | Bersagli | Stringhe URL |
 |---|---|---|
 | Contatti e identità | 4 | 4 |
-| skills-repo | 6 | 6 |
-| projects | 8 | 8 |
+| skills-repo | 6 | 18 |
+| projects | 36 | 108 |
 | blog | 16 | 46 |
 | Proton Drive | 5 | 5 |
 | Google Drive | 0 | 0 |
 | Redirect tinyurl | 8 | 8 |
 | Siti di terze parti | 4 | 4 |
-| **Totale** | **51** | **81** |
+| **Totale** | **79** | **193** |
 
 ### Contatti e identità (4)
 
 | URL | Riga | Sezione del CV | Nota |
 |---|---|---|---|
-| `https://github.com/alesop95` | 318 | Header |  |
-| `https://linkedin.com/in/alessio-sopranzi` | 317 | Header |  |
-| `mailto:alessio.sopranzi.95@gmail.com` | 314 | Header |  |
-| `tel:+39 3201950043` | 315 | Header |  |
+| `https://github.com/alesop95` | 333 | Header |  |
+| `https://linkedin.com/in/alessio-sopranzi` | 332 | Header |  |
+| `mailto:alessio.sopranzi.95@gmail.com` | 329 | Header |  |
+| `tel:+393201950043` | 330 | Header |  |
 
 ### skills-repo (6)
 
 | URL | Riga | Sezione del CV | Nota |
 |---|---|---|---|
-| `https://alesop95.github.io/skills/` | 401, 858 | Esperienza lavorativa, Skills |  |
-| `https://alesop95.github.io/skills/technical/infrastructure/infrastructure-virtualization/` | 397 | Esperienza lavorativa |  |
-| `https://alesop95.github.io/skills/technical/management/leadership-management/` | 398 | Esperienza lavorativa |  |
-| `https://alesop95.github.io/skills/technical/management/project-planning-scheduling/` | 396 | Esperienza lavorativa |  |
-| `https://alesop95.github.io/skills/technical/security/cybersecurity-it-governance/` | 400 | Esperienza lavorativa |  |
-| `https://alesop95.github.io/skills/technical/software-engineering/fullstack-development-devops/` | 399 | Esperienza lavorativa |  |
+| `https://alesop95.github.io/skills/it/` | 419, 876 | Esperienza lavorativa, Skills | EN: `https://alesop95.github.io/skills/` - ES: `https://alesop95.github.io/skills/es/` |
+| `https://alesop95.github.io/skills/it/technical/infrastructure/infrastructure-virtualization/` | 415 | Esperienza lavorativa | EN: `https://alesop95.github.io/skills/technical/infrastructure/infrastructure-virtualization/` - ES: `https://alesop95.github.io/skills/es/technical/infrastructure/infrastructure-virtualization/` |
+| `https://alesop95.github.io/skills/it/technical/management/leadership-management/` | 416 | Esperienza lavorativa | EN: `https://alesop95.github.io/skills/technical/management/leadership-management/` - ES: `https://alesop95.github.io/skills/es/technical/management/leadership-management/` |
+| `https://alesop95.github.io/skills/it/technical/management/project-planning-scheduling/` | 414 | Esperienza lavorativa | EN: `https://alesop95.github.io/skills/technical/management/project-planning-scheduling/` - ES: `https://alesop95.github.io/skills/es/technical/management/project-planning-scheduling/` |
+| `https://alesop95.github.io/skills/it/technical/security/cybersecurity-it-governance/` | 418 | Esperienza lavorativa | EN: `https://alesop95.github.io/skills/technical/security/cybersecurity-it-governance/` - ES: `https://alesop95.github.io/skills/es/technical/security/cybersecurity-it-governance/` |
+| `https://alesop95.github.io/skills/it/technical/software-engineering/fullstack-development-devops/` | 417 | Esperienza lavorativa | EN: `https://alesop95.github.io/skills/technical/software-engineering/fullstack-development-devops/` - ES: `https://alesop95.github.io/skills/es/technical/software-engineering/fullstack-development-devops/` |
 
-### projects (8)
+### projects (36)
 
 | URL | Riga | Sezione del CV | Nota |
 |---|---|---|---|
-| `https://alesop95.github.io/projects` | 320 | Header |  |
-| `https://alesop95.github.io/projects/academic/` | 536 | Progetti principali |  |
-| `https://alesop95.github.io/projects/company/` | 499 | Progetti principali |  |
-| `https://alesop95.github.io/projects/company/network-infrastructure-documentation/` | 742 | Di cosa sono fiero |  |
-| `https://alesop95.github.io/projects/courses/` | 609 | Corsi ed eventi |  |
-| `https://alesop95.github.io/projects/personal/` | 516 | Progetti principali |  |
-| `https://alesop95.github.io/projects/personal/harmony-book/` | 812 | Interessi |  |
-| `https://alesop95.github.io/projects/personal/spanish-learning/` | 769 | Lingue |  |
+| `https://alesop95.github.io/projects/` | 335 | Header | EN: `https://alesop95.github.io/projects/en/` - ES: `https://alesop95.github.io/projects/es/` |
+| `https://alesop95.github.io/projects/academic/` | 554 | Progetti principali | EN: `https://alesop95.github.io/projects/en/academic/` - ES: `https://alesop95.github.io/projects/es/academic/` |
+| `https://alesop95.github.io/projects/academic/channel-estimation-mimo/` | 563 | Progetti principali | EN: `https://alesop95.github.io/projects/en/academic/channel-estimation-mimo/` - ES: `https://alesop95.github.io/projects/es/academic/channel-estimation-mimo/` |
+| `https://alesop95.github.io/projects/academic/nonlinear-devices-guitar-speakers/` | 563 | Progetti principali | EN: `https://alesop95.github.io/projects/en/academic/nonlinear-devices-guitar-speakers/` - ES: `https://alesop95.github.io/projects/es/academic/nonlinear-devices-guitar-speakers/` |
+| `https://alesop95.github.io/projects/company/` | 517 | Progetti principali | EN: `https://alesop95.github.io/projects/en/company/` - ES: `https://alesop95.github.io/projects/es/company/` |
+| `https://alesop95.github.io/projects/company/admin-access-log-collector/` | 528 | Progetti principali | EN: `https://alesop95.github.io/projects/en/company/admin-access-log-collector/` - ES: `https://alesop95.github.io/projects/es/company/admin-access-log-collector/` |
+| `https://alesop95.github.io/projects/company/internal-generative-ai-platform/` | 524 | Progetti principali | EN: `https://alesop95.github.io/projects/en/company/internal-generative-ai-platform/` - ES: `https://alesop95.github.io/projects/es/company/internal-generative-ai-platform/` |
+| `https://alesop95.github.io/projects/company/mailbox-monitoring-toolkit/` | 528 | Progetti principali | EN: `https://alesop95.github.io/projects/en/company/mailbox-monitoring-toolkit/` - ES: `https://alesop95.github.io/projects/es/company/mailbox-monitoring-toolkit/` |
+| `https://alesop95.github.io/projects/company/network-infrastructure-documentation/` | 528, 760 | Progetti principali, Di cosa sono fiero | EN: `https://alesop95.github.io/projects/en/company/network-infrastructure-documentation/` - ES: `https://alesop95.github.io/projects/es/company/network-infrastructure-documentation/` |
+| `https://alesop95.github.io/projects/company/rmm-alert-relay/` | 528 | Progetti principali | EN: `https://alesop95.github.io/projects/en/company/rmm-alert-relay/` - ES: `https://alesop95.github.io/projects/es/company/rmm-alert-relay/` |
+| `https://alesop95.github.io/projects/company/translation-integration-backend/` | 527 | Progetti principali | EN: `https://alesop95.github.io/projects/en/company/translation-integration-backend/` - ES: `https://alesop95.github.io/projects/es/company/translation-integration-backend/` |
+| `https://alesop95.github.io/projects/company/translation-qa-verifier/` | 527 | Progetti principali | EN: `https://alesop95.github.io/projects/en/company/translation-qa-verifier/` - ES: `https://alesop95.github.io/projects/es/company/translation-qa-verifier/` |
+| `https://alesop95.github.io/projects/company/translation-service-portal/` | 521 | Progetti principali | EN: `https://alesop95.github.io/projects/en/company/translation-service-portal/` - ES: `https://alesop95.github.io/projects/es/company/translation-service-portal/` |
+| `https://alesop95.github.io/projects/courses/` | 627 | Corsi ed eventi | EN: `https://alesop95.github.io/projects/en/courses/` - ES: `https://alesop95.github.io/projects/es/courses/` |
+| `https://alesop95.github.io/projects/personal/` | 534 | Progetti principali | EN: `https://alesop95.github.io/projects/en/personal/` - ES: `https://alesop95.github.io/projects/es/personal/` |
+| `https://alesop95.github.io/projects/personal/analog-to-digital-vhs-converter/` | 544 | Progetti principali | EN: `https://alesop95.github.io/projects/en/personal/analog-to-digital-vhs-converter/` - ES: `https://alesop95.github.io/projects/es/personal/analog-to-digital-vhs-converter/` |
+| `https://alesop95.github.io/projects/personal/blog/` | 543 | Progetti principali | EN: `https://alesop95.github.io/projects/en/personal/blog/` - ES: `https://alesop95.github.io/projects/es/personal/blog/` |
+| `https://alesop95.github.io/projects/personal/civitanext/` | 543 | Progetti principali | EN: `https://alesop95.github.io/projects/en/personal/civitanext/` - ES: `https://alesop95.github.io/projects/es/personal/civitanext/` |
+| `https://alesop95.github.io/projects/personal/crosswords/` | 543 | Progetti principali | EN: `https://alesop95.github.io/projects/en/personal/crosswords/` - ES: `https://alesop95.github.io/projects/es/personal/crosswords/` |
+| `https://alesop95.github.io/projects/personal/diy-2way-monitors-home/` | 544 | Progetti principali | EN: `https://alesop95.github.io/projects/en/personal/diy-2way-monitors-home/` - ES: `https://alesop95.github.io/projects/es/personal/diy-2way-monitors-home/` |
+| `https://alesop95.github.io/projects/personal/feature-based-characterization-loudspeakers/` | 563 | Progetti principali | EN: `https://alesop95.github.io/projects/en/personal/feature-based-characterization-loudspeakers/` - ES: `https://alesop95.github.io/projects/es/personal/feature-based-characterization-loudspeakers/` |
+| `https://alesop95.github.io/projects/personal/fiscal-toolkit/` | 543 | Progetti principali | EN: `https://alesop95.github.io/projects/en/personal/fiscal-toolkit/` - ES: `https://alesop95.github.io/projects/es/personal/fiscal-toolkit/` |
+| `https://alesop95.github.io/projects/personal/frontend-evolution-drum-machine/` | 543 | Progetti principali | EN: `https://alesop95.github.io/projects/en/personal/frontend-evolution-drum-machine/` - ES: `https://alesop95.github.io/projects/es/personal/frontend-evolution-drum-machine/` |
+| `https://alesop95.github.io/projects/personal/gps-time-synchronization-arduino-stm32/` | 563 | Progetti principali | EN: `https://alesop95.github.io/projects/en/personal/gps-time-synchronization-arduino-stm32/` - ES: `https://alesop95.github.io/projects/es/personal/gps-time-synchronization-arduino-stm32/` |
+| `https://alesop95.github.io/projects/personal/harmonic-tension-vst3/` | 563 | Progetti principali | EN: `https://alesop95.github.io/projects/en/personal/harmonic-tension-vst3/` - ES: `https://alesop95.github.io/projects/es/personal/harmonic-tension-vst3/` |
+| `https://alesop95.github.io/projects/personal/harmony-book/` | 830 | Interessi | EN: `https://alesop95.github.io/projects/en/personal/harmony-book/` - ES: `https://alesop95.github.io/projects/es/personal/harmony-book/` |
+| `https://alesop95.github.io/projects/personal/home-lab-cybersec-networking/` | 536 | Progetti principali | EN: `https://alesop95.github.io/projects/en/personal/home-lab-cybersec-networking/` - ES: `https://alesop95.github.io/projects/es/personal/home-lab-cybersec-networking/` |
+| `https://alesop95.github.io/projects/personal/legal-consultant/` | 540 | Progetti principali | EN: `https://alesop95.github.io/projects/en/personal/legal-consultant/` - ES: `https://alesop95.github.io/projects/es/personal/legal-consultant/` |
+| `https://alesop95.github.io/projects/personal/local-audio-transcriptor/` | 540 | Progetti principali | EN: `https://alesop95.github.io/projects/en/personal/local-audio-transcriptor/` - ES: `https://alesop95.github.io/projects/es/personal/local-audio-transcriptor/` |
+| `https://alesop95.github.io/projects/personal/my-wedding-day/` | 543 | Progetti principali | EN: `https://alesop95.github.io/projects/en/personal/my-wedding-day/` - ES: `https://alesop95.github.io/projects/es/personal/my-wedding-day/` |
+| `https://alesop95.github.io/projects/personal/pw-manager/` | 536 | Progetti principali | EN: `https://alesop95.github.io/projects/en/personal/pw-manager/` - ES: `https://alesop95.github.io/projects/es/personal/pw-manager/` |
+| `https://alesop95.github.io/projects/personal/rodrainaudio-reverse-eng/` | 544 | Progetti principali | EN: `https://alesop95.github.io/projects/en/personal/rodrainaudio-reverse-eng/` - ES: `https://alesop95.github.io/projects/es/personal/rodrainaudio-reverse-eng/` |
+| `https://alesop95.github.io/projects/personal/sony-xperia-1-iii-customization/` | 544 | Progetti principali | EN: `https://alesop95.github.io/projects/en/personal/sony-xperia-1-iii-customization/` - ES: `https://alesop95.github.io/projects/es/personal/sony-xperia-1-iii-customization/` |
+| `https://alesop95.github.io/projects/personal/spanish-learning/` | 787 | Lingue | EN: `https://alesop95.github.io/projects/en/personal/spanish-learning/` - ES: `https://alesop95.github.io/projects/es/personal/spanish-learning/` |
+| `https://alesop95.github.io/projects/personal/template-claude-developing/` | 540 | Progetti principali | EN: `https://alesop95.github.io/projects/en/personal/template-claude-developing/` - ES: `https://alesop95.github.io/projects/es/personal/template-claude-developing/` |
+| `https://alesop95.github.io/projects/personal/windows-status/` | 536 | Progetti principali | EN: `https://alesop95.github.io/projects/en/personal/windows-status/` - ES: `https://alesop95.github.io/projects/es/personal/windows-status/` |
 
 ### blog (16)
 
 | URL | Riga | Sezione del CV | Nota |
 |---|---|---|---|
-| `https://alesop95.github.io/blog` | 319 | Header |  |
-| `https://alesop95.github.io/blog/it/tag/analisi-dati` | 824 | Interessi | tag `analisi-dati` / `data-analysis` - EN: `https://alesop95.github.io/blog/en/tags/data-analysis` - ES: `https://alesop95.github.io/blog/es/temas/analisis-de-datos` |
-| `https://alesop95.github.io/blog/it/tag/android` | 822 | Interessi | tag `android` / `android` - EN: `https://alesop95.github.io/blog/en/tags/android` - ES: `https://alesop95.github.io/blog/es/temas/android` |
-| `https://alesop95.github.io/blog/it/tag/audiofilia` | 813 | Interessi | tag `audiofilia` / `audiophile` - EN: `https://alesop95.github.io/blog/en/tags/audiophile` - ES: `https://alesop95.github.io/blog/es/temas/audiofilia` |
-| `https://alesop95.github.io/blog/it/tag/collezionismo` | 816 | Interessi | tag `collezionismo` / `collecting` - EN: `https://alesop95.github.io/blog/en/tags/collecting` - ES: `https://alesop95.github.io/blog/es/temas/coleccionismo` |
-| `https://alesop95.github.io/blog/it/tag/ecosistema-digitale` | 821 | Interessi | tag `ecosistema-digitale` / `digital-ecosystem` - EN: `https://alesop95.github.io/blog/en/tags/digital-ecosystem` - ES: `https://alesop95.github.io/blog/es/temas/ecosistema-digital` |
-| `https://alesop95.github.io/blog/it/tag/finanza-personale` | 814 | Interessi | tag `finanza-personale` / `personal-finance` - EN: `https://alesop95.github.io/blog/en/tags/personal-finance` - ES: `https://alesop95.github.io/blog/es/temas/finanzas-personales` |
-| `https://alesop95.github.io/blog/it/tag/linux` | 820 | Interessi | tag `linux` / `linux` - EN: `https://alesop95.github.io/blog/en/tags/linux` - ES: `https://alesop95.github.io/blog/es/temas/linux` |
-| `https://alesop95.github.io/blog/it/tag/ottimizzazione-domestica` | 819 | Interessi | tag `ottimizzazione-domestica` / `home-optimization` - EN: `https://alesop95.github.io/blog/en/tags/home-optimization` - ES: `https://alesop95.github.io/blog/es/temas/optimizacion-domestica` |
-| `https://alesop95.github.io/blog/it/tag/pedagogia` | 826 | Interessi | tag `pedagogia` / `education-theory` - EN: `https://alesop95.github.io/blog/en/tags/education-theory` - ES: `https://alesop95.github.io/blog/es/temas/pedagogia` |
-| `https://alesop95.github.io/blog/it/tag/psicologia` | 818 | Interessi | tag `psicologia` / `psychology` - EN: `https://alesop95.github.io/blog/en/tags/psychology` - ES: `https://alesop95.github.io/blog/es/temas/psicologia` |
-| `https://alesop95.github.io/blog/it/tag/puzzle` | 825 | Interessi | tag `puzzle` / `puzzles` - EN: `https://alesop95.github.io/blog/en/tags/puzzles` - ES: `https://alesop95.github.io/blog/es/temas/rompecabezas` |
-| `https://alesop95.github.io/blog/it/tag/ripetizioni` | 817 | Interessi | tag `ripetizioni` / `teaching` - EN: `https://alesop95.github.io/blog/en/tags/teaching` - ES: `https://alesop95.github.io/blog/es/temas/docencia` |
-| `https://alesop95.github.io/blog/it/tag/songwriting` | 827 | Interessi | tag `songwriting` / `songwriting` - EN: `https://alesop95.github.io/blog/en/tags/songwriting` - ES: `https://alesop95.github.io/blog/es/temas/composicion` |
-| `https://alesop95.github.io/blog/it/tag/stampa-3d` | 823 | Interessi | tag `stampa-3d` / `3d-printing` - EN: `https://alesop95.github.io/blog/en/tags/3d-printing` - ES: `https://alesop95.github.io/blog/es/temas/impresion-3d` |
-| `https://alesop95.github.io/blog/it/tag/videogiochi` | 815 | Interessi | tag `videogiochi` / `gaming` - EN: `https://alesop95.github.io/blog/en/tags/gaming` - ES: `https://alesop95.github.io/blog/es/temas/videojuegos` |
+| `https://alesop95.github.io/blog` | 334 | Header |  |
+| `https://alesop95.github.io/blog/it/tag/analisi-dati` | 842 | Interessi | tag `analisi-dati` / `data-analysis` - EN: `https://alesop95.github.io/blog/en/tags/data-analysis` - ES: `https://alesop95.github.io/blog/es/temas/analisis-de-datos` |
+| `https://alesop95.github.io/blog/it/tag/android` | 840 | Interessi | tag `android` / `android` - EN: `https://alesop95.github.io/blog/en/tags/android` - ES: `https://alesop95.github.io/blog/es/temas/android` |
+| `https://alesop95.github.io/blog/it/tag/audiofilia` | 831 | Interessi | tag `audiofilia` / `audiophile` - EN: `https://alesop95.github.io/blog/en/tags/audiophile` - ES: `https://alesop95.github.io/blog/es/temas/audiofilia` |
+| `https://alesop95.github.io/blog/it/tag/collezionismo` | 834 | Interessi | tag `collezionismo` / `collecting` - EN: `https://alesop95.github.io/blog/en/tags/collecting` - ES: `https://alesop95.github.io/blog/es/temas/coleccionismo` |
+| `https://alesop95.github.io/blog/it/tag/ecosistema-digitale` | 839 | Interessi | tag `ecosistema-digitale` / `digital-ecosystem` - EN: `https://alesop95.github.io/blog/en/tags/digital-ecosystem` - ES: `https://alesop95.github.io/blog/es/temas/ecosistema-digital` |
+| `https://alesop95.github.io/blog/it/tag/finanza-personale` | 832 | Interessi | tag `finanza-personale` / `personal-finance` - EN: `https://alesop95.github.io/blog/en/tags/personal-finance` - ES: `https://alesop95.github.io/blog/es/temas/finanzas-personales` |
+| `https://alesop95.github.io/blog/it/tag/linux` | 838 | Interessi | tag `linux` / `linux` - EN: `https://alesop95.github.io/blog/en/tags/linux` - ES: `https://alesop95.github.io/blog/es/temas/linux` |
+| `https://alesop95.github.io/blog/it/tag/ottimizzazione-domestica` | 837 | Interessi | tag `ottimizzazione-domestica` / `home-optimization` - EN: `https://alesop95.github.io/blog/en/tags/home-optimization` - ES: `https://alesop95.github.io/blog/es/temas/optimizacion-domestica` |
+| `https://alesop95.github.io/blog/it/tag/pedagogia` | 844 | Interessi | tag `pedagogia` / `education-theory` - EN: `https://alesop95.github.io/blog/en/tags/education-theory` - ES: `https://alesop95.github.io/blog/es/temas/pedagogia` |
+| `https://alesop95.github.io/blog/it/tag/psicologia` | 836 | Interessi | tag `psicologia` / `psychology` - EN: `https://alesop95.github.io/blog/en/tags/psychology` - ES: `https://alesop95.github.io/blog/es/temas/psicologia` |
+| `https://alesop95.github.io/blog/it/tag/puzzle` | 843 | Interessi | tag `puzzle` / `puzzles` - EN: `https://alesop95.github.io/blog/en/tags/puzzles` - ES: `https://alesop95.github.io/blog/es/temas/rompecabezas` |
+| `https://alesop95.github.io/blog/it/tag/ripetizioni` | 835 | Interessi | tag `ripetizioni` / `teaching` - EN: `https://alesop95.github.io/blog/en/tags/teaching` - ES: `https://alesop95.github.io/blog/es/temas/docencia` |
+| `https://alesop95.github.io/blog/it/tag/songwriting` | 845 | Interessi | tag `songwriting` / `songwriting` - EN: `https://alesop95.github.io/blog/en/tags/songwriting` - ES: `https://alesop95.github.io/blog/es/temas/composicion` |
+| `https://alesop95.github.io/blog/it/tag/stampa-3d` | 841 | Interessi | tag `stampa-3d` / `3d-printing` - EN: `https://alesop95.github.io/blog/en/tags/3d-printing` - ES: `https://alesop95.github.io/blog/es/temas/impresion-3d` |
+| `https://alesop95.github.io/blog/it/tag/videogiochi` | 833 | Interessi | tag `videogiochi` / `gaming` - EN: `https://alesop95.github.io/blog/en/tags/gaming` - ES: `https://alesop95.github.io/blog/es/temas/videojuegos` |
 
 ### Proton Drive (5)
 
 | URL | Riga | Sezione del CV | Nota |
 |---|---|---|---|
-| `https://drive.proton.me/urls/7SBW3DYAHR#buQVD8BaWWFt` | 705 | Istruzione |  |
-| `https://drive.proton.me/urls/7TATA1QNPM#no37osQdgl8W` | 676 | Istruzione |  |
-| `https://drive.proton.me/urls/B21CAEJ2FC#PGIa6X2RwsOs` | 658 | Istruzione |  |
-| `https://drive.proton.me/urls/BNH881T9J4#Qx6e2d0KNf2j` | 688 | Istruzione |  |
-| `https://drive.proton.me/urls/VG4VKJEG7G#97SFMKdZe3OC` | 667 | Istruzione |  |
+| `https://drive.proton.me/urls/7SBW3DYAHR#buQVD8BaWWFt` | 723 | Istruzione |  |
+| `https://drive.proton.me/urls/7TATA1QNPM#no37osQdgl8W` | 694 | Istruzione |  |
+| `https://drive.proton.me/urls/B21CAEJ2FC#PGIa6X2RwsOs` | 676 | Istruzione |  |
+| `https://drive.proton.me/urls/BNH881T9J4#Qx6e2d0KNf2j` | 706 | Istruzione |  |
+| `https://drive.proton.me/urls/VG4VKJEG7G#97SFMKdZe3OC` | 685 | Istruzione |  |
 
 ### Redirect tinyurl (8)
 
 | URL | Riga | Sezione del CV | Nota |
 |---|---|---|---|
-| `https://tinyurl.com/Intrawelt-location` | 385 | Esperienza lavorativa |  |
-| `https://tinyurl.com/cerolini` | 469 | Esperienza lavorativa |  |
-| `https://tinyurl.com/clementoni-location` | 415 | Esperienza lavorativa |  |
-| `https://tinyurl.com/clementoni-site` | 412 | Esperienza lavorativa |  |
-| `https://tinyurl.com/elettromedia-location` | 435 | Esperienza lavorativa |  |
-| `https://tinyurl.com/elettromedia-site` | 432 | Esperienza lavorativa |  |
-| `https://tinyurl.com/h0mem1` | 316 | Header |  |
-| `https://tinyurl.com/hundredwords` | 747 | Di cosa sono fiero |  |
+| `https://tinyurl.com/Intrawelt-location` | 403 | Esperienza lavorativa |  |
+| `https://tinyurl.com/cerolini` | 487 | Esperienza lavorativa |  |
+| `https://tinyurl.com/clementoni-location` | 433 | Esperienza lavorativa |  |
+| `https://tinyurl.com/clementoni-site` | 430 | Esperienza lavorativa |  |
+| `https://tinyurl.com/elettromedia-location` | 453 | Esperienza lavorativa |  |
+| `https://tinyurl.com/elettromedia-site` | 450 | Esperienza lavorativa |  |
+| `https://tinyurl.com/h0mem1` | 331 | Header |  |
+| `https://tinyurl.com/hundredwords` | 765 | Di cosa sono fiero |  |
 
 ### Siti di terze parti (4)
 
 | URL | Riga | Sezione del CV | Nota |
 |---|---|---|---|
-| `https://intrawelt.com` | 382 | Esperienza lavorativa |  |
-| `https://scenia.it/` | 503 | Progetti principali |  |
-| `https://www.labilia.it/` | 468 | Esperienza lavorativa |  |
-| `https://www.rgsound.it/stampa/p-id-45507.html` | 748 | Di cosa sono fiero |  |
+| `https://intrawelt.com` | 400 | Esperienza lavorativa |  |
+| `https://scenia.it/` | 521 | Progetti principali |  |
+| `https://www.labilia.it/` | 486 | Esperienza lavorativa |  |
+| `https://www.rgsound.it/stampa/p-id-45507.html` | 766 | Di cosa sono fiero |  |
 
 ### Secondo salto: pagine di dettaglio in `projects`
 
 | Rimando dal CV | Cartella o pagina | File | Link esterni | |
 |---|---|---|---|---|
-| `/projects` | `docs/index` | 3 | 6 |  |
+| `/projects/` | `docs/index` | 3 | 6 |  |
 | `/projects/company/` | `docs/company` | 69 | 15 |  |
 | `/projects/personal/` | `docs/personal` | 105 | 108 |  |
 | `/projects/academic/` | `docs/academic` | 12 | 9 |  |
@@ -149,7 +177,7 @@ Le due colonne del riepilogo non misurano la stessa cosa, e confonderle è ciò 
 
 Le due righe marcate come sottoinsieme sono pagine di dettaglio che il CV linka direttamente ma che stanno dentro una sezione linkata per intero: le loro colonne non si sommano alle altre, mentre i bersagli restano corretti perché deduplicati per URL.
 
-I 32 repository `github.com` distinti (96 occorrenze nelle pagine `/personal/`, moltiplicate dalle varianti di lingua) sono generati da `scripts/update_personal_projects.py` e valgono un solo nodo aggregato: non sono manutenzione manuale del CV.
+I 33 repository `github.com` distinti (99 occorrenze nelle pagine `/personal/`, moltiplicate dalle varianti di lingua) sono generati da `scripts/update_personal_projects.py` e valgono un solo nodo aggregato: non sono manutenzione manuale del CV.
 
 | Host | Bersagli |
 |---|---|
@@ -161,9 +189,8 @@ I 32 repository `github.com` distinti (96 occorrenze nelle pagine `/personal/`, 
 | `guide.univpm.it` | 1 |
 | `intrawelt.com` | 1 |
 | `klippel.de` | 1 |
-| `linkedin.com` | 1 |
 | `scenia.it` | 1 |
-| `github.com` (aggregato) | 32 |
+| `github.com` (aggregato) | 33 |
 
 | Bersaglio | Host | Pagine che lo citano |
 |---|---|---|
@@ -181,7 +208,6 @@ I 32 repository `github.com` distinti (96 occorrenze nelle pagine `/personal/`, 
 | `https://guide.univpm.it/af.php?af=113475` | `guide.univpm.it` | `docs/academic/nonlinear-devices-guitar-speakers.en.md`, `docs/academic/nonlinear-devices-guitar-speakers.es.md`, `docs/academic/nonlinear-devices-guitar-speakers.md` |
 | `https://intrawelt.com/` | `intrawelt.com` | `docs/company/company-website-migration-containerization.en.md`, `docs/company/company-website-migration-containerization.es.md`, `docs/company/company-website-migration-containerization.md`, `docs/company/index.en.md`, `docs/company/index.es.md`, `docs/company/index.md` |
 | `https://www.klippel.de/fileadmin/klippel/Files/News/VIRTUAL%20LECTURE%20202...` | `klippel.de` | `docs/courses/technical-training.en.md`, `docs/courses/technical-training.es.md`, `docs/courses/technical-training.md` |
-| `https://www.linkedin.com/in/simone-priori-b8669611a/` | `linkedin.com` | `docs/personal/harmonic-tension-vst3.en.md`, `docs/personal/harmonic-tension-vst3.es.md`, `docs/personal/harmonic-tension-vst3.md` |
 | `https://scenia.it/` | `scenia.it` | `docs/company/index.en.md`, `docs/company/index.es.md`, `docs/company/index.md`, `docs/company/translation-service-portal.en.md`, `docs/company/translation-service-portal.es.md`, `docs/company/translation-service-portal.md` |
 | `https://ude.my/UC-0f55e647-3dab-44b3-b065-7ab20eb83bc8` | `ude.my` | `docs/courses/technical-training.en.md`, `docs/courses/technical-training.es.md`, `docs/courses/technical-training.md` |
 | `https://ude.my/UC-18f31968-1f2e-418d-af60-b92abc9ec56d` | `ude.my` | `docs/courses/technical-training.en.md`, `docs/courses/technical-training.es.md`, `docs/courses/technical-training.md` |

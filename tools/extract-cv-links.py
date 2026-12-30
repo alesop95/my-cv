@@ -419,6 +419,21 @@ def extract_cv(tex_path, cls_path):
             add(url_it, offset, 'blogtag', variants=variants,
                 note='tag `%s` / `%s`' % (tag_it, tag_en))
 
+    # 4. Pagine di projects e skills nella lingua del CV: \\progetto{percorso}{testo} e
+    #    \\competenza{percorso}{testo}, tre URL ciascuna. Gli stampi si leggono da main.tex.
+    for macro in ('progetto', 'competenza'):
+        definition = re.search(re.escape(BS + 'newcommand{' + BS + macro + '}') + r'(.*?)\n(?=\\|\n)', text, re.S)
+        if not definition:
+            continue
+        stencils = [args[0] for _off, args in find_calls(definition.group(1), 'href', 1)]
+        if len(stencils) != 3:
+            raise SystemExit('[extract-cv-links] %s: attesi tre URL, trovati %d' % (macro, len(stencils)))
+        for offset, args in find_calls(text, macro, 1):
+            if offset < definition.end():
+                continue
+            urls = [s.replace('#1', args[0].strip()) for s in stencils]
+            add(urls[0], offset, macro, variants=dict(zip(('it', 'es', 'en'), urls)))
+
     ordered = sorted(targets.values(),
                      key=lambda e: (CATEGORY_ORDER.index(e['category']), e['url']))
     url_strings = 0
@@ -449,7 +464,7 @@ MD_LINK_RE = re.compile(r'\]\((https?://[^)\s]+)\)|<(https?://[^>\s]+)>')
 # dettaglio (sono i "Dettagli" a cui il rimando del CV punta); una pagina singola porta solo le
 # proprie varianti di lingua.
 SECOND_HOP_MAP = [
-    ('/projects', ('docs', None), ('index',)),
+    ('/projects/', ('docs', None), ('index',)),
     ('/projects/company/', ('docs', 'company'), None),
     ('/projects/personal/', ('docs', 'personal'), None),
     ('/projects/academic/', ('docs', 'academic'), None),

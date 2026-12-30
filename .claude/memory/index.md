@@ -6,8 +6,8 @@
 
 ```
 Branch attivo:         main
-Commit di riferimento: bbffda7 ("Strumenti revisionati, grafo ripristinato, avvisi di apertura visibili")
-Data snapshot:         2026-12-29
+Commit di riferimento: 922f986 ("CV: tecnologie per nome, sezione ATS, sillabazione; schede aggiornate")
+Data snapshot:         2026-12-30
 ```
 
 Dal bootstrap (3485498) sono arrivati cinquantasette commit, contati il 2026-09-22. Il CV è completo, trilingue e sta su una pagina sola in tutte e tre le lingue. La passata di sincronizzazione del 2026-09-09, che era rimasta senza commit, è entrata in `60826c1` insieme al riancoraggio delle nove schede. Va registrato uno scarto fra messaggio e contenuto di quel commit, perché altrimenti chi legge la storia si aspetta di trovarci il lavoro sbagliato: il messaggio annuncia la chiusura del microstep 1, ma il commit è stato dato mentre quella chiusura era ancora in corso e la memoria che la descrive non era scritta, quindi ne contiene soltanto la passata del giorno prima. Il lavoro di memoria del 2026-09-10 è poi entrato in `a0e666c`, `4ef0d58` e `99482d3`, e resta fuori dal commit soltanto la registrazione del microstep 1C con ADR-012. Commit e push restano manuali, come da vincoli di team.
@@ -19,6 +19,8 @@ Seconda chiusura anomala, il 2026-09-09, e la stessa lezione confermata con un d
 Terza chiusura anomala, il 2026-09-10, per un riavvio di sistema alle 03:03 dovuto a un aggiornamento pianificato di Windows, e stavolta la chiusura ha lavorato in favore del progetto invece che contro: riavviando la macchina ha riavviato anche il client Proton, che era esattamente il primo dei tre punti pendenti del microstep 1. La lezione completa le due precedenti: un riavvio di sistema può chiudere un passo pendente senza che nessuno lo abbia deciso, quindi lo stato di un filone si legge sempre dallo stato osservato e mai dalla cronaca, che non registra ciò che accade mentre nessuno guarda.
 
 Riancoraggio del 2026-12-22: da 084f5ae a ed6f11b sono arrivati tre commit, uno di memoria (47a878e) e due di allineamento al template (d57155f, ed6f11b), che toccano soltanto `.claude/` e `tools/`, cioè nessun file del CV; `git diff --name-only 084f5ae..HEAD` filtrato su quelle cartelle non lascia niente. Lo stato descritto sopra vale quindi anche per ed6f11b.
+
+Al 2026-12-30, non ancora committato: link dei progetti e delle competenze nella lingua di ciascun CV con le macro `\progetto` e `\competenza`, telefono, date e luoghi leggibili nel testo estratto dai PDF, inventario dei link rigenerato, README nuovo. Nel repository `projects` tutte le pagine di progetto sono riscritte dalle fonti; le aziendali vanno riscontrate sui sorgenti dalla postazione di lavoro (voce 47 della roadmap).
 
 ## Stato di verifica delle schede
 

@@ -43,10 +43,25 @@
 % regole inglesi («ammin-istrazione»). Bastano gli schemi di hyphen-italian e hyphen-spanish: babel
 % porterebbe anche scorciatoie e ridefinizioni che qui non servono. «Missing number» su queste righe
 % vuol dire che manca il pacchetto degli schemi: rilanciare scripts/setup-tex.
+% Etichette nascoste delle icone di data e luogo, lette da chi estrae il testo (ATS).
 \AtBeginDocument{%
+  \renewcommand{\datename}{\cvtext{Data}{Fecha}{Date}}%
+  \renewcommand{\locationname}{\cvtext{Luogo}{Lugar}{Location}}%
   \cvtext{\language=\csname l@italian\endcsname}{\language=\csname l@spanish\endcsname}{}%
   \cvtext{\lefthyphenmin=2 \righthyphenmin=2 }{\lefthyphenmin=2 \righthyphenmin=2 }{}%
   \hyphenation{REST TypeScript JavaScript PowerShell Microsoft TrueNAS Docker Playwright}}
+
+% Pagine dei siti projects e skills nella lingua del CV (2026-12-29). Fino a quel giorno il CV
+% inglese e quello spagnolo aprivano i progetti in italiano, e quello italiano le competenze in
+% inglese: projects ha l'italiano come lingua di base, skills l'inglese. #1 percorso, #2 testo.
+\newcommand{\progetto}[2]{\cvtext%
+  {\href{https://alesop95.github.io/projects/#1}{#2}}%
+  {\href{https://alesop95.github.io/projects/es/#1}{#2}}%
+  {\href{https://alesop95.github.io/projects/en/#1}{#2}}}
+\newcommand{\competenza}[2]{\cvtext%
+  {\href{https://alesop95.github.io/skills/it/#1}{#2}}%
+  {\href{https://alesop95.github.io/skills/es/#1}{#2}}%
+  {\href{https://alesop95.github.io/skills/#1}{#2}}}
 
 % Slug spagnolo di ogni topic page del blog, indicizzato dallo slug italiano. Dal 2026-12-09 il
 % blog ha le pagine dei temi anche in spagnolo, sotto /es/temas/<slug>, con slug propri (ADR-022
@@ -312,12 +327,12 @@
 % invece di un'etichetta leggibile - verificato concretamente estraendo il testo del PDF.
 \personalinfo{%
   \printinfo[\cvtext{Email}{Correo}{Email}]{\faEnvelope}{\href{mailto:alessio.sopranzi.95@gmail.com}{alessio.sopranzi.95@gmail.com}}
-  \phone{+39 3201950043}
+  \printinfo[\cvtext{Telefono}{Teléfono}{Phone}]{\faPhone}{\href{tel:+393201950043}{+39 3201950043}}
   \printinfo[\cvtext{Indirizzo}{Dirección}{Address}]{\faMapMarker}{\href{https://tinyurl.com/h0mem1}{Via Aurora 59, Civitanova Marche Alta (MC)}}
   \linkedin{alessio-sopranzi}
   \github{alesop95}
   \blog{alesop95.github.io/blog}
-  \projectsSite{alesop95.github.io/projects}
+  \printinfo[\cvtext{Progetti}{Proyectos}{Projects}]{\faFolderOpen}{\progetto{}{alesop95.github.io/projects}}
   % Riga Telegram rimossa il 2026-07-14 (obiettivo CV a 1 pagina, richiesta esplicita): resta
   % commentata, non cancellata.
   % \printinfo{\faTelegramPlane}{@alesop95}[https://t.me/alesop95]
@@ -351,6 +366,9 @@
 % \switchcolumn diventano neutri e il contenuto scorre in una colonna sola: stesso sorgente, nessun
 % secondo file da tenere allineato a mano.
 \providecommand\CVats{0}
+% \cvluogo{azienda}{comune}: a due colonne resta il nome dell'azienda, che apre la mappa; nella
+% variante ATS si scrive il comune, perché un lettore automatico legge quel campo come luogo.
+\newcommand{\cvluogo}[2]{\ifnum\CVats=1 #2\else #1\fi}
 % Nella variante ATS, rivista a video il 2026-12-04, una voce si spezzava fra le due pagine (il
 % titolo della magistrale in fondo alla prima, le date in cima alla seconda): ogni \cvevent chiede
 % prima cinque righe libere, altrimenti va a pagina nuova. La macro riproduce il \needspace del
@@ -382,7 +400,7 @@
     {\textbf{Head of IT \& InfoSec} - \textbf{\color{accent}\href{https://intrawelt.com}{Intrawelt}}}
     {}
     {10/2024 -- \cvtext{In corso}{En curso}{Ongoing}}
-    {\href{https://tinyurl.com/Intrawelt-location}{Intrawelt}}
+    {\href{https://tinyurl.com/Intrawelt-location}{\cvluogo{Intrawelt}{Porto Sant'Elpidio (FM)}}}
 
 {
     \footnotesize
@@ -393,12 +411,12 @@
 % Link aggiornati con il prefisso /technical/ il 2026-07-14: skills-repo ha spostato le
 % Capability tecniche sotto docs/technical/ per lasciare spazio a una sezione /soft/ dedicata
 % (vedi Soft skills più in basso), URL vecchi senza /technical/ non esistono più.
-\textbf{\href{https://alesop95.github.io/skills/technical/management/project-planning-scheduling/}{\cvtext{Pianificazione dei progetti e documentazione tecnica}{Planificación de proyectos y documentación técnica}{Project planning and technical documentation}}}: \cvtext{procedure operative, pianificazione e controllo progetti, amministrazione IT e fatturazione.}{procedimientos operativos, planificación y control de proyectos, administración de TI y facturación.}{operating procedures, project scheduling and control, IT administration and billing.}
-\textbf{\href{https://alesop95.github.io/skills/technical/infrastructure/infrastructure-virtualization/}{\cvtext{Infrastruttura, cloud e networking}{Infraestructura, cloud y redes}{Infrastructure, cloud and networking}}}: \cvtext{virtualizzazione (Proxmox), piattaforme cloud, reti e sicurezza, backup e disaster recovery, Microsoft 365, amministrazione di sistema e helpdesk.}{virtualización (Proxmox), plataformas cloud, redes y seguridad, backup y recuperación, Microsoft 365, administración de sistemas y soporte técnico.}{virtualization (Proxmox), cloud platforms, networking and security, backup and disaster recovery, Microsoft 365, system administration and helpdesk.}
-\textbf{\href{https://alesop95.github.io/skills/technical/management/leadership-management/}{\cvtext{Leadership IT e gestione dei fornitori}{Liderazgo de TI y gestión de proveedores}{IT leadership and vendor management}}}: \cvtext{referente tecnico del team, fornitori IT e partner del gestionale.}{referente técnico del equipo, proveedores de TI y partner del ERP.}{technical lead for the team, IT vendors and ERP partner.}
-\textbf{\href{https://alesop95.github.io/skills/technical/software-engineering/fullstack-development-devops/}{\cvtext{Sviluppo full-stack, DevOps e AI generativa}{Desarrollo full-stack, DevOps e IA generativa}{Full-stack development, DevOps and generative AI}}}: \cvtext{piattaforme SaaS, LLM e progetti AI su misura, ERP e applicazioni aziendali (Python, TypeScript, PowerShell, Docker).}{plataformas SaaS, LLMs y proyectos de IA a medida, ERP y aplicaciones empresariales (Python, TypeScript, PowerShell, Docker).}{SaaS platforms, LLMs and custom AI projects, ERP and business applications (Python, TypeScript, PowerShell, Docker).}
-\textbf{\href{https://alesop95.github.io/skills/technical/security/cybersecurity-it-governance/}{\cvtext{Cybersecurity, governance IT e protezione dei dati}{Ciberseguridad, gobierno de TI y protección de datos}{Cybersecurity, IT governance and data protection}}}: \cvtext{conduco la certificazione ISO/IEC 27001 (in corso), protezione dati (GDPR, DPIA, integrità documenti).}{dirijo la certificación ISO/IEC 27001 (en curso), protección de datos (RGPD, EIPD, integridad documental).}{leading ISO/IEC 27001 certification (in progress), data protection (GDPR, DPIA, document integrity).}
-\ \cvtext{Dettagli completi}{Detalles completos}{Full details} \href{https://alesop95.github.io/skills/}{\faFolderOpen}
+\textbf{\competenza{technical/management/project-planning-scheduling/}{\cvtext{Pianificazione dei progetti e documentazione tecnica}{Planificación de proyectos y documentación técnica}{Project planning and technical documentation}}}: \cvtext{procedure operative, pianificazione e controllo progetti, amministrazione IT e fatturazione.}{procedimientos operativos, planificación y control de proyectos, administración de TI y facturación.}{operating procedures, project scheduling and control, IT administration and billing.}
+\textbf{\competenza{technical/infrastructure/infrastructure-virtualization/}{\cvtext{Infrastruttura, cloud e networking}{Infraestructura, cloud y redes}{Infrastructure, cloud and networking}}}: \cvtext{virtualizzazione (Proxmox), piattaforme cloud, reti e sicurezza, backup e disaster recovery, Microsoft 365, amministrazione di sistema e helpdesk.}{virtualización (Proxmox), plataformas cloud, redes y seguridad, backup y recuperación, Microsoft 365, administración de sistemas y soporte técnico.}{virtualization (Proxmox), cloud platforms, networking and security, backup and disaster recovery, Microsoft 365, system administration and helpdesk.}
+\textbf{\competenza{technical/management/leadership-management/}{\cvtext{Leadership IT e gestione dei fornitori}{Liderazgo de TI y gestión de proveedores}{IT leadership and vendor management}}}: \cvtext{referente tecnico del team, fornitori IT e partner del gestionale.}{referente técnico del equipo, proveedores de TI y partner del ERP.}{technical lead for the team, IT vendors and ERP partner.}
+\textbf{\competenza{technical/software-engineering/fullstack-development-devops/}{\cvtext{Sviluppo full-stack, DevOps e AI generativa}{Desarrollo full-stack, DevOps e IA generativa}{Full-stack development, DevOps and generative AI}}}: \cvtext{piattaforme SaaS, LLM e progetti AI su misura, ERP e applicazioni aziendali (Python, TypeScript, PowerShell, Docker).}{plataformas SaaS, LLMs y proyectos de IA a medida, ERP y aplicaciones empresariales (Python, TypeScript, PowerShell, Docker).}{SaaS platforms, LLMs and custom AI projects, ERP and business applications (Python, TypeScript, PowerShell, Docker).}
+\textbf{\competenza{technical/security/cybersecurity-it-governance/}{\cvtext{Cybersecurity, governance IT e protezione dei dati}{Ciberseguridad, gobierno de TI y protección de datos}{Cybersecurity, IT governance and data protection}}}: \cvtext{conduco la certificazione ISO/IEC 27001 (in corso), protezione dati (GDPR, DPIA, integrità documenti).}{dirijo la certificación ISO/IEC 27001 (en curso), protección de datos (RGPD, EIPD, integridad documental).}{leading ISO/IEC 27001 certification (in progress), data protection (GDPR, DPIA, document integrity).}
+\ \cvtext{Dettagli completi}{Detalles completos}{Full details} \competenza{}{\faFolderOpen}
 \par
 }
 
@@ -412,7 +430,7 @@
     {\textbf{Product Manager} - \textbf{\color{accent}\href{https://tinyurl.com/clementoni-site}{Clementoni S.p.A.}}}
     {}
     {09/2023 -- 10/2024}
-    {\href{https://tinyurl.com/clementoni-location}{Clementoni}}
+    {\href{https://tinyurl.com/clementoni-location}{\cvluogo{Clementoni}{Recanati (MC)}}}
 {
     \footnotesize
 % Da itemize (2 bullet) a paragrafo discorsivo il 2026-07-14, stesso trattamento di Intrawelt.
@@ -432,7 +450,7 @@
     {\textbf{\cvtext{Ingegnere di prodotto elettroacustico}{Ingeniero de producto electroacústico}{Electroacoustic product engineer}} - \textbf{\color{accent}\href{https://tinyurl.com/elettromedia-site}{Elettromedia S.p.A.}}}
     {}
     {09/2020 -- 09/2023}
-    {\href{https://tinyurl.com/elettromedia-location}{Elettromedia}}
+    {\href{https://tinyurl.com/elettromedia-location}{\cvluogo{Elettromedia}{Potenza Picena (MC)}}}
 
 {
     \footnotesize
@@ -496,34 +514,34 @@
 \cvsection{\cvtext{Progetti principali}{Proyectos principales}{Main projects}}
 
 
-\cvevent{\normalsize \textbf{\cvtext{Progetti aziendali}{Proyectos de la empresa}{Company-related Projects}}\ \footnotesize - \cvtext{Dettagli}{Detalles}{Details} \href{https://alesop95.github.io/projects/company/}{\faFolderOpen}}{}{10/2024 - \cvtext{in corso}{en curso}{ongoing}}{}
+\cvevent{\normalsize \textbf{\cvtext{Progetti aziendali}{Proyectos de la empresa}{Company-related Projects}}\ \footnotesize - \cvtext{Dettagli}{Detalles}{Details} \progetto{company/}{\faFolderOpen}}{}{10/2024 - \cvtext{in corso}{en curso}{ongoing}}{}
 \begin{itemize}
     % Restrutturata il 2026-07-14 su richiesta esplicita: "scenia\textregistered" (nome prodotto)
     % come testa in grassetto invece di un titolo generico, link sul dominio subito dopo.
-    \item \small \textbf{scenia\textregistered} \footnotesize(\href{https://scenia.it/}{scenia.it}): \cvtext{portale SaaS di traduzione, prodotto di squadra: architettura, irrobustimento di sicurezza, coordinamento tecnico e rilascio.}{portal SaaS de traducción, producto de equipo: arquitectura, seguridad, coordinación técnica y despliegue.}{SaaS translation portal, a team product: architecture, security hardening, technical coordination and release.}
+    \item \small \textbf{scenia\textregistered} \footnotesize(\href{https://scenia.it/}{scenia.it}): \cvtext{\progetto{company/translation-service-portal/}{portale SaaS di traduzione}, prodotto di squadra: architettura, irrobustimento di sicurezza, coordinamento tecnico e rilascio.}{\progetto{company/translation-service-portal/}{portal SaaS de traducción}, producto de equipo: arquitectura, seguridad, coordinación técnica y despliegue.}{\progetto{company/translation-service-portal/}{SaaS translation portal}, a team product: architecture, security hardening, technical coordination and release.}
     % Dal 2026-12-14, su richiesta del proprietario, la testa è un nome generico e non il nome
     % interno del sistema; il corpus non si quantifica finché non c'è una misura registrata.
-    \item \small \textbf{\cvtext{Assistente AI interno}{Asistente IA interno}{Internal AI assistant}}: \footnotesize \cvtext{RAG self-hosted in produzione (Ollama su GPU interna, Qdrant, n8n), dati in rete; server MCP per reparto in prova.}{RAG autoalojado en producción (Ollama en GPU interna, Qdrant, n8n), datos en la red; servidor MCP por departamento en pruebas.}{self-hosted RAG in production (Ollama on an internal GPU, Qdrant, n8n), data on-site; per-department MCP server in testing.}
+    \item \small \textbf{\progetto{company/internal-generative-ai-platform/}{\cvtext{Assistente AI interno}{Asistente IA interno}{Internal AI assistant}}}: \footnotesize \cvtext{RAG self-hosted in produzione (Ollama su GPU interna, Qdrant, n8n), dati in rete; server MCP per reparto in prova.}{RAG autoalojado en producción (Ollama en GPU interna, Qdrant, n8n), datos en la red; servidor MCP por departamento en pruebas.}{self-hosted RAG in production (Ollama on an internal GPU, Qdrant, n8n), data on-site; per-department MCP server in testing.}
     % Due voci aggiunte il 2026-12-02 dal censimento dei progetti aziendali: AI applicata e
     % sicurezza/conformità erano assenti dal CV. Descrizioni anonime, come nel navigatore projects.
-    \item \small \textbf{\cvtext{AI e integrazioni}{IA e integraciones}{AI \& integrations}}: \footnotesize \cvtext{QA traduzioni con LLM locale dove un banco di prova lo ammette, altrove API autorizzata (Entra ID); contributo al backend REST.}{QA de traducciones con LLM local si un banco de pruebas lo admite, si no API autorizada (Entra ID); backend REST.}{LLM translation QA: local model where a test bench admits it, else an approved API (Entra ID); REST backend work.}
-    \item \small \textbf{\cvtext{Sicurezza e conformità}{Seguridad y cumplimiento}{Security \& compliance}}: \footnotesize \cvtext{rete come codice e registro ISO/IEC 27001 a prova datata; log degli amministratori; monitoraggio M365 e avvisi RMM.}{red como código, registro ISO/IEC 27001 con pruebas fechadas; registros de administradores; monitorización M365 y alertas RMM.}{network as code and an evidence-dated ISO/IEC 27001 register; admin access logs; M365 and RMM alert monitoring.}
+    \item \small \textbf{\cvtext{AI e integrazioni}{IA e integraciones}{AI \& integrations}}: \footnotesize \cvtext{\progetto{company/translation-qa-verifier/}{QA traduzioni} con LLM locale dove un banco di prova lo ammette, altrove API autorizzata (Entra ID); contributo al \progetto{company/translation-integration-backend/}{backend REST}.}{\progetto{company/translation-qa-verifier/}{QA de traducciones} con LLM local si un banco de pruebas lo admite, si no API autorizada (Entra ID); \progetto{company/translation-integration-backend/}{backend REST}.}{\progetto{company/translation-qa-verifier/}{LLM translation QA}: local model where a test bench admits it, else an approved API (Entra ID); \progetto{company/translation-integration-backend/}{REST backend} work.}
+    \item \small \textbf{\cvtext{Sicurezza e conformità}{Seguridad y cumplimiento}{Security \& compliance}}: \footnotesize \cvtext{\progetto{company/network-infrastructure-documentation/}{rete come codice} e registro ISO/IEC 27001 a prova datata; \progetto{company/admin-access-log-collector/}{log degli amministratori}; \progetto{company/mailbox-monitoring-toolkit/}{monitoraggio M365} e \progetto{company/rmm-alert-relay/}{avvisi RMM}.}{\progetto{company/network-infrastructure-documentation/}{red como código}, registro ISO/IEC 27001 con pruebas fechadas; \progetto{company/admin-access-log-collector/}{registros de administradores}; \progetto{company/mailbox-monitoring-toolkit/}{monitorización M365} y \progetto{company/rmm-alert-relay/}{alertas RMM}.}{\progetto{company/network-infrastructure-documentation/}{network as code} and an evidence-dated ISO/IEC 27001 register; \progetto{company/admin-access-log-collector/}{admin access logs}; \progetto{company/mailbox-monitoring-toolkit/}{M365} and \progetto{company/rmm-alert-relay/}{RMM alert} monitoring.}
 
 \end{itemize}
 
 \smallskip
 
-\cvevent{\normalsize \textbf{\cvtext{Progetti/applicazioni personali}{Proyectos/aplicaciones personales}{Private projects/applications}}\ \footnotesize - \cvtext{Dettagli}{Detalles}{Details} \href{https://alesop95.github.io/projects/personal/}{\faFolderOpen}}{}{07/2025 - \cvtext{in corso}{en curso}{ongoing}}{}
+\cvevent{\normalsize \textbf{\cvtext{Progetti/applicazioni personali}{Proyectos/aplicaciones personales}{Private projects/applications}}\ \footnotesize - \cvtext{Dettagli}{Detalles}{Details} \progetto{personal/}{\faFolderOpen}}{}{07/2025 - \cvtext{in corso}{en curso}{ongoing}}{}
 \begin{itemize}
-    \item \small \textbf{\textsc{\cvtext{Infrastruttura e self-hosting}{Infraestructura y autoalojamiento}{Infrastructure \& self-hosting}}}: \footnotesize \cvtext{Vaultwarden, Caddy/TLS, DNS dinamico, Oracle Cloud; snapshot/ripristino stato Windows; NAS TrueNAS/ZFS.}{Vaultwarden, Caddy/TLS, DNS dinámico, Oracle Cloud; snapshot/restauración estado Windows; NAS home-lab TrueNAS/ZFS.}{Vaultwarden, Caddy/TLS, dynamic DNS, Oracle Cloud; Windows state snapshot/restore; TrueNAS/ZFS home-lab NAS.}
+    \item \small \textbf{\textsc{\cvtext{Infrastruttura e self-hosting}{Infraestructura y autoalojamiento}{Infrastructure \& self-hosting}}}: \footnotesize \cvtext{\progetto{personal/pw-manager/}{Vaultwarden}, Caddy/TLS, DNS dinamico, Oracle Cloud; \progetto{personal/windows-status/}{snapshot/ripristino stato Windows}; \progetto{personal/home-lab-cybersec-networking/}{NAS TrueNAS/ZFS}.}{\progetto{personal/pw-manager/}{Vaultwarden}, Caddy/TLS, DNS dinámico, Oracle Cloud; \progetto{personal/windows-status/}{snapshot/restauración estado Windows}; \progetto{personal/home-lab-cybersec-networking/}{NAS home-lab TrueNAS/ZFS}.}{\progetto{personal/pw-manager/}{Vaultwarden}, Caddy/TLS, dynamic DNS, Oracle Cloud; \progetto{personal/windows-status/}{Windows state snapshot/restore}; \progetto{personal/home-lab-cybersec-networking/}{TrueNAS/ZFS home-lab NAS}.}
     % "Strumenti di AI e automazione" e "Strumenti per dati personali" accorpati il 2026-07-14
     % (richiesta esplicita per risparmiare una riga intera di itemize): stesso contenuto, un
     % solo titolo con due gruppi di sotto-voci separati da punto e virgola.
-    \item \small \textbf{\textsc{\cvtext{Strumenti di AI e automazione}{Herramientas de IA y automatización}{AI \& automation tools}}}: \footnotesize \cvtext{sistema di progetto per agenti (Claude Code, Codex) in 40 repository, 110 pacchetti; server MCP legale locale; trascrizione locale con RAG.}{sistema de proyecto para agentes (Claude Code, Codex) en 40 repos, 110 paquetes; servidor MCP legal local; transcripción local con RAG.}{project system for AI agents (Claude Code, Codex) in 40 repositories, 110 packages; local legal MCP server; local transcription with RAG.}
+    \item \small \textbf{\textsc{\cvtext{Strumenti di AI e automazione}{Herramientas de IA y automatización}{AI \& automation tools}}}: \footnotesize \cvtext{\progetto{personal/template-claude-developing/}{sistema di progetto per agenti} (Claude Code, Codex) in 40 repository, 110 pacchetti; \progetto{personal/legal-consultant/}{server MCP legale locale}; \progetto{personal/local-audio-transcriptor/}{trascrizione locale con RAG}.}{\progetto{personal/template-claude-developing/}{sistema de proyecto para agentes} (Claude Code, Codex) en 40 repos, 110 paquetes; \progetto{personal/legal-consultant/}{servidor MCP legal local}; \progetto{personal/local-audio-transcriptor/}{transcripción local con RAG}.}{\progetto{personal/template-claude-developing/}{project system for AI agents} (Claude Code, Codex) in 40 repositories, 110 packages; \progetto{personal/legal-consultant/}{local legal MCP server}; \progetto{personal/local-audio-transcriptor/}{local transcription with RAG}.}
     % Accorciata il 2026-07-14: l'elenco completo dei progetti passa alla pagina di dettaglio
     % (categorizzata e ampliata su alesop95.github.io/projects/personal/), qui basta il rimando.
-    \item \small \textbf{\textsc{\cvtext{Web app e strumenti}{Apps web y herramientas}{Web apps \& tools}}}: \footnotesize \cvtext{toolkit fiscale e previdenziale, wedding planner React/Firebase, piattaforma civica Next.js, cruciverba a vincoli, corso sull'evoluzione del frontend, blog.}{bodas (React/Firebase), web cívica (Next.js), fiscalidad, curso de frontend, blog.}{tax \& pension toolkit, React/Firebase wedding planner, Next.js civic platform, constraint-solver crosswords, frontend evolution course, blog.}
-    \item \small \textbf{\textsc{\cvtext{Audio e hardware}{Audio y hardware}{Audio \& hardware}}}: \footnotesize \cvtext{reverse engineering ampli/DAC USB; digitalizzazione VHS; monitor da studio DIY; runbook LineageOS per Android.}{ingeniería inversa ampli/DAC USB; digitalización VHS; monitores DIY; runbooks LineageOS para Android.}{headphone-amp/USB-DAC reverse engineering; VHS digitisation; DIY studio monitors; LineageOS runbooks for Android.}
+    \item \small \textbf{\textsc{\cvtext{Web app e strumenti}{Apps web y herramientas}{Web apps \& tools}}}: \footnotesize \cvtext{\progetto{personal/fiscal-toolkit/}{toolkit fiscale e previdenziale}, \progetto{personal/my-wedding-day/}{wedding planner React/Firebase}, \progetto{personal/civitanext/}{piattaforma civica Next.js}, \progetto{personal/crosswords/}{cruciverba a vincoli}, \progetto{personal/frontend-evolution-drum-machine/}{corso sull'evoluzione del frontend}, \progetto{personal/blog/}{blog}.}{\progetto{personal/my-wedding-day/}{bodas (React/Firebase)}, \progetto{personal/civitanext/}{web cívica (Next.js)}, \progetto{personal/fiscal-toolkit/}{fiscalidad}, \progetto{personal/frontend-evolution-drum-machine/}{curso de frontend}, \progetto{personal/blog/}{blog}.}{\progetto{personal/fiscal-toolkit/}{tax \& pension toolkit}, \progetto{personal/my-wedding-day/}{React/Firebase wedding planner}, \progetto{personal/civitanext/}{Next.js civic platform}, \progetto{personal/crosswords/}{constraint-solver crosswords}, \progetto{personal/frontend-evolution-drum-machine/}{frontend evolution course}, \progetto{personal/blog/}{blog}.}
+    \item \small \textbf{\textsc{\cvtext{Audio e hardware}{Audio y hardware}{Audio \& hardware}}}: \footnotesize \cvtext{\progetto{personal/rodrainaudio-reverse-eng/}{reverse engineering ampli/DAC USB}; \progetto{personal/analog-to-digital-vhs-converter/}{digitalizzazione VHS}; \progetto{personal/diy-2way-monitors-home/}{monitor da studio DIY}; \progetto{personal/sony-xperia-1-iii-customization/}{runbook LineageOS per Android}.}{\progetto{personal/rodrainaudio-reverse-eng/}{ingeniería inversa ampli/DAC USB}; \progetto{personal/analog-to-digital-vhs-converter/}{digitalización VHS}; \progetto{personal/diy-2way-monitors-home/}{monitores DIY}; \progetto{personal/sony-xperia-1-iii-customization/}{runbooks LineageOS para Android}.}{\progetto{personal/rodrainaudio-reverse-eng/}{headphone-amp/USB-DAC reverse engineering}; \progetto{personal/analog-to-digital-vhs-converter/}{VHS digitisation}; \progetto{personal/diy-2way-monitors-home/}{DIY studio monitors}; \progetto{personal/sony-xperia-1-iii-customization/}{LineageOS runbooks for Android}.}
 
 \end{itemize}
 
@@ -533,7 +551,7 @@
 % di Progetti aziendali/personali: il contenuto completo e descrittivo (con tutti i link, la
 % versione honesty-corrected di "Dispositivi non lineari" incluso) si è trasferito su
 % E:\projects\docs\academic\, non è stato perso, solo spostato fuori dal CV.
-\cvevent{\normalsize \textbf{\cvtext{Progetti accademici}{Proyectos académicos}{Academic projects}}\ \footnotesize - \cvtext{Dettagli}{Detalles}{Details} \href{https://alesop95.github.io/projects/academic/}{\faFolderOpen}}{}{09/2017 - 02/2021}{}
+\cvevent{\normalsize \textbf{\cvtext{Progetti accademici}{Proyectos académicos}{Academic projects}}\ \footnotesize - \cvtext{Dettagli}{Detalles}{Details} \progetto{academic/}{\faFolderOpen}}{}{09/2017 - 02/2021}{}
 % Rimossa la data ripetuta il 2026-07-14: la data c'è già nel campo Date del \cvevent sopra.
 % "VST3/embedded" sostituito con "VST3, embedded" il 2026-07-14: lo slash senza spazi non offre
 % un punto di rottura, la riga superava il margine di 11pt in EN dopo la rimozione della data.
@@ -542,7 +560,7 @@
 % Estimation, già tra i sei progetti, non ancora rappresentato nell'elenco).
 % "Sei progetti:" tolto il 2026-07-15 su richiesta esplicita: superfluo, il numero non aggiunge
 % informazione utile qui.
-{\small \cvtext{Elaborazione dei segnali, audio engineering, sviluppo VST3, embedded, statistica.}{Procesamiento de señales, ingeniería de audio, desarrollo VST3, embebido, estadística.}{Signal processing, audio engineering, VST3, embedded development, statistics.}\par}
+{\small \cvtext{\progetto{academic/channel-estimation-mimo/}{Elaborazione dei segnali}, \progetto{academic/nonlinear-devices-guitar-speakers/}{audio engineering}, \progetto{personal/harmonic-tension-vst3/}{sviluppo VST3}, \progetto{personal/gps-time-synchronization-arduino-stm32/}{embedded}, \progetto{personal/feature-based-characterization-loudspeakers/}{statistica}.}{\progetto{academic/channel-estimation-mimo/}{Procesamiento de señales}, \progetto{academic/nonlinear-devices-guitar-speakers/}{ingeniería de audio}, \progetto{personal/harmonic-tension-vst3/}{desarrollo VST3}, \progetto{personal/gps-time-synchronization-arduino-stm32/}{embebido}, \progetto{personal/feature-based-characterization-loudspeakers/}{estadística}.}{\progetto{academic/channel-estimation-mimo/}{Signal processing}, \progetto{academic/nonlinear-devices-guitar-speakers/}{audio engineering}, \progetto{personal/harmonic-tension-vst3/}{VST3}, \progetto{personal/gps-time-synchronization-arduino-stm32/}{embedded development}, \progetto{personal/feature-based-characterization-loudspeakers/}{statistics}.}\par}
 
 % "Ongoing studies" disattivata: contenuto rimandato dall'utente il 2026-07-06, sezione
 % complessa da trattare in una sessione dedicata (vedi current-work.md). Nascosta con \iffalse
@@ -606,7 +624,7 @@
 % Contenuto completo, con tutti i link (compresi certificato/recensione/Sue Johnson ripristinati
 % poco prima), trasferito su E:\projects\docs\courses\, stesso trattamento di Progetti
 % aziendali/personali/accademici.
-\cvsection{\cvtext{Corsi ed eventi}{Cursos y eventos}{Courses and Events}\ \footnotesize - \cvtext{Dettagli}{Detalles}{Details} \href{https://alesop95.github.io/projects/courses/}{\faFolderOpen}}
+\cvsection{\cvtext{Corsi ed eventi}{Cursos y eventos}{Courses and Events}\ \footnotesize - \cvtext{Dettagli}{Detalles}{Details} \progetto{courses/}{\faFolderOpen}}
 {\small \cvtext{Sviluppo ERP Odoo, seminari audio (Klippel, K-ACADEMY...), public speaking, teatro, workshop EFT.}{Desarrollo en Odoo ERP, seminarios de audio (Klippel, K-ACADEMY...), oratoria, teatro, workshop EFT.}{Odoo ERP development, audio seminars (Klippel, K-ACADEMY...), public speaking, theatre, EFT workshop.}\par}
 
 
@@ -739,7 +757,7 @@
 % legata alla fine), niente due punti in nessuno dei tre.
 % Aggiunti "virtualizzazione, cloud" il 2026-07-15 (richiesta esplicita, la riga andava comunque
 % a capo quindi tanto vale riempirla): stessi elementi già citati nel bullet Intrawelt sopra.
-\item \decoicon{\faNetworkWired}\ \footnotesize\textbf{\cvtext{Infrastruttura IT end-to-end}{Infraestructura IT end-to-end}{IT Infrastructure end-to-end}} \cvtext{server, rete, storage, virtualizzazione, cloud, backup e disaster recovery provati.}{servidores, red, almacenamiento, virtualización, cloud, backup y disaster recovery probados.}{servers, network, storage, virtualization, cloud, tested backup and disaster recovery.}~\href{https://alesop95.github.io/projects/company/network-infrastructure-documentation/}{\decoicon{\faFolderOpen}}
+\item \decoicon{\faNetworkWired}\ \footnotesize\textbf{\cvtext{Infrastruttura IT end-to-end}{Infraestructura IT end-to-end}{IT Infrastructure end-to-end}} \cvtext{server, rete, storage, virtualizzazione, cloud, backup e disaster recovery provati.}{servidores, red, almacenamiento, virtualización, cloud, backup y disaster recovery probados.}{servers, network, storage, virtualization, cloud, tested backup and disaster recovery.}~\progetto{company/network-infrastructure-documentation/}{\decoicon{\faFolderOpen}}
 % Titoli uniformati a \footnotesize il 2026-07-14 (stessa dimensione del badge sopra, che usa
 % \footnotesize dentro \cvtag): prima erano a dimensione predefinita, più grandi e disomogenei.
 % Descrizioni portate a \footnotesize (erano \scriptsize) per uniformità col titolo. Icona finale
@@ -766,7 +784,7 @@
 % (E:\spanish-learning) con una pagina pubblicata e descrittiva: si applica lo stesso
 % trattamento di "Chitarra e teoria armonica" verso harmony-book, cioè titolo -> risorsa
 % primaria. Toglie una dipendenza da Drive invece di spostarla su Proton.
-\noindent\textcolor{emphasis}{\small\textbf{\MakeUppercase{\cvtext{Spagnolo}{Español}{Spanish}}}}\hfill\footnotesize\textit{A1 \cvtext{(autovalutato}{(autoevaluado}{(self-assessed}, \href{https://alesop95.github.io/projects/personal/spanish-learning/}{\cvtext{studio in corso}{estudio en curso}{ongoing study}})}\par
+\noindent\textcolor{emphasis}{\small\textbf{\MakeUppercase{\cvtext{Spagnolo}{Español}{Spanish}}}}\hfill\footnotesize\textit{A1 \cvtext{(autovalutato}{(autoevaluado}{(self-assessed}, \progetto{personal/spanish-learning/}{\cvtext{studio in corso}{estudio en curso}{ongoing study}})}\par
 
 % \smallskip esplicito rimosso il 2026-07-14: \cvsection ha già il proprio \bigskip.
 \cvsection{\cvtext{Interessi}{Intereses}{Interests}}
@@ -809,7 +827,7 @@
 % il 2026-07-15: è il progetto reale a cui questo interesse fa riferimento (repository pubblica
 % del sistema di scrittura del libro), stesso trattamento già usato per Stampa 3D e Bisogni
 % Educativi Speciali (titolo -> risorsa primaria, si perde solo il rimando secondario al blog).
-\decoicon{\faGuitar}~\textbf{\href{https://alesop95.github.io/projects/personal/harmony-book/}{\cvtext{Chitarra e teoria armonica}{Guitarra y teoría armónica}{Guitar \& harmony theory}}}, %
+\decoicon{\faGuitar}~\textbf{\progetto{personal/harmony-book/}{\cvtext{Chitarra e teoria armonica}{Guitarra y teoría armónica}{Guitar \& harmony theory}}}, %
 \decoicon{\faHeadphones}~\bloglinkwrap{audiofilia}{audiophile}{\textbf{\cvtext{Audiofilia}{Audiofilia}{Audiophile}}}, %
 \decoicon{\faChartLine}~\bloglinkwrap{finanza-personale}{personal-finance}{\textbf{\cvtext{Finanza}{Finanzas}{Personal finance}}}, %
 \decoicon{\faGamepad}~\bloglinkwrap{videogiochi}{gaming}{\textbf{\cvtext{Videogiochi}{Videojuegos}{Gaming}}}, %
@@ -855,7 +873,7 @@
 \cvtag{\cvtext{Capacità decisionale}{Toma de decisiones}{Decision-Making}}
 \cvtag{\cvtext{Gestione del tempo}{Gestión del tiempo}{Time management}}
 \cvtag{\cvtext{Adattabilità}{Adaptabilidad}{Adaptability}}
-~\cvtext{Dettagli~completi}{Detalles~completos}{Full~details}~\href{https://alesop95.github.io/skills/}{\faFolderOpen}
+~\cvtext{Dettagli~completi}{Detalles~completos}{Full~details}~\competenza{}{\faFolderOpen}
 \par}
 
 \end{paracol}
