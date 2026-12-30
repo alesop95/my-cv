@@ -6,7 +6,7 @@
 
 ```
 Branch attivo:         main
-Commit di riferimento: 3744ae7 ("CV: link per lingua, testo ATS corretto, README e memoria")
+Commit di riferimento: 6a76f55 ("Memoria: pubblicazione verificata, avvisi corretti, punto di ripresa")
 Data snapshot:         2026-12-30
 ```
 
@@ -20,7 +20,7 @@ Terza chiusura anomala, il 2026-09-10, per un riavvio di sistema alle 03:03 dovu
 
 Riancoraggio del 2026-12-22: da 084f5ae a ed6f11b sono arrivati tre commit, uno di memoria (47a878e) e due di allineamento al template (d57155f, ed6f11b), che toccano soltanto `.claude/` e `tools/`, cioè nessun file del CV; `git diff --name-only 084f5ae..HEAD` filtrato su quelle cartelle non lascia niente. Lo stato descritto sopra vale quindi anche per ed6f11b.
 
-Al 2026-12-30, committato in `3744ae7`: link dei progetti e delle competenze nella lingua di ciascun CV con le macro `\progetto` e `\competenza`, telefono, date e luoghi leggibili nel testo estratto dai PDF, inventario dei link rigenerato, README nuovo. Nel repository `projects` tutte le pagine di progetto sono riscritte dalle fonti; le aziendali vanno riscontrate sui sorgenti dalla postazione di lavoro (voce 47 della roadmap).
+Dopo `6a76f55`, da committare: link ai corsi riparato nei PDF, titolo e autore dei PDF. Al 2026-12-30, committato in `3744ae7`: link dei progetti e delle competenze nella lingua di ciascun CV con le macro `\progetto` e `\competenza`, telefono, date e luoghi leggibili nel testo estratto dai PDF, inventario dei link rigenerato, README nuovo. Nel repository `projects` tutte le pagine di progetto sono riscritte dalle fonti; le aziendali vanno riscontrate sui sorgenti dalla postazione di lavoro (voce 47 della roadmap).
 
 ## Stato di verifica delle schede
 

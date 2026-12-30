@@ -4,6 +4,16 @@
 
 ---
 
+## 2026-12-30 (consegna) - Link ai corsi riparato, dati del PDF, materiale per l'altra macchina
+
+Provati per la prima volta i link estratti dai sei PDF e non dal sorgente: 150 indirizzi diversi, di cui 145 web funzionanti, posta e telefono, e tre rotti. Era sempre lo stesso, il link ai corsi nelle tre lingue: il titolo di sezione lo metteva in maiuscolo e la pagina rispondeva 404. Corretto con `\NoCaseChange`; i tre indirizzi ora rispondono. I PDF non avevano né titolo né autore: ora li hanno. Ricompilati tutti e sei, una pagina a due colonne e due nella variante ATS, nessun testo fuori margine, versione italiana riguardata a video.
+
+La copia di consultazione del materiale privato ha una guida per uso e una parte per ripartire sull'altra postazione, con le sole note cambiate dopo l'ultimo backup.
+
+Schede: altacv-reference.md e dev-testing.md aggiornate. STACK.md: verificata, nessun cambio. architecture.md: verificata, nessun cambio. current-work.md: verificata, nessun cambio. deployment.md: verificata, nessun cambio. external-dependencies.md: verificata, nessun cambio. roadmap.md: verificata, nessun cambio.
+
+**Template:** L-038
+
 ## 2026-12-30 (chiusura) - Pubblicazione verificata, allarmi ridimensionati, ripresa pulita
 
 Dieci repository allineati a GitHub e tre siti pubblicati: 307 pagine richieste una per una, tutte rispondono. Il repository `lettore-doc` è ora privato per scelta del proprietario: la sua pagina in `projects` non porta più il link, e la pagina del blog non dice più che il lavoro del 29 è da pubblicare. Sito ricostruito con `--strict` senza errori.

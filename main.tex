@@ -2,6 +2,11 @@
 %           DOCUMENT CLASS
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+% Titolo e autore del PDF: li legge pdfx, caricato dalla classe, quindi prima di \documentclass.
+\begin{filecontents*}[overwrite]{\jobname.xmpdata}
+\Title{Alessio Sopranzi - Curriculum Vitae}
+\Author{Alessio Sopranzi}
+\end{filecontents*}
 \documentclass[10pt,a4paper,ragged2e,withhyper]{altacv}
 \usepackage{enumitem}
 \usepackage{etoolbox}
@@ -624,7 +629,8 @@
 % Contenuto completo, con tutti i link (compresi certificato/recensione/Sue Johnson ripristinati
 % poco prima), trasferito su E:\projects\docs\courses\, stesso trattamento di Progetti
 % aziendali/personali/accademici.
-\cvsection{\cvtext{Corsi ed eventi}{Cursos y eventos}{Courses and Events}\ \footnotesize - \cvtext{Dettagli}{Detalles}{Details} \progetto{courses/}{\faFolderOpen}}
+% \NoCaseChange: \cvsection mette il titolo in maiuscolo, e senza anche l'indirizzo del link (404).
+\cvsection{\cvtext{Corsi ed eventi}{Cursos y eventos}{Courses and Events}\ \footnotesize - \cvtext{Dettagli}{Detalles}{Details} \NoCaseChange{\progetto{courses/}{\faFolderOpen}}}
 {\small \cvtext{Sviluppo ERP Odoo, seminari audio (Klippel, K-ACADEMY...), public speaking, teatro, workshop EFT.}{Desarrollo en Odoo ERP, seminarios de audio (Klippel, K-ACADEMY...), oratoria, teatro, workshop EFT.}{Odoo ERP development, audio seminars (Klippel, K-ACADEMY...), public speaking, theatre, EFT workshop.}\par}
 
 

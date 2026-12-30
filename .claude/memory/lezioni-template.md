@@ -151,3 +151,7 @@ Il 2026-12-29, su una postazione dove i progetti stanno in un'altra cartella, il
 ## L-037 - 2026-12-29 - Un manifesto di dipendenze è provato solo da un'installazione da zero
 
 Il manifesto dei pacchetti LaTeX dichiarava di essere completo e la compilazione riusciva da mesi, perché sulla postazione di sviluppo il pacchetto mancante era già installato per altra via. Il 2026-12-29, alla prima installazione su una macchina pulita, la compilazione si è fermata al primo file. Lo script di installazione aveva appena detto che l'ambiente era pronto: la sua prova finale compila un documento vuoto, che non usa nessuna delle dipendenze dichiarate. Regola: la verifica di fine installazione usa il documento o il programma vero del progetto, o almeno il suo preambolo, e un manifesto non provato da zero si dichiara tale.
+
+## L-038 - 2026-12-30 - I link di un documento composto si provano dal PDF, non dal sorgente
+
+Il controllo dei link leggeva gli indirizzi dal sorgente LaTeX e li dava tutti buoni; nel PDF uno usciva in maiuscolo, per una macro che trasforma il titolo di sezione, e portava a una pagina inesistente in tre lingue. Quando un documento passa da un compositore o da un generatore, i link si estraggono dal prodotto finale e si provano quelli.

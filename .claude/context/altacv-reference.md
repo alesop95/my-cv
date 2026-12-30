@@ -278,6 +278,10 @@ Bilanciare `\columnratio` in base a quale colonna trabocca per prima (vedi sezio
 
 Esito finale, per chiudere la cronaca qui sopra: queste leve hanno portato il documento da quattro pagine a tre, ma il formato attuale è di una pagina sola in tutte e tre le lingue. Ci si è arrivati in tre passaggi successivi che hanno tagliato contenuto, non solo compresso tipografia: `07921cc` scende a due pagine correggendo anche un overflow di paracol, `aef38eb` porta l'italiano a una, `aa8284d` allinea inglese e spagnolo. La conseguenza pratica per chi riprende il documento è che il margine offerto dalle leve tipografiche è già stato speso: da qui in avanti un'aggiunta di contenuto va compensata con un taglio altrove, non con un'altra riduzione di interlinea o di margine.
 
+## Link nei titoli e dati del PDF (2026-12-30)
+
+`\cvsection` passa il titolo a `\MakeUppercase`, che mette in maiuscolo anche l'indirizzo di un link: un link dentro un titolo va racchiuso in `\NoCaseChange`. Titolo e autore del PDF non si impostano con `\hypersetup`, che qui non ha effetto: li legge `pdfx` dal file `.xmpdata`, scritto da `filecontents*` prima di `\documentclass`.
+
 [^1]: *ATS*, Applicant Tracking System - software usato dai reparti HR per acquisire, analizzare e in alcuni casi assegnare un punteggio ai CV prima della valutazione umana.
 
 [^2]: *FontAwesome* - libreria di icone vettoriali distribuita come font, usata da altaCV per i simboli accanto ai campi di contatto, alle date e alle sezioni del CV.
