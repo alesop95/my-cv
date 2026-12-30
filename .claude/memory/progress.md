@@ -4,6 +4,18 @@
 
 ---
 
+## 2026-12-30 (chiusura) - Pubblicazione verificata, allarmi ridimensionati, ripresa pulita
+
+Dieci repository allineati a GitHub e tre siti pubblicati: 307 pagine richieste una per una, tutte rispondono. Il repository `lettore-doc` è ora privato per scelta del proprietario: la sua pagina in `projects` non porta più il link, e la pagina del blog non dice più che il lavoro del 29 è da pubblicare. Sito ricostruito con `--strict` senza errori.
+
+Tre avvisi di sicurezza dati al proprietario erano più forti dei fatti e sono corretti: uno riguardava un incidente già chiuso ad agosto, uno un segreto mai pubblicato, uno un prototipo che secondo la documentazione della sua immagine non arriva nemmeno a collegarsi. L'errore comune è aver riportato l'allarme trovato in una scheda senza cercare se la memoria di quel progetto lo desse per chiuso.
+
+Il file di ripresa è riscritto sul modello del template; la storia precedente resta in una nota privata, e le domande aperte sui progetti sono raccolte in un file solo.
+
+Schede: external-links.md ed external-dependencies.md: verificate con l'inventario dei link.
+
+**Template:** nessuna
+
 ## 2026-12-30 (mattina) - Pagine dei progetti tutte riscritte, competenze riallineate
 
 Nel repository `projects` sono riscritte dalle fonti le pagine rimaste: ventidue aziendali, ventuno personali e tre accademiche, in tre lingue. Con le tredici del 29 sono tutte le pagine di progetto. Le aziendali poggiano soltanto su fatti già pubblici, perché i sorgenti non sono raggiungibili da questa postazione (voce 47 della roadmap): dove mancava una prova la frase è stata tolta. Rilettura del testo italiano pagina per pagina; inglese e spagnolo hanno passato i controlli automatici e non una rilettura intera.
